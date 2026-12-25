@@ -41,7 +41,7 @@ export function InventorySuppliers(props: InventorySuppliersProps) {
           <TableBody>
             {props.suppliers.map((supplier) => (
               <TableRow key={supplier.id} className={supplier.is_active ? undefined : 'text-muted-foreground'}>
-                <TableCell className="max-w-0 md:max-w-none">
+                <TableCell className="w-full max-w-0 md:w-auto md:max-w-none">
                   <span className="block truncate font-medium">{supplier.name}</span>
                   <span className="block truncate text-[0.8125rem] text-muted-foreground md:hidden">
                     {[
@@ -63,7 +63,7 @@ export function InventorySuppliers(props: InventorySuppliersProps) {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
-                  <div className="flex flex-col items-end gap-1 sm:flex-row sm:justify-end">
+                  <div className="flex flex-wrap items-center justify-end gap-1">
                     <InventorySupplierDialog mode="edit" supplier={supplier} />
                     <SettingsActiveToggle
                       id={supplier.id}

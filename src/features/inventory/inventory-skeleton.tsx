@@ -291,11 +291,11 @@ export function InventoryPurchaseFormSkeleton() {
         rows={1}
         columns={[
           { label: t('purchase.colMedicine'), className: 'min-w-56', bar: 'w-full' },
-          { label: t('purchase.colBatch'), className: 'min-w-28', bar: 'w-full' },
-          { label: t('purchase.colExpiry'), className: 'min-w-36', bar: 'w-full' },
-          { label: t('purchase.colQty'), className: 'min-w-20', bar: 'w-full' },
-          { label: t('purchase.colCost'), className: 'min-w-28', bar: 'w-full' },
-          { label: t('purchase.colSubtotal'), className: 'text-right', bar: 'w-16' },
+          { label: t('purchase.colBatch'), className: 'hidden sm:table-cell min-w-28', bar: 'w-full' },
+          { label: t('purchase.colExpiry'), className: 'hidden sm:table-cell min-w-36', bar: 'w-full' },
+          { label: t('purchase.colQty'), className: 'hidden sm:table-cell min-w-20', bar: 'w-full' },
+          { label: t('purchase.colCost'), className: 'hidden sm:table-cell min-w-28', bar: 'w-full' },
+          { label: t('purchase.colSubtotal'), className: 'hidden sm:table-cell text-right', bar: 'w-16' },
         ]}
       />
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -317,12 +317,12 @@ export function InventoryOpnameFormSkeleton() {
         rows={10}
         columns={[
           { label: t('opname.colMedicine'), bar: 'w-40' },
-          { label: t('opname.colBatch'), bar: 'w-20' },
-          { label: t('purchase.colExpiry'), bar: 'w-24' },
+          { label: t('opname.colBatch'), className: 'hidden sm:table-cell', bar: 'w-20' },
+          { label: t('purchase.colExpiry'), className: 'hidden sm:table-cell', bar: 'w-24' },
           { label: t('opname.colSystem'), className: 'text-right', bar: 'w-10' },
           { label: t('opname.colCounted'), className: 'w-24', bar: 'w-full' },
-          { label: t('opname.colDifference'), bar: 'w-10' },
-          { label: t('opname.colReason'), className: 'min-w-48', bar: 'w-full' },
+          { label: t('opname.colDifference'), className: 'hidden sm:table-cell', bar: 'w-10' },
+          { label: t('opname.colReason'), className: 'hidden sm:table-cell min-w-48', bar: 'w-full' },
         ]}
       />
     </div>

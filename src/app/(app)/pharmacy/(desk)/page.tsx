@@ -40,7 +40,14 @@ export default async function PharmacyPage() {
           </span>
         }
       />
-      <HomePharmacy waiting={waiting} lowStock={lowStock} dispensed={dispensed} alerts={alerts} now={Date.now()} />
+      <HomePharmacy
+        waiting={waiting}
+        lowStock={lowStock}
+        dispensed={dispensed}
+        alerts={alerts}
+        now={Date.now()}
+        today={today}
+      />
     </>
   );
 }

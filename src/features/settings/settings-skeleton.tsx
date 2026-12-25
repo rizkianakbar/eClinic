@@ -116,7 +116,7 @@ export function SettingsSchedulesSkeleton(props: SettingsSchedulesSkeletonProps)
                   <span className="flex items-center gap-2 text-sm font-semibold">
                     {t(`days.${weekdayKey(day)}`)}
                     {isToday && (
-                      <span className="rounded-md bg-white/20 px-1.5 text-[0.6875rem] leading-5 font-medium">
+                      <span className="rounded-md bg-card px-1.5 text-primary text-[0.6875rem] leading-5 font-medium">
                         {t('today')}
                       </span>
                     )}

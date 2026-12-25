@@ -152,6 +152,18 @@ function BranchBadge(props: { name: string; active: boolean; small?: boolean }) 
   );
 }
 
+export function SkipLink() {
+  const t = useTranslations('shell');
+
+  return (
+    <a
+      href="#main"
+      className="fixed top-2 left-2 z-50 -translate-y-16 rounded-lg bg-foreground px-3 py-2 text-sm font-medium text-background focus:translate-y-0">
+      {t('skipToContent')}
+    </a>
+  );
+}
+
 export function Slash() {
   return (
     <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-input" aria-hidden fill="none" stroke="currentColor">

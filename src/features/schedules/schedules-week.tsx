@@ -23,7 +23,7 @@ type SchedulesWeekProps = {
   polis: Option[];
 };
 
-const DOCTOR_ACCENTS = ['#4f6bed', '#c2417a', '#b7791f', '#2b8ab8', '#7c5cc4', '#3d8b5e', '#c25b2f', '#5a6b7d'];
+const DOCTOR_ACCENTS = ['#4f6bed', '#c2417a', '#996515', '#23789f', '#7c5cc4', '#35804f', '#b5522a', '#5a6b7d'];
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
 
@@ -148,7 +148,7 @@ export function SchedulesWeek(props: SchedulesWeekProps) {
                 <span className="flex items-center gap-2 text-sm font-semibold">
                   {t(`days.${weekdayKey(day)}`)}
                   {isToday && (
-                    <span className="rounded-md bg-white/20 px-1.5 text-[0.6875rem] leading-5 font-medium">
+                    <span className="rounded-md bg-card px-1.5 text-primary text-[0.6875rem] leading-5 font-medium">
                       {t('today')}
                     </span>
                   )}
@@ -164,7 +164,7 @@ export function SchedulesWeek(props: SchedulesWeekProps) {
                     key={schedule.id}
                     className={cn(
                       'relative flex flex-col gap-2 overflow-hidden rounded-lg border bg-card py-2.5 pr-2.5 pl-3.5 shadow-[0_1px_2px_rgb(20_32_29/0.04)]',
-                      !schedule.is_active && 'border-dashed bg-card/50 opacity-60 shadow-none',
+                      !schedule.is_active && 'border-dashed bg-card/50 text-muted-foreground shadow-none',
                     )}>
                     <span
                       className="absolute inset-y-0 left-0 w-1"
@@ -210,7 +210,6 @@ export function SchedulesWeek(props: SchedulesWeekProps) {
                           time: toHourMinute(schedule.start_time),
                         })}
                         consequence={t('deactivateConsequence')}
-                        size="xs"
                       />
                     </div>
                   </article>

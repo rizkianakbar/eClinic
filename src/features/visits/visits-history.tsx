@@ -57,7 +57,7 @@ export function VisitsHistory(props: VisitsHistoryProps) {
               className={cn(
                 'group mb-3 flex items-start gap-3 rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgb(20_32_29/0.04)]',
                 visit.here && 'transition-colors hover:border-input',
-                visit.status === 'cancelled' && 'opacity-70',
+                visit.status === 'cancelled' && 'text-muted-foreground',
               )}>
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

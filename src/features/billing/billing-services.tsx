@@ -83,7 +83,7 @@ export function BillingServices(props: BillingServicesProps) {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
-                  <div className="flex flex-col items-end gap-1 sm:flex-row sm:justify-end">
+                  <div className="flex flex-wrap items-center justify-end gap-1">
                     <BillingServiceDialog mode="edit" service={service as ServiceValues & { id: string }} />
                     {service.type === 'package' && (
                       <BillingPackageDialog

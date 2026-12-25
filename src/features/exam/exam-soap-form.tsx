@@ -124,7 +124,7 @@ export function ExamSoapForm(props: ExamSoapFormProps) {
               id={`soap_${field.name}`}
               rows={2}
               aria-invalid={Boolean(errors[field.name])}
-              className="field-sizing-content min-h-14 w-full resize-none bg-transparent py-1 text-base leading-relaxed outline-none placeholder:text-muted-foreground/60 sm:text-sm"
+              className="field-sizing-content min-h-14 w-full resize-none bg-transparent py-1 text-base leading-relaxed outline-none placeholder:text-muted-foreground sm:text-sm"
               placeholder={t('exam.soapForm.placeholder')}
               {...form.register(field.name)}
             />

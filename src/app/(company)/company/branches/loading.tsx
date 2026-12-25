@@ -20,7 +20,7 @@ export default async function Loading() {
         columns={[
           { label: t('company.branches.colBranch'), bar: 'w-48' },
           { label: t('company.branches.colStaff'), className: 'text-right', bar: 'w-8' },
-          { label: t('company.branches.colOpened'), bar: 'w-24' },
+          { label: t('company.branches.colOpened'), className: 'hidden sm:table-cell', bar: 'w-24' },
           { label: '', className: 'text-right', bar: 'w-8' },
         ]}
       />

@@ -4,7 +4,7 @@ import { COMPANY_NAV_ITEMS } from '@/features/app-shell/app-shell.lib';
 import { AppShellTabs } from '@/features/app-shell/app-shell-nav';
 import { AppShellNavProgress } from '@/features/app-shell/app-shell-nav-progress';
 import { AppShellPrefetch } from '@/features/app-shell/app-shell-prefetch';
-import { AppShellScope, Slash } from '@/features/app-shell/app-shell-scope';
+import { AppShellScope, SkipLink, Slash } from '@/features/app-shell/app-shell-scope';
 import { AppShellUserMenu } from '@/features/app-shell/app-shell-user-menu';
 import { AuthIdleLogout } from '@/features/auth/auth-idle-logout';
 import { initials } from '@/features/patients/patients.lib';
@@ -23,6 +23,7 @@ export function CompanyShell(props: CompanyShellProps) {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <SkipLink />
       <header className="box-content flex h-16 items-center gap-3 bg-card px-4 pt-[env(safe-area-inset-top)] sm:px-6 lg:px-8">
         <span className="size-8 shrink-0" aria-hidden />
         <Slash />
@@ -49,7 +50,10 @@ export function CompanyShell(props: CompanyShellProps) {
 
       <AppShellTabs items={COMPANY_NAV_ITEMS} homeHref="/company" />
 
-      <main className="flex-1 px-4 pt-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pt-8">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex-1 outline-none px-4 pt-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pt-8">
         <div className="mx-auto flex w-full max-w-360 flex-col gap-6">{props.children}</div>
       </main>
       <AuthIdleLogout minutes={COMPANY_IDLE_MINUTES} />

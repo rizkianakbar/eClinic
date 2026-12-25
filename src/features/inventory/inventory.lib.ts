@@ -78,6 +78,9 @@ export function stockLevel(stock: { qty_on_hand: number; min_stock: number }): S
   return stock.qty_on_hand <= stock.min_stock ? 'low' : 'ok';
 }
 
+/** Enough to bring the medicine back to twice its minimum. */
+export const suggestedOrder = (qtyOnHand: number, minStock: number) => Math.max(1, minStock * 2 - qtyOnHand);
+
 export const STOCK_FILTERS = ['all', 'low', 'expiring'] as const;
 
 export type StockFilter = (typeof STOCK_FILTERS)[number];

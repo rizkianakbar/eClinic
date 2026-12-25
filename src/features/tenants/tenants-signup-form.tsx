@@ -69,169 +69,171 @@ export function TenantsSignupForm(props: TenantsSignupFormProps) {
       <div className="mx-auto flex w-full max-w-6xl flex-col">
         {props.header}
 
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 pt-8 text-center sm:pt-14">
-          <h1 className="text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-[3.25rem]">
-            {t('title')}
-          </h1>
-          <p className="max-w-xl text-[1.0625rem] leading-relaxed text-pretty text-muted-foreground">{t('lead')}</p>
-          <AddressChip slug={slug} availability={availability} />
-        </div>
+        <main>
+          <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 pt-8 text-center sm:pt-14">
+            <h1 className="text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-[3.25rem]">
+              {t('title')}
+            </h1>
+            <p className="max-w-xl text-[1.0625rem] leading-relaxed text-pretty text-muted-foreground">{t('lead')}</p>
+            <AddressChip slug={slug} availability={availability} />
+          </div>
 
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-          <form
-            noValidate
-            className="flex flex-col gap-6 lg:order-first"
-            onSubmit={form.handleSubmit((values) => {
-              if (taken) return form.setError('slug', { message: 'tenants.errors.slugTaken' });
+          <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+            <form
+              noValidate
+              className="flex flex-col gap-6 lg:order-first"
+              onSubmit={form.handleSubmit((values) => {
+                if (taken) return form.setError('slug', { message: 'tenants.errors.slugTaken' });
 
-              signUp.mutate(values);
-            })}>
-            <input
-              ref={website}
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden
-              className="absolute -left-[9999px] size-px opacity-0"
-            />
+                signUp.mutate(values);
+              })}>
+              <input
+                ref={website}
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden
+                className="absolute -left-[9999px] size-px opacity-0"
+              />
 
-            <Step number={1} title={t('company')} hint={t('companyStepHint')}>
-              <FormField
-                label={t('companyName')}
-                htmlFor="company_name"
-                error={errors.company_name?.message}
-                hint={t('companyNameHint')}>
-                <Input
-                  id="company_name"
-                  autoFocus
-                  autoComplete="organization"
-                  placeholder={t('clinicNamePlaceholder')}
-                  className="h-11"
-                  aria-invalid={Boolean(errors.company_name)}
-                  {...companyName}
-                />
-              </FormField>
+              <Step number={1} title={t('company')} hint={t('companyStepHint')}>
+                <FormField
+                  label={t('companyName')}
+                  htmlFor="company_name"
+                  error={errors.company_name?.message}
+                  hint={t('companyNameHint')}>
+                  <Input
+                    id="company_name"
+                    autoFocus
+                    autoComplete="organization"
+                    placeholder={t('clinicNamePlaceholder')}
+                    className="h-11"
+                    aria-invalid={Boolean(errors.company_name)}
+                    {...companyName}
+                  />
+                </FormField>
 
-              <FormField
-                label={t('slug')}
-                htmlFor="slug"
-                error={errors.slug?.message ?? liveError}
-                hint={t('slugHint')}>
-                <div
-                  className={cn(
-                    'flex h-11 items-center overflow-hidden rounded-lg border border-input bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)] transition-[border-color,box-shadow] duration-150 focus-within:border-primary/60 focus-within:ring-3 focus-within:ring-primary/12',
-                    (errors.slug || liveError) && 'border-destructive ring-3 ring-destructive/12',
-                  )}>
-                  <span className="hidden pl-3 text-sm text-muted-foreground sm:block">https://</span>
-                  <input
-                    id="slug"
+                <FormField
+                  label={t('slug')}
+                  htmlFor="slug"
+                  error={errors.slug?.message ?? liveError}
+                  hint={t('slugHint')}>
+                  <div
+                    className={cn(
+                      'flex h-11 items-center overflow-hidden rounded-lg border border-input bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)] transition-[border-color,box-shadow] duration-150 focus-within:border-primary/60 focus-within:ring-3 focus-within:ring-primary/12',
+                      (errors.slug || liveError) && 'border-destructive ring-3 ring-destructive/12',
+                    )}>
+                    <span className="hidden pl-3 text-sm text-muted-foreground sm:block">https://</span>
+                    <input
+                      id="slug"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      placeholder="sentosa-medika"
+                      aria-invalid={Boolean(errors.slug ?? liveError)}
+                      aria-describedby="slug-status"
+                      className="h-full min-w-0 flex-1 bg-transparent pl-3 text-base font-medium outline-none placeholder:font-normal placeholder:text-muted-foreground sm:pl-0.5 sm:text-sm"
+                      {...form.register('slug', {
+                        onChange: (event) => {
+                          setSlugEdited(true);
+                          form.setValue('slug', event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''));
+                        },
+                      })}
+                    />
+                    <span className="shrink-0 pr-2 text-sm text-muted-foreground">.{ROOT_DOMAIN}</span>
+                    <SlugStatus slug={slug} availability={availability} />
+                  </div>
+                </FormField>
+
+                <FormField
+                  label={t('branchName')}
+                  htmlFor="branch_name"
+                  error={errors.branch_name?.message}
+                  hint={t('branchNameHint')}>
+                  <Input
+                    id="branch_name"
+                    placeholder={t('branchNamePlaceholder')}
+                    className="h-11"
+                    aria-invalid={Boolean(errors.branch_name)}
+                    {...form.register('branch_name')}
+                  />
+                </FormField>
+              </Step>
+
+              <Step number={2} title={t('you')} hint={t('youStepHint')}>
+                <FormField
+                  label={t('fullName')}
+                  htmlFor="full_name"
+                  error={errors.full_name?.message}
+                  hint={t('fullNameHint')}>
+                  <Input
+                    id="full_name"
+                    autoComplete="name"
+                    className="h-11"
+                    aria-invalid={Boolean(errors.full_name)}
+                    {...form.register('full_name')}
+                  />
+                </FormField>
+                <FormField label={t('email')} htmlFor="email" error={errors.email?.message} hint={t('emailHint')}>
+                  <Input
+                    id="email"
+                    type="email"
+                    inputMode="email"
                     autoCapitalize="none"
                     autoCorrect="off"
-                    spellCheck={false}
-                    placeholder="sentosa-medika"
-                    aria-invalid={Boolean(errors.slug ?? liveError)}
-                    aria-describedby="slug-status"
-                    className="h-full min-w-0 flex-1 bg-transparent pl-3 text-base font-medium outline-none placeholder:font-normal placeholder:text-muted-foreground/70 sm:pl-0.5 sm:text-sm"
-                    {...form.register('slug', {
-                      onChange: (event) => {
-                        setSlugEdited(true);
-                        form.setValue('slug', event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''));
-                      },
-                    })}
+                    autoComplete="email"
+                    className="h-11"
+                    aria-invalid={Boolean(errors.email)}
+                    {...form.register('email')}
                   />
-                  <span className="shrink-0 pr-2 text-sm text-muted-foreground">.{ROOT_DOMAIN}</span>
-                  <SlugStatus slug={slug} availability={availability} />
-                </div>
-              </FormField>
+                </FormField>
+                <FormField label={t('password')} htmlFor="password" error={errors.password?.message}>
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      className="h-11 pr-11"
+                      aria-invalid={Boolean(errors.password)}
+                      aria-describedby="password-strength"
+                      {...form.register('password')}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((shown) => !shown)}
+                      aria-label={showPassword ? t('hidePassword') : t('showPassword')}
+                      className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground">
+                      {showPassword ? (
+                        <EyeOffIcon className="size-4" aria-hidden />
+                      ) : (
+                        <EyeIcon className="size-4" aria-hidden />
+                      )}
+                    </button>
+                  </div>
+                  <PasswordStrength password={password} />
+                </FormField>
+              </Step>
 
-              <FormField
-                label={t('branchName')}
-                htmlFor="branch_name"
-                error={errors.branch_name?.message}
-                hint={t('branchNameHint')}>
-                <Input
-                  id="branch_name"
-                  placeholder={t('branchNamePlaceholder')}
-                  className="h-11"
-                  aria-invalid={Boolean(errors.branch_name)}
-                  {...form.register('branch_name')}
-                />
-              </FormField>
-            </Step>
+              <div className="flex flex-col gap-3">
+                {/* Busy until the clinic's page loads: success navigates to another host. */}
+                <Button type="submit" size="lg" disabled={busy} className="h-12 text-base">
+                  {busy ? (
+                    <>
+                      <LoaderCircleIcon className="animate-spin" aria-hidden />
+                      {t('creating')}
+                    </>
+                  ) : (
+                    t('submit')
+                  )}
+                </Button>
+                <p className="text-center text-xs leading-relaxed text-muted-foreground">{t('terms')}</p>
+              </div>
+            </form>
 
-            <Step number={2} title={t('you')} hint={t('youStepHint')}>
-              <FormField
-                label={t('fullName')}
-                htmlFor="full_name"
-                error={errors.full_name?.message}
-                hint={t('fullNameHint')}>
-                <Input
-                  id="full_name"
-                  autoComplete="name"
-                  className="h-11"
-                  aria-invalid={Boolean(errors.full_name)}
-                  {...form.register('full_name')}
-                />
-              </FormField>
-              <FormField label={t('email')} htmlFor="email" error={errors.email?.message} hint={t('emailHint')}>
-                <Input
-                  id="email"
-                  type="email"
-                  inputMode="email"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  autoComplete="email"
-                  className="h-11"
-                  aria-invalid={Boolean(errors.email)}
-                  {...form.register('email')}
-                />
-              </FormField>
-              <FormField label={t('password')} htmlFor="password" error={errors.password?.message}>
-                <div className="relative">
-                  <Input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="new-password"
-                    className="h-11 pr-11"
-                    aria-invalid={Boolean(errors.password)}
-                    aria-describedby="password-strength"
-                    {...form.register('password')}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((shown) => !shown)}
-                    aria-label={showPassword ? t('hidePassword') : t('showPassword')}
-                    className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground">
-                    {showPassword ? (
-                      <EyeOffIcon className="size-4" aria-hidden />
-                    ) : (
-                      <EyeIcon className="size-4" aria-hidden />
-                    )}
-                  </button>
-                </div>
-                <PasswordStrength password={password} />
-              </FormField>
-            </Step>
-
-            <div className="flex flex-col gap-3">
-              {/* Busy until the clinic's page loads: success navigates to another host. */}
-              <Button type="submit" size="lg" disabled={busy} className="h-12 text-base">
-                {busy ? (
-                  <>
-                    <LoaderCircleIcon className="animate-spin" aria-hidden />
-                    {t('creating')}
-                  </>
-                ) : (
-                  t('submit')
-                )}
-              </Button>
-              <p className="text-center text-xs leading-relaxed text-muted-foreground">{t('terms')}</p>
-            </div>
-          </form>
-
-          <SignupPreview control={form.control} />
-        </div>
+            <SignupPreview control={form.control} />
+          </div>
+        </main>
       </div>
     </div>
   );

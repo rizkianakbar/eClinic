@@ -70,7 +70,7 @@ export function PatientSearch(props: PatientSearchProps) {
           aria-label={t('patients.search.label')}
           placeholder={t('patients.search.placeholder')}
           className={cn(
-            'w-full min-w-0 bg-card pr-3 pl-11 text-base text-foreground outline-none placeholder:text-muted-foreground/70',
+            'w-full min-w-0 bg-card pr-3 pl-11 text-base text-foreground outline-none placeholder:text-muted-foreground',
             palette
               ? 'h-12 rounded-lg'
               : 'h-12 rounded-xl border border-input shadow-[0_1px_2px_rgb(20_32_29/0.04)] transition-[border-color,box-shadow] focus:border-primary/60 focus:ring-3 focus:ring-primary/12',

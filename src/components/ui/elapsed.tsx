@@ -3,6 +3,7 @@
 import { ClockIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
+import { elapsed } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 
 type ElapsedProps = {
@@ -29,12 +30,8 @@ export function Elapsed(props: ElapsedProps) {
   const t = useTranslations('common.elapsed');
   const minutes = minutesBetween(props.since, now);
 
-  const label =
-    minutes < 1
-      ? t('new')
-      : minutes < 60
-        ? t('minutes', { minutes })
-        : t('hours', { hours: Math.floor(minutes / 60), minutes: minutes % 60 });
+  const { key, values } = elapsed(minutes);
+  const label = minutes < 1 ? t('new') : t(key, values);
 
   return (
     <span

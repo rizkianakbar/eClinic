@@ -40,6 +40,13 @@ export const dispensePayloadSchema = z.object({
   ),
 });
 
+export const closeStaleSchema = z.object({
+  visit_ids: z.array(z.uuid()).min(1).max(200),
+  reason: z.string().trim().min(1, 'pharmacy.errors.reasonRequired').max(200, 'pharmacy.errors.reasonMax'),
+});
+
+export type CloseStaleValues = z.output<typeof closeStaleSchema>;
+
 type PlannedItem = { id: string; medicineId: string; qty: number };
 
 /** Same order the database dispenses in. */

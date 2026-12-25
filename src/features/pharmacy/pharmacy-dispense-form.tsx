@@ -165,7 +165,7 @@ export function PharmacyDispenseForm(props: PharmacyDispenseFormProps) {
             {notGiven ? t('pharmacy.form.notGivenUndo') : t('pharmacy.form.markNotGiven')}
           </label>
           {notGiven && (
-            <div className="reveal flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <div className="reveal flex w-full min-w-0 flex-wrap sm:w-auto sm:flex-1 items-center gap-2">
               <Input
                 className="h-8 max-w-xs flex-1"
                 aria-label={t('pharmacy.form.reasonLabel')}
@@ -182,7 +182,7 @@ export function PharmacyDispenseForm(props: PharmacyDispenseFormProps) {
                       key={key}
                       type="button"
                       className={cn(
-                        'h-7 rounded-md border px-2 text-xs transition-colors',
+                        'h-7 pointer-coarse:h-9 rounded-md border px-2 text-xs transition-colors',
                         values[index]?.reason === reason
                           ? 'border-foreground bg-foreground text-background'
                           : 'bg-card hover:bg-muted',

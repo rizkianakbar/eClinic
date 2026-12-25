@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { chartGrid } from '@/features/reports/reports.lib';
 import { INTL_LOCALE } from '@/i18n/locales';
 import { formatRupiah, formatRupiahCompact } from '@/lib/money';
 import { cn } from '@/lib/utils';
@@ -27,7 +28,8 @@ export function HomeOwnerTrend(props: HomeOwnerTrendProps) {
   const dayLabel = new Intl.DateTimeFormat(INTL_LOCALE[locale], { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const [selected, setSelected] = useState(props.metrics[0].key);
   const metric = props.metrics.find((entry) => entry.key === selected) ?? props.metrics[0];
-  const peak = Math.max(1, ...metric.series.map((entry) => entry.value));
+  const top = Math.max(0, ...metric.series.map((entry) => entry.value));
+  const peak = top || 1;
   const format = (value: number) => (metric.unit === 'rupiah' ? formatRupiahCompact(value, locale) : String(value));
 
   const formatFull = (value: number) =>
@@ -94,7 +96,7 @@ export function HomeOwnerTrend(props: HomeOwnerTrendProps) {
 
       <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
         <div className="relative flex-1 pl-16" style={{ minHeight: '11rem' }}>
-          {[1, 0.5, 0].map((fraction) => (
+          {chartGrid(top).map((fraction) => (
             <div
               key={fraction}
               className="absolute inset-x-0 flex items-center gap-2"
@@ -144,8 +146,8 @@ export function HomeOwnerTrend(props: HomeOwnerTrendProps) {
             <li
               key={entry.day}
               className={cn(
-                'min-w-0 flex-1 whitespace-nowrap',
-                index === metric.series.length - 1 && 'font-semibold text-foreground max-sm:text-right',
+                'flex min-w-0 flex-1 justify-center whitespace-nowrap',
+                index === metric.series.length - 1 && 'font-semibold text-foreground max-sm:justify-end',
                 (metric.series.length - 1 - index) % 3 !== 0 && 'max-sm:invisible',
               )}>
               {index === metric.series.length - 1 ? t('today') : weekday.format(new Date(entry.day))}

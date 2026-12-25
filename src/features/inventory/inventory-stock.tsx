@@ -1,6 +1,7 @@
-import { PackageSearchIcon } from 'lucide-react';
+import { PackageSearchIcon, PlusIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import { buttonVariants } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { PageLinks } from '@/components/ui/page-links';
 import { segmentedGroup, segmentedItem } from '@/components/ui/segmented';
@@ -53,6 +54,14 @@ export function InventoryStock(props: InventoryStockProps) {
         </div>
         <InventorySearch query={props.query} placeholder={t('searchMedicine')} />
       </div>
+      {props.filter === 'low' && props.stock.length > 0 && (
+        <Link
+          href="/inventory/purchases/new?low=1"
+          className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'w-fit')}>
+          <PlusIcon />
+          {t('stock.purchaseLow')}
+        </Link>
+      )}
       {props.filter === 'expiring' && (
         <p className="text-sm text-muted-foreground">
           {t('stock.expiringNote', { months: NEAR_EXPIRY_MONTHS, date: formatDate(props.cutoff, locale) })}
@@ -84,9 +93,11 @@ export function InventoryStock(props: InventoryStockProps) {
               const expiringSoon = item.earliestExpiry !== null && item.earliestExpiry <= props.cutoff;
 
               return (
-                <TableRow key={item.medicineId}>
+                <TableRow key={item.medicineId} className="relative">
                   <TableCell>
-                    <Link href={`/inventory/medicines/${item.medicineId}`} className="font-medium hover:underline">
+                    <Link
+                      href={`/inventory/medicines/${item.medicineId}`}
+                      className="font-medium after:absolute after:inset-0 hover:underline">
                       {item.name}
                     </Link>
                     <span
@@ -178,7 +189,7 @@ function StockLevel(props: StockLevelProps) {
           className={cn(
             'inline-flex h-5 items-center rounded-md text-xs',
             props.level === 'ok'
-              ? 'text-muted-foreground/70'
+              ? 'text-muted-foreground'
               : 'bg-status-cancelled-soft px-1.5 font-medium text-status-cancelled',
           )}>
           {t(`level.${props.level}`)}

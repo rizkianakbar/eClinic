@@ -24,7 +24,7 @@ export function AppShellTabs(props: AppShellTabsProps) {
   const [highlight, setHighlight] = useState<Highlight>(null);
   const [stuck, setStuck] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
-  const nav = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLDivElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
   const [pending, setPending] = useState<string | null>(null);
   const [seenPath, setSeenPath] = useState(pathname);
@@ -116,7 +116,9 @@ export function AppShellTabs(props: AppShellTabsProps) {
   return (
     <>
       <div ref={sentinel} aria-hidden className="h-px" />
-      <div
+      <nav
+        aria-label={t('nav.main')}
+        onMouseLeave={() => setHighlight(null)}
         data-stuck={stuck ? '' : undefined}
         className={cn(
           'sticky top-0 z-40 overflow-x-clip border-b bg-card/90 backdrop-blur-md transition-shadow duration-200',
@@ -131,16 +133,14 @@ export function AppShellTabs(props: AppShellTabsProps) {
           </span>
         </Link>
         <div className="shell-dock-row flex items-center px-2 sm:px-4 lg:px-6">
-          <nav
+          <div
             ref={nav}
-            aria-label={t('nav.main')}
             className={cn(
               'relative -mb-px flex min-w-0 flex-1 items-stretch overflow-x-auto scrollbar-none',
               stuck && 'pr-13',
               SCROLL_EDGE_FADE,
             )}
-            onScroll={(event) => markScrollEdges(event.currentTarget)}
-            onMouseLeave={() => setHighlight(null)}>
+            onScroll={(event) => markScrollEdges(event.currentTarget)}>
             <span
               aria-hidden
               className={cn(
@@ -191,9 +191,9 @@ export function AppShellTabs(props: AppShellTabsProps) {
                 </Link>
               );
             })}
-          </nav>
+          </div>
         </div>
-      </div>
+      </nav>
     </>
   );
 }

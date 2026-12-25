@@ -2,6 +2,7 @@ import { useLocale } from 'next-intl';
 import { type AppLocale, INTL_LOCALE } from '@/i18n/locales';
 import { formatRupiah, formatRupiahCompact } from '@/lib/money';
 import { cn } from '@/lib/utils';
+import { chartGrid } from './reports.lib';
 
 type ReportsBarChartProps = {
   series: { day: string; value: number }[];
@@ -29,7 +30,8 @@ function chartDates(locale: AppLocale) {
 export function ReportsBarChart(props: ReportsBarChartProps) {
   const locale = useLocale();
   const { short, weekday } = chartDates(locale);
-  const peak = Math.max(1, ...props.series.map((entry) => entry.value));
+  const top = Math.max(0, ...props.series.map((entry) => entry.value));
+  const peak = top || 1;
   const format = (value: number) => (props.unit === 'rupiah' ? formatRupiahCompact(value, locale) : String(value));
   const full = (value: number) => (props.unit === 'rupiah' ? formatRupiah(value) : String(value));
   const every = Math.max(1, Math.ceil(props.series.length / 10));
@@ -38,7 +40,7 @@ export function ReportsBarChart(props: ReportsBarChartProps) {
   return (
     <div className="flex flex-col">
       <div className="relative h-48 pl-16">
-        {[1, 0.5, 0].map((fraction) => (
+        {chartGrid(top).map((fraction) => (
           <div
             key={fraction}
             className="absolute inset-x-0 flex items-center gap-2"
@@ -87,7 +89,7 @@ export function ReportsBarChart(props: ReportsBarChartProps) {
           <li
             key={entry.day}
             className={cn(
-              'min-w-0 flex-1 overflow-visible whitespace-nowrap',
+              'flex min-w-0 flex-1 justify-center whitespace-nowrap',
               index % (every * 2) !== 0 && 'max-sm:invisible',
             )}>
             {index % every === 0

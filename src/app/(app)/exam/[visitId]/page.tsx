@@ -329,7 +329,7 @@ export default async function ExamPage(props: PageProps<'/exam/[visitId]'>) {
                       {item.label}
                     </span>
                     {!item.required && !item.done && (
-                      <span className="text-xs text-muted-foreground/70">{t('exam.check.optional')}</span>
+                      <span className="text-xs text-muted-foreground">{t('exam.check.optional')}</span>
                     )}
                   </a>
                 </li>

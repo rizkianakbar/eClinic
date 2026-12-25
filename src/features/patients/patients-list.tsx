@@ -57,12 +57,16 @@ export function PatientsList(props: PatientsListProps) {
               <TableHead className="hidden md:table-cell">{t('patients.list.contact')}</TableHead>
               <TableHead className="hidden sm:table-cell">{t('patients.list.lastVisit')}</TableHead>
               <TableHead className="hidden text-right xl:table-cell">{t('patients.list.visits')}</TableHead>
-              <TableHead className="w-8" />
+              <TableHead className="w-8">
+                <span className="sr-only">{t('common.actions')}</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {props.patients.map((patient) => (
-              <TableRow key={patient.id} className={patient.is_active ? 'group relative' : 'group relative opacity-60'}>
+              <TableRow
+                key={patient.id}
+                className={patient.is_active ? 'group relative' : 'group relative text-muted-foreground'}>
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">

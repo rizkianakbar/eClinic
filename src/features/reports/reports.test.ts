@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  chartGrid,
   exportFileName,
   isExportReport,
   parseRange,
@@ -89,5 +90,11 @@ describe('profitLossStatement', () => {
     });
 
     expect(profitLossStatement({ revenue: 0, medicine_cost: 0, expenses: 10, profit: -10 }).netMargin).toBeNull();
+  });
+});
+
+describe('chartGrid', () => {
+  it('never repeats a label', () => {
+    expect([0, 1, 2].map(chartGrid)).toEqual([[0], [1, 0], [1, 0.5, 0]]);
   });
 });

@@ -272,7 +272,11 @@ function Access() {
     <section id="akses" className="scroll-mt-20 border-t px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto flex max-w-6xl flex-col gap-12">
         <SectionHeading title={t('site.access.title')} lead={t('site.access.lead')} />
-        <div className="relative overflow-x-auto rounded-xl border bg-card">
+        <section
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: on phones the table scrolls sideways; focus lets the keyboard scroll it.
+          tabIndex={0}
+          aria-label={t('site.access.title')}
+          className="relative overflow-x-auto rounded-xl border bg-card">
           <table className="w-full min-w-176 border-collapse text-sm">
             <caption className="sr-only">{t('site.access.caption')}</caption>
             <thead>
@@ -313,7 +317,7 @@ function Access() {
               ))}
             </tbody>
           </table>
-        </div>
+        </section>
       </div>
     </section>
   );

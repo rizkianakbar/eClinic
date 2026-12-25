@@ -28,7 +28,7 @@ export function InventoryPurchase(props: InventoryPurchaseProps) {
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-sm font-semibold text-secondary-foreground">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-sm font-semibold text-secondary-foreground">
               {initials(purchase.supplier?.name ?? '?')}
             </span>
             <div className="flex flex-col gap-1">
@@ -48,7 +48,7 @@ export function InventoryPurchase(props: InventoryPurchaseProps) {
               </div>
             </div>
           </div>
-          <div className="text-right">
+          <div className="sm:text-right">
             <p className="text-xs text-muted-foreground">{t('purchase.total')}</p>
             <p className="numeral text-[1.75rem]">{formatRupiah(purchase.total)}</p>
           </div>

@@ -79,6 +79,8 @@ export function ExpensesDialog(props: ExpensesDialogProps) {
               </span>
               <Input
                 id="expense_amount"
+                aria-describedby="expense_amount-message"
+                aria-invalid={Boolean(errors.amount)}
                 inputMode="numeric"
                 autoFocus
                 autoComplete="off"

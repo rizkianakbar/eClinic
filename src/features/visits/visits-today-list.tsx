@@ -91,7 +91,7 @@ export function VisitsTodayList(props: VisitsTodayListProps) {
                     href={`/patients/${visit.patient_id}`}
                     className={cn(
                       'grid grid-cols-[2.75rem_2.25rem_minmax(0,1fr)_6.5rem] items-center gap-3 px-4 py-2.5 hover:bg-muted/50 md:grid-cols-[2.75rem_2.25rem_minmax(0,1.3fr)_minmax(0,1fr)_3.5rem_6.5rem]',
-                      visit.status === 'cancelled' && 'opacity-60',
+                      visit.status === 'cancelled' && 'text-muted-foreground',
                     )}>
                     <span className="tabular text-[0.8125rem] text-muted-foreground">
                       {formatTime(visit.created_at, locale)}

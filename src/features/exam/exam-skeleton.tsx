@@ -148,7 +148,7 @@ export function ExamSkeleton() {
                     aria-hidden
                   />
                   <span className="flex-1 text-muted-foreground">{t(`exam.check.${key}`)}</span>
-                  {!required && <span className="text-xs text-muted-foreground/70">{t('exam.check.optional')}</span>}
+                  {!required && <span className="text-xs text-muted-foreground">{t('exam.check.optional')}</span>}
                 </li>
               ))}
             </ol>

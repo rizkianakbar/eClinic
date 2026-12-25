@@ -73,8 +73,8 @@ export function InventoryOpnameForm(props: InventoryOpnameFormProps) {
         value={filter}
         onChange={(event) => setFilter(event.target.value)}
       />
-      <Table>
-        <TableHeader>
+      <Table className="max-sm:block">
+        <TableHeader className="max-sm:hidden">
           <TableRow>
             <TableHead>{t('opname.colMedicine')}</TableHead>
             <TableHead>{t('opname.colBatch')}</TableHead>
@@ -85,24 +85,42 @@ export function InventoryOpnameForm(props: InventoryOpnameFormProps) {
             <TableHead className="min-w-48">{t('opname.colReason')}</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody className="max-sm:block">
           {props.batches.map((batch, index) => {
             const counted = rows[index]?.counted ?? '';
             const difference = /^\d+$/.test(counted) ? Number(counted) - batch.qty_on_hand : null;
             const hidden = needle !== '' && !(batch.medicine?.name ?? '').toLowerCase().includes(needle);
 
             return (
-              <TableRow key={batch.id} className={cn(hidden && 'hidden')}>
-                <TableCell className="font-medium">{batch.medicine?.name}</TableCell>
-                <TableCell className="tabular">{batch.batch_no}</TableCell>
-                <TableCell className={cn(batch.expiry_date <= props.today && 'font-medium text-destructive')}>
+              <TableRow
+                key={batch.id}
+                className={cn('max-sm:flex max-sm:flex-wrap max-sm:items-center', hidden && 'hidden max-sm:hidden')}>
+                <TableCell className="font-medium max-sm:w-full max-sm:pb-0">
+                  {batch.medicine?.name}
+                  <span
+                    className={cn(
+                      'tabular block text-[0.8125rem] font-normal sm:hidden',
+                      batch.expiry_date <= props.today ? 'text-destructive' : 'text-muted-foreground',
+                    )}>
+                    {batch.batch_no} · {formatDate(batch.expiry_date, locale)}
+                  </span>
+                </TableCell>
+                <TableCell className="tabular hidden sm:table-cell">{batch.batch_no}</TableCell>
+                <TableCell
+                  className={cn(
+                    'hidden sm:table-cell',
+                    batch.expiry_date <= props.today && 'font-medium text-destructive',
+                  )}>
                   {formatDate(batch.expiry_date, locale)}
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="max-sm:flex-1 max-sm:pl-4 sm:text-right">
+                  <span className="text-muted-foreground sm:hidden">{t('opname.colSystem')} </span>
                   {batch.qty_on_hand} {batch.medicine?.unit}
                 </TableCell>
                 <TableCell>
                   <Input
+                    className="max-sm:w-24"
+                    placeholder={t('opname.colCounted')}
                     aria-label={t('opnameForm.countedLabel', {
                       medicine: batch.medicine?.name ?? '',
                       batch: batch.batch_no,
@@ -112,10 +130,14 @@ export function InventoryOpnameForm(props: InventoryOpnameFormProps) {
                     {...form.register(`rows.${index}.counted`)}
                   />
                 </TableCell>
-                <TableCell className={cn(difference !== null && difference !== 0 && 'font-medium text-destructive')}>
+                <TableCell
+                  className={cn(
+                    'max-sm:w-14',
+                    difference !== null && difference !== 0 && 'font-medium text-destructive',
+                  )}>
                   {difference === null ? '' : difference > 0 ? `+${difference}` : difference}
                 </TableCell>
-                <TableCell>
+                <TableCell className="max-sm:w-full max-sm:pt-0 max-sm:pl-4 max-sm:empty:hidden">
                   {difference !== null && difference !== 0 && (
                     <Input
                       aria-label={t('opnameForm.reasonLabel')}

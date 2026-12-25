@@ -2,7 +2,13 @@ import 'server-only';
 import { todayInJakarta } from '@/lib/dates';
 import type { ActionResult } from '@/lib/query';
 import type { SupabaseClient } from '@/lib/supabase/server';
-import { availableFromBatches, type DispenseValues, pharmacyErrorMessage, type StockBatch } from './pharmacy.lib';
+import {
+  availableFromBatches,
+  type CloseStaleValues,
+  type DispenseValues,
+  pharmacyErrorMessage,
+  type StockBatch,
+} from './pharmacy.lib';
 
 const VISIT_SELECT =
   'id, status, queue_no, payer_type, visit_date, updated_at, patient:patients(full_name, mrn, birth_date, sex), poli:polis(name), doctor:profiles!visits_doctor_id_fkey(full_name)';
@@ -93,4 +99,31 @@ export async function dispense(
   });
 
   return error ? { ok: false, error: pharmacyErrorMessage(error) } : { ok: true, data: undefined };
+}
+
+/** Hands nothing over: every medicine is marked not given, and the visit goes on to the cashier. Earlier days only. */
+export async function closeStalePrescriptions(
+  supabase: SupabaseClient,
+  values: CloseStaleValues,
+): Promise<ActionResult> {
+  const { data, error } = await supabase
+    .from('visits')
+    .select('id, prescriptions(items:prescription_items(id))')
+    .in('id', values.visit_ids)
+    .eq('status', 'to_pharmacy')
+    .lt('visit_date', todayInJakarta());
+
+  if (error) return { ok: false, error: 'pharmacy.errors.failed' };
+
+  for (const visit of data) {
+    const items = [visit.prescriptions].flat().flatMap((prescription) => prescription?.items ?? []);
+
+    const result = await dispense(supabase, visit.id, {
+      not_given: items.map((item) => ({ prescription_item_id: item.id, reason: values.reason })),
+    });
+
+    if (!result.ok) return result;
+  }
+
+  return { ok: true, data: undefined };
 }

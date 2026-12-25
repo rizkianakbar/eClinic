@@ -3,6 +3,7 @@ import {
   addDays,
   addMonths,
   daysBetween,
+  elapsed,
   formatDate,
   formatDateTime,
   formatTime,
@@ -73,5 +74,14 @@ describe('relativeDay', () => {
     expect(relativeDay('2024-11-12', '2026-11-12')).toBe('2 tahun yang lalu');
     expect(relativeDay('2026-11-11', '2026-11-12', 'en')).toBe('Yesterday');
     expect(relativeDay('2026-11-07', '2026-11-12', 'en')).toBe('5 days ago');
+  });
+});
+
+describe('elapsed', () => {
+  it('moves from minutes to hours to days', () => {
+    expect(elapsed(59)).toMatchObject({ key: 'minutes', values: { minutes: 59 } });
+    expect(elapsed(60)).toMatchObject({ key: 'hours', values: { hours: 1, minutes: 0 } });
+    expect(elapsed(1439)).toMatchObject({ key: 'hours', values: { hours: 23, minutes: 59 } });
+    expect(elapsed(1440)).toMatchObject({ key: 'days', values: { days: 1 } });
   });
 });

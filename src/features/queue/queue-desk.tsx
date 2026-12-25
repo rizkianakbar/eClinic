@@ -14,6 +14,7 @@ import { ageInYears } from '@/features/patients/patients.lib';
 import { toHourMinute } from '@/features/schedules/schedules.lib';
 import type { PracticeSession } from '@/features/visits/visits.lib';
 import { STATION_COLORS } from '@/features/visits/visits-journey-line';
+import { elapsed } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 import { callVisitAction, skipVisitAction, startExamAction } from './queue.actions';
 import { type DeskDetails, useDeskDetails, useQueueAction, useQueueBoard } from './queue.hooks';
@@ -59,9 +60,8 @@ export function QueueDesk(props: QueueDeskProps) {
   const quota = props.sessions.reduce((sum, session) => sum + session.quota, 0);
   const taken = props.sessions.reduce((sum, session) => sum + session.taken, 0);
 
-  const longest = waiting.reduce(
-    (max, visit) => Math.max(max, minutesSince(visit.created_at ?? visit.updated_at, props.now)),
-    0,
+  const longest = elapsed(
+    waiting.reduce((max, visit) => Math.max(max, minutesSince(visit.created_at ?? visit.updated_at, props.now)), 0),
   );
 
   const seen = lanes.toPharmacy.length + lanes.toCashier.length + lanes.done.length;
@@ -116,10 +116,7 @@ export function QueueDesk(props: QueueDeskProps) {
                 ? t('queue.desk.waitingEmpty')
                 : t('queue.desk.waitingHint', {
                     triaged,
-                    longest:
-                      longest < 60
-                        ? t('common.elapsed.minutes', { minutes: longest })
-                        : t('common.elapsed.hours', { hours: Math.floor(longest / 60), minutes: longest % 60 }),
+                    longest: t(`common.elapsed.${longest.key}`, longest.values),
                   })}
             </dd>
           </DayFigure>

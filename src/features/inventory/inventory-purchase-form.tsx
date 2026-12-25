@@ -11,7 +11,10 @@ import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PrescriptionsMedicinePicker } from '@/features/prescriptions/prescriptions-medicine-picker';
+import {
+  type PickedMedicine,
+  PrescriptionsMedicinePicker,
+} from '@/features/prescriptions/prescriptions-medicine-picker';
 import { useMessage } from '@/i18n/message';
 import { formatRupiah, parseRupiah } from '@/lib/money';
 import { useActionMutation } from '@/lib/query';
@@ -21,6 +24,7 @@ import { type PurchaseFormInput, type PurchaseFormValues, purchaseFormSchema } f
 type InventoryPurchaseFormProps = {
   today: string;
   suppliers: { id: string; name: string }[];
+  suggested?: { medicine: PickedMedicine; qty: string }[];
 };
 
 const EMPTY_LINE = { medicine: null, batch_no: '', expiry_date: '', qty: '', unit_cost: '' };
@@ -34,7 +38,13 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
 
   const form = useForm<PurchaseFormInput, unknown, PurchaseFormValues>({
     resolver: zodResolver(purchaseFormSchema(props.today)),
-    defaultValues: { supplier_id: '', invoice_no: '', purchase_date: props.today, note: '', items: [EMPTY_LINE] },
+    defaultValues: {
+      supplier_id: '',
+      invoice_no: '',
+      purchase_date: props.today,
+      note: '',
+      items: props.suggested?.length ? props.suggested.map((line) => ({ ...EMPTY_LINE, ...line })) : [EMPTY_LINE],
+    },
   });
 
   const lines = useFieldArray({ control: form.control, name: 'items' });
@@ -88,9 +98,12 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
         </FormField>
       </div>
 
+      {props.suggested && props.suggested.length > 0 && (
+        <p className="-mb-3 text-sm text-muted-foreground">{t('purchaseForm.suggestedHint')}</p>
+      )}
       <div className="overflow-x-auto">
-        <Table>
-          <TableHeader>
+        <Table className="max-sm:block">
+          <TableHeader className="max-sm:hidden">
             <TableRow>
               <TableHead className="min-w-56">{t('purchase.colMedicine')}</TableHead>
               <TableHead className="min-w-28">{t('purchase.colBatch')}</TableHead>
@@ -98,10 +111,12 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
               <TableHead className="min-w-20">{t('purchase.colQty')}</TableHead>
               <TableHead className="min-w-28">{t('purchase.colCost')}</TableHead>
               <TableHead className="text-right">{t('purchase.colSubtotal')}</TableHead>
-              <TableHead />
+              <TableHead>
+                <span className="sr-only">{tc('actions')}</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="max-sm:block">
             {lines.fields.map((field, index) => {
               const lineErrors = errors.items?.[index];
 
@@ -113,8 +128,10 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
                 lineErrors?.unit_cost?.message;
 
               return (
-                <TableRow key={field.id} className="align-top">
-                  <TableCell>
+                <TableRow
+                  key={field.id}
+                  className="align-top max-sm:grid max-sm:grid-cols-2 max-sm:items-end max-sm:px-1">
+                  <TableCell className="max-sm:col-span-2">
                     <Controller
                       control={form.control}
                       name={`items.${index}.medicine`}
@@ -131,14 +148,20 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
                       <p className="mt-1 text-sm whitespace-normal text-destructive">{message(lineMessage)}</p>
                     )}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="max-sm:px-3">
+                    <span className="mb-1 block text-xs text-muted-foreground sm:hidden" aria-hidden>
+                      {t('purchase.colBatch')}
+                    </span>
                     <Input
                       aria-label={t('purchase.colBatch')}
                       aria-invalid={Boolean(lineErrors?.batch_no)}
                       {...form.register(`items.${index}.batch_no`)}
                     />
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="max-sm:px-3">
+                    <span className="mb-1 block text-xs text-muted-foreground sm:hidden" aria-hidden>
+                      {t('purchase.colExpiry')}
+                    </span>
                     <Input
                       aria-label={t('purchase.colExpiry')}
                       type="date"
@@ -147,7 +170,10 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
                       {...form.register(`items.${index}.expiry_date`)}
                     />
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="max-sm:px-3">
+                    <span className="mb-1 block text-xs text-muted-foreground sm:hidden" aria-hidden>
+                      {t('purchase.colQty')}
+                    </span>
                     <Input
                       aria-label={t('purchase.colQty')}
                       inputMode="numeric"
@@ -155,7 +181,10 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
                       {...form.register(`items.${index}.qty`)}
                     />
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="max-sm:px-3">
+                    <span className="mb-1 block text-xs text-muted-foreground sm:hidden" aria-hidden>
+                      {t('purchaseForm.unitCost')}
+                    </span>
                     <Input
                       aria-label={t('purchaseForm.unitCost')}
                       inputMode="numeric"
@@ -163,8 +192,10 @@ export function InventoryPurchaseForm(props: InventoryPurchaseFormProps) {
                       {...form.register(`items.${index}.unit_cost`)}
                     />
                   </TableCell>
-                  <TableCell className="text-right">{formatRupiah(subtotals[index] ?? 0)}</TableCell>
-                  <TableCell>
+                  <TableCell className="max-sm:self-center sm:text-right">
+                    {formatRupiah(subtotals[index] ?? 0)}
+                  </TableCell>
+                  <TableCell className="max-sm:text-right">
                     <Button
                       type="button"
                       variant="ghost"

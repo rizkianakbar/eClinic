@@ -1,5 +1,6 @@
 'use client';
 
+import { EllipsisIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -13,6 +14,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { type ActionResult, useActionMutation } from '@/lib/query';
 
 type SettingsActiveToggleProps = {
@@ -21,7 +28,7 @@ type SettingsActiveToggleProps = {
   action: (id: string, isActive: boolean) => Promise<ActionResult>;
   name: string;
   consequence: string;
-  size?: 'sm' | 'xs';
+  confirm?: boolean;
 };
 
 export function SettingsActiveToggle(props: SettingsActiveToggleProps) {
@@ -34,14 +41,40 @@ export function SettingsActiveToggle(props: SettingsActiveToggleProps) {
     toggle.mutate(isActive, {
       onSuccess: () => {
         setConfirming(false);
-        toast.success(t(isActive ? 'activated' : 'deactivated', { name: props.name }));
+
+        if (isActive || props.confirm)
+          return toast.success(t(isActive ? 'activated' : 'deactivated', { name: props.name }));
+
+        toast.success(t('deactivated', { name: props.name }), {
+          description: props.consequence,
+          duration: 8000,
+          action: { label: t('undo'), onClick: () => run(true) },
+        });
       },
     });
   }
 
+  if (!props.confirm) {
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-label={t('more', { name: props.name })}
+          disabled={toggle.isPending}
+          className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50 data-popup-open:bg-muted">
+          <EllipsisIcon className="size-4" aria-hidden />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem tone={props.isActive ? 'destructive' : undefined} onClick={() => run(!props.isActive)}>
+            {t(props.isActive ? 'deactivate' : 'activate')}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
   if (!props.isActive) {
     return (
-      <Button variant="outline" size={props.size ?? 'sm'} disabled={toggle.isPending} onClick={() => run(true)}>
+      <Button variant="outline" size="sm" disabled={toggle.isPending} onClick={() => run(true)}>
         {t('activate')}
       </Button>
     );
@@ -51,7 +84,7 @@ export function SettingsActiveToggle(props: SettingsActiveToggleProps) {
     <Dialog open={confirming} onOpenChange={setConfirming}>
       <Button
         variant="ghost"
-        size={props.size ?? 'sm'}
+        size="sm"
         className="text-destructive hover:bg-status-cancelled-soft hover:text-destructive"
         onClick={() => setConfirming(true)}>
         {t('deactivate')}

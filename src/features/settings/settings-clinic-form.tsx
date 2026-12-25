@@ -170,8 +170,7 @@ export function SettingsClinicForm(props: SettingsClinicFormProps) {
                 ref={fileRef}
                 type="file"
                 accept={LOGO_TYPES.join(',')}
-                className="sr-only"
-                tabIndex={-1}
+                className="hidden"
                 onChange={(event) => {
                   pickLogo(event.target.files?.[0]);
                   event.target.value = '';
@@ -236,6 +235,7 @@ export function SettingsClinicForm(props: SettingsClinicFormProps) {
                 <div className="relative w-28">
                   <Input
                     id="clinic_idle"
+                    aria-describedby="clinic_idle-message"
                     type="number"
                     inputMode="numeric"
                     min={1}
@@ -257,7 +257,7 @@ export function SettingsClinicForm(props: SettingsClinicFormProps) {
             'sticky bottom-4 z-10 flex items-center justify-between gap-3 rounded-xl border bg-card/95 px-4 py-2.5 shadow-[0_8px_24px_rgb(20_32_29/0.10)] backdrop-blur transition-[opacity,translate] duration-200 ease-out',
             isDirty ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0',
           )}
-          aria-hidden={!isDirty}>
+          inert={!isDirty}>
           <p className="flex items-center gap-2 text-sm">
             <span className="size-2 rounded-full bg-amber-500" aria-hidden />
             {t('unsaved')}

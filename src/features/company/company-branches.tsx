@@ -41,7 +41,7 @@ function BranchTable(props: { rows: CompanyBranchesProps['branches']; currentId:
         <TableRow>
           <TableHead>{t('colBranch')}</TableHead>
           <TableHead className="text-right">{t('colStaff')}</TableHead>
-          <TableHead>{t('colOpened')}</TableHead>
+          <TableHead className="hidden sm:table-cell">{t('colOpened')}</TableHead>
           <TableHead className="text-right">
             <span className="sr-only">{t('colActions')}</span>
           </TableHead>
@@ -54,7 +54,7 @@ function BranchTable(props: { rows: CompanyBranchesProps['branches']; currentId:
               <span className="flex items-center gap-3">
                 <MapPinIcon className={cn('size-4 shrink-0', branch.is_active ? 'text-primary' : '')} aria-hidden />
                 <span className="flex min-w-0 flex-col">
-                  <span className="flex items-center gap-2 font-medium">
+                  <span className="flex flex-wrap items-center gap-x-2 font-medium">
                     {branch.name}
                     {branch.id === props.currentId && (
                       <span className="rounded-md bg-secondary px-1.5 text-xs leading-5 font-medium text-secondary-foreground">
@@ -69,7 +69,7 @@ function BranchTable(props: { rows: CompanyBranchesProps['branches']; currentId:
               </span>
             </TableCell>
             <TableCell className="tabular text-right">{branch.staff}</TableCell>
-            <TableCell>{formatDate(branch.created_at, locale as AppLocale)}</TableCell>
+            <TableCell className="hidden sm:table-cell">{formatDate(branch.created_at, locale as AppLocale)}</TableCell>
             <TableCell className="text-right">
               <CompanyBranchActions
                 id={branch.id}

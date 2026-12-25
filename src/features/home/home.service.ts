@@ -16,7 +16,7 @@ export async function listTodayVisits(supabase: SupabaseClient, today: string) {
 }
 
 const DESK_SELECT =
-  'id, status, queue_no, doctor_id, payer_type, updated_at, patient:patients(full_name, mrn), poli:polis(name), doctor:profiles!visits_doctor_id_fkey(full_name)';
+  'id, status, queue_no, doctor_id, payer_type, visit_date, updated_at, patient:patients(full_name, mrn), poli:polis(name), doctor:profiles!visits_doctor_id_fkey(full_name)';
 
 export async function listCashierDesk(supabase: SupabaseClient) {
   const { data, error } = await supabase

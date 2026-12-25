@@ -63,6 +63,7 @@ export function ExamVitalsForm(props: ExamVitalsFormProps) {
             <div className="relative">
               <Input
                 id={`vital_${field.name}`}
+                aria-describedby={`vital_${field.name}-message`}
                 inputMode="decimal"
                 autoComplete="off"
                 className="pr-14"

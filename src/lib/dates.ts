@@ -112,3 +112,17 @@ export function relativeDay(date: string, today: string, locale: AppLocale = 'id
 
   return text.charAt(0).toLocaleUpperCase(INTL_LOCALE[locale]) + text.slice(1);
 }
+
+/** Which `common.elapsed` message fits a waiting time, with its values. */
+export function elapsed(minutes: number) {
+  const key = minutes < 60 ? 'minutes' : minutes < 1440 ? 'hours' : 'days';
+
+  return {
+    key,
+    values: {
+      days: Math.floor(minutes / 1440),
+      hours: Math.floor(minutes / 60),
+      minutes: key === 'minutes' ? minutes : minutes % 60,
+    },
+  } as const;
+}

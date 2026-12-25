@@ -50,30 +50,32 @@ export function BranchesStaff(props: BranchesStaffProps) {
 
               return (
                 <TableCell key={branch.id} className="text-center">
-                  <input
-                    type="checkbox"
-                    checked={owner || assigned}
-                    disabled={!editable || save.isPending}
-                    title={owner ? t('branches.staff.ownerEverywhere') : undefined}
-                    aria-label={t('branches.staff.assign', { name: person.full_name, branch: branch.name })}
-                    onChange={(event) => {
-                      const next = event.target.checked;
+                  <label className="inline-flex size-9 items-center justify-center">
+                    <input
+                      type="checkbox"
+                      checked={owner || assigned}
+                      disabled={!editable || save.isPending}
+                      title={owner ? t('branches.staff.ownerEverywhere') : undefined}
+                      aria-label={t('branches.staff.assign', { name: person.full_name, branch: branch.name })}
+                      onChange={(event) => {
+                        const next = event.target.checked;
 
-                      setPending((current) => ({ ...current, [key]: next }));
-                      save.mutate(
-                        { profileId: person.id, clinicId: branch.id, assigned: next },
-                        {
-                          onSettled: () =>
-                            setPending((current) => {
-                              const { [key]: _, ...rest } = current;
+                        setPending((current) => ({ ...current, [key]: next }));
+                        save.mutate(
+                          { profileId: person.id, clinicId: branch.id, assigned: next },
+                          {
+                            onSettled: () =>
+                              setPending((current) => {
+                                const { [key]: _, ...rest } = current;
 
-                              return rest;
-                            }),
-                        },
-                      );
-                    }}
-                    className={cn('size-4 accent-primary', !editable && 'opacity-50')}
-                  />
+                                return rest;
+                              }),
+                          },
+                        );
+                      }}
+                      className={cn('size-5 accent-primary', !editable && 'opacity-50')}
+                    />
+                  </label>
                 </TableCell>
               );
             })}

@@ -18,7 +18,7 @@ export function VisitsRegistrationSkeleton() {
                   className="absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted-foreground"
                   aria-hidden
                 />
-                <span className="text-base text-muted-foreground/70">{t('patients.search.placeholder')}</span>
+                <span className="text-base text-muted-foreground">{t('patients.search.placeholder')}</span>
               </div>
               <SkeletonLine className="w-80" />
             </div>

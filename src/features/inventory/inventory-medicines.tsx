@@ -69,7 +69,7 @@ export function InventoryMedicines(props: InventoryMedicinesProps) {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
-                  <div className="flex flex-col items-end gap-1 sm:flex-row sm:justify-end">
+                  <div className="flex flex-wrap items-center justify-end gap-1">
                     <InventoryMedicineDialog mode="edit" medicine={medicine} />
                     <SettingsActiveToggle
                       id={medicine.id}

@@ -38,7 +38,10 @@ export function VisitsSessionsPanel(props: VisitsSessionsPanelProps) {
               return (
                 <li
                   key={session.id}
-                  className={cn('flex items-center gap-3 border-b px-4 py-3 last:border-0', ended && 'opacity-60')}>
+                  className={cn(
+                    'flex items-center gap-3 border-b px-4 py-3 last:border-0',
+                    ended && 'text-muted-foreground',
+                  )}>
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-[0.6875rem] font-semibold text-secondary-foreground">
                     {initials(session.doctorName)}
                   </span>

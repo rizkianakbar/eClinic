@@ -94,6 +94,8 @@ export function BillingPaymentForm(props: BillingPaymentFormProps) {
               </span>
               <Input
                 id="cash_received"
+                aria-describedby="cash_received-message"
+                aria-invalid={Boolean(errors.cash_received)}
                 inputMode="numeric"
                 autoComplete="off"
                 autoFocus

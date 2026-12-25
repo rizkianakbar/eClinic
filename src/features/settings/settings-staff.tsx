@@ -53,7 +53,9 @@ export function SettingsStaff(props: SettingsStaffProps) {
             <TableHead>{t('settings.staff.colName')}</TableHead>
             <TableHead className="hidden sm:table-cell">{t('settings.staff.colRole')}</TableHead>
             <TableHead className="hidden md:table-cell">{t('settings.staff.colStatus')}</TableHead>
-            <TableHead className="w-24" />
+            <TableHead className="w-24">
+              <span className="sr-only">{t('common.actions')}</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -62,7 +64,7 @@ export function SettingsStaff(props: SettingsStaffProps) {
             const locked = isSelf || (member.role === 'owner' && session.role !== 'owner');
 
             return (
-              <TableRow key={member.id} className={member.is_active ? undefined : 'opacity-60'}>
+              <TableRow key={member.id} className={member.is_active ? undefined : 'text-muted-foreground'}>
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-[0.6875rem] font-semibold text-secondary-foreground">
@@ -130,6 +132,7 @@ export function SettingsStaff(props: SettingsStaffProps) {
                         <>
                           <SettingsStaffPasswordDialog staffId={member.id} name={member.full_name} />
                           <SettingsActiveToggle
+                            confirm
                             id={member.id}
                             isActive={member.is_active}
                             action={setStaffActiveAction}

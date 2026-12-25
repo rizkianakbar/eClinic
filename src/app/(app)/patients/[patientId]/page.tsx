@@ -249,21 +249,21 @@ type FactProps = {
 
 function Fact(props: FactProps) {
   return (
-    <div className="flex items-start gap-3 px-4 py-3">
-      <span className="mt-0.5 text-muted-foreground [&_svg]:size-4" aria-hidden>
-        {props.icon}
-      </span>
-      <div className="min-w-0">
-        <dt className="text-xs text-muted-foreground">{props.label}</dt>
-        <dd
-          className={cn(
-            'text-sm font-medium wrap-break-word',
-            props.mono && 'tabular',
-            !props.value && 'font-normal text-muted-foreground',
-          )}>
-          {props.value ?? props.empty}
-        </dd>
-      </div>
+    <div className="relative py-3 pr-4 pl-11">
+      <dt className="text-xs text-muted-foreground">
+        <span className="absolute top-3.5 left-4 [&_svg]:size-4" aria-hidden>
+          {props.icon}
+        </span>
+        {props.label}
+      </dt>
+      <dd
+        className={cn(
+          'text-sm font-medium wrap-break-word',
+          props.mono && 'tabular',
+          !props.value && 'font-normal text-muted-foreground',
+        )}>
+        {props.value ?? props.empty}
+      </dd>
     </div>
   );
 }

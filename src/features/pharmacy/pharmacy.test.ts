@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildDrugLabels,
+  closeStaleSchema,
   dispenseSchema,
   pharmacyErrorMessage,
   planFefo,
@@ -175,5 +176,13 @@ describe('planFefo', () => {
     );
 
     expect(plan.get('x')?.[0].batchNo).toBe('OLDER');
+  });
+});
+
+describe('closeStaleSchema', () => {
+  it('needs a reason and at least one visit', () => {
+    expect(closeStaleSchema.safeParse({ visit_ids: [ITEM_A], reason: ' ' }).success).toBe(false);
+    expect(closeStaleSchema.safeParse({ visit_ids: [], reason: 'Pulang' }).success).toBe(false);
+    expect(closeStaleSchema.parse({ visit_ids: [ITEM_A], reason: ' Pulang ' }).reason).toBe('Pulang');
   });
 });

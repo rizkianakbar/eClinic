@@ -13,7 +13,7 @@ import { AppShellLiveProvider } from './app-shell-live';
 import { AppShellTabs } from './app-shell-nav';
 import { AppShellNavProgress } from './app-shell-nav-progress';
 import { AppShellPrefetch } from './app-shell-prefetch';
-import { AppShellScope, Slash } from './app-shell-scope';
+import { AppShellScope, SkipLink, Slash } from './app-shell-scope';
 import { AppShellSearch } from './app-shell-search';
 import { AppShellUserMenu } from './app-shell-user-menu';
 
@@ -35,6 +35,7 @@ export function AppShell(props: AppShellProps) {
       clinicId={session.clinicId}
       visitDate={todayInJakarta()}>
       <div className="flex min-h-dvh flex-col">
+        <SkipLink />
         {/* box-content: the notch padding adds to the 4rem instead of squeezing it (--shell-dock-distance counts on it). */}
         <header className="box-content flex h-16 items-center gap-3 bg-card px-4 pt-[env(safe-area-inset-top)] sm:px-6 lg:px-8">
           <span className="size-8 shrink-0" aria-hidden />
@@ -73,7 +74,10 @@ export function AppShell(props: AppShellProps) {
 
         <AppShellTabs items={navItemsFor(session.role)} />
 
-        <main className="flex-1 px-4 pt-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pt-8">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex-1 outline-none px-4 pt-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pt-8">
           <div className="mx-auto flex w-full max-w-360 flex-col gap-6">{props.children}</div>
         </main>
         <AuthIdleLogout minutes={session.idleLogoutMinutes} />

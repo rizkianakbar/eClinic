@@ -9,6 +9,7 @@ import {
   purchaseTotal,
   stockErrorMessage,
   stockLevel,
+  suggestedOrder,
   supplierSchema,
   toPurchasePayload,
 } from './inventory.lib';
@@ -162,5 +163,13 @@ describe('stockErrorMessage', () => {
     expect(stockErrorMessage({ code: 'P0001', message: 'opname_reason_required' })).toBe(
       'inventory.errors.stockChanged',
     );
+  });
+});
+
+describe('suggestedOrder', () => {
+  it('fills up to twice the minimum, and never suggests nothing', () => {
+    expect(suggestedOrder(0, 100)).toBe(200);
+    expect(suggestedOrder(5, 30)).toBe(55);
+    expect(suggestedOrder(0, 0)).toBe(1);
   });
 });

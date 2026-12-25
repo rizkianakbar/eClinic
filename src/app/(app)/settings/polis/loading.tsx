@@ -13,9 +13,9 @@ export default async function Loading() {
         rows={4}
         columns={[
           { label: t('settings.polis.colName'), bar: 'w-32' },
-          { label: t('settings.polis.colBpjs'), bar: 'w-14' },
-          { label: t('settings.polis.colConsultation'), bar: 'w-40' },
-          { label: t('settings.polis.colStatus'), bar: 'w-14' },
+          { label: t('settings.polis.colBpjs'), className: 'hidden md:table-cell', bar: 'w-14' },
+          { label: t('settings.polis.colConsultation'), className: 'hidden md:table-cell', bar: 'w-40' },
+          { label: t('settings.polis.colStatus'), className: 'hidden md:table-cell', bar: 'w-14' },
           { label: t('settings.polis.colActions'), className: 'text-right', bar: 'w-32' },
         ]}
       />

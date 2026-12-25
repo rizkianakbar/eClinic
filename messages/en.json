@@ -25,7 +25,8 @@
       "title": "Waiting time",
       "new": "just now",
       "minutes": "{minutes} min",
-      "hours": "{hours} h {minutes} m"
+      "hours": "{hours} h {minutes} m",
+      "days": "{days, plural, one {# day} other {# days}}"
     },
     "pagination": {
       "label": "Pages",
@@ -34,7 +35,8 @@
       "next": "Next"
     },
     "no": "No",
-    "minChars": "min. {count} characters"
+    "minChars": "min. {count} characters",
+    "actions": "Actions"
   },
   "app": {
     "description": "Primary care clinic management system",
@@ -155,7 +157,8 @@
       "newBranch": "Open a new branch",
       "count": "{count, plural, one {# branch} other {# branches}}",
       "noAddress": "No address yet"
-    }
+    },
+    "skipToContent": "Skip to content"
   },
   "journey": {
     "waiting": {
@@ -484,7 +487,7 @@
       "here": " (current position)"
     },
     "sessions": {
-      "intro": "Find and choose a patient on the left. Today's doctors and quotas:",
+      "intro": "Choose a patient first. Today's doctors and quotas:",
       "none": "No doctor sessions today",
       "full": "Full",
       "left": "{count} left",
@@ -1310,7 +1313,19 @@
     "emptyRx": "The prescription is empty. Contact the examining doctor.",
     "notHere": "This visit isn't at the pharmacy.",
     "from": "prescribed by <b>{doctor}</b>, {poli}",
-    "title": "Dispensing"
+    "title": "Dispensing",
+    "stale": {
+      "heading": "From earlier days",
+      "closeAll": "Close all",
+      "close": "Close",
+      "closeFor": "Close prescription for {name}",
+      "title": "Close {count, plural, one {# old prescription} other {# old prescriptions}}?",
+      "description": "All medicines are recorded as not given: stock does not change and nothing is charged for them. The visit moves on to the cashier.",
+      "reason": "Reason",
+      "defaultReason": "Patient already went home",
+      "confirm": "Close",
+      "done": "{count, plural, one {# prescription} other {# prescriptions}} closed."
+    }
   },
   "billing": {
     "errors": {
@@ -1581,7 +1596,9 @@
       "noBatch": "No batches",
       "soonShort": "soon",
       "soon": "Soon",
-      "minimum": "Minimum {min} {unit}"
+      "minimum": "Minimum {min} {unit}",
+      "suggest": "Suggested order: {qty} {unit}",
+      "purchaseLow": "Record a purchase for low stock"
     },
     "card": {
       "allMedicines": "All medicines",
@@ -1638,7 +1655,8 @@
       "addLine": "Add line",
       "total": "Total {total}",
       "note": "Note",
-      "save": "Save purchase"
+      "save": "Save purchase",
+      "suggestedHint": "Filled from low stock; quantities are suggestions (twice the minimum). Match them to the invoice and remove medicines that did not arrive."
     },
     "opnames": {
       "intro": "Count physical stock; differences adjust stock at once and show on the stock card.",
@@ -1879,7 +1897,9 @@
       "deactivate": "Deactivate",
       "title": "Deactivate {name}?",
       "description": "{consequence} Existing data is kept and it can be activated again.",
-      "processing": "Processing…"
+      "processing": "Processing…",
+      "more": "More actions for {name}",
+      "undo": "Undo"
     },
     "polis": {
       "intro": "Clinics are used for the queue, doctor schedules and reports.",
@@ -2507,7 +2527,7 @@
       "branchName": "First branch name",
       "branchNameHint": "Where your first clinic is, e.g. Klinik Sehat Cabang Soreang. You can open more branches later, and rename this one in the branch profile.",
       "branchNamePlaceholder": "Klinik Sehat Cabang Soreang",
-      "branchNameDefault": "Klinik Sehat Cabang Soreang",
+      "branchNameDefault": "Cabang Utama",
       "companyStepHint": "Business name, web address and its first branch.",
       "youStepHint": "You sign in as the owner and can add staff later.",
       "strength": {

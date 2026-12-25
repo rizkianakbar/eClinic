@@ -151,7 +151,12 @@ function PatientCard(props: PatientCardProps) {
           label="HP"
           value={patient.phone ? formatPhone(patient.phone) : t('visits.desk.notSet')}
         />
-        <Fact icon={<UserRoundIcon />} label="BPJS" value={patient.bpjs_number ?? t('visits.desk.notMember')} wide />
+        <Fact
+          icon={<UserRoundIcon />}
+          label="BPJS"
+          value={patient.bpjs_number ? formatIdNumber(patient.bpjs_number) : t('visits.desk.notMember')}
+          wide
+        />
       </dl>
       {props.today && (
         <p className="flex items-start gap-2 rounded-lg bg-status-waiting-soft px-3 py-2 text-[0.8125rem] text-status-waiting">

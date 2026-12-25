@@ -25,7 +25,8 @@
       "title": "Lama menunggu",
       "new": "baru",
       "minutes": "{minutes} mnt",
-      "hours": "{hours} j {minutes} m"
+      "hours": "{hours} j {minutes} m",
+      "days": "{days} hari"
     },
     "pagination": {
       "label": "Halaman",
@@ -34,7 +35,8 @@
       "next": "Berikutnya"
     },
     "no": "Tidak",
-    "minChars": "min. {count} karakter"
+    "minChars": "min. {count} karakter",
+    "actions": "Aksi"
   },
   "app": {
     "description": "Sistem manajemen klinik pratama",
@@ -155,7 +157,8 @@
       "newBranch": "Buka cabang baru",
       "count": "{count} cabang",
       "noAddress": "Alamat belum diisi"
-    }
+    },
+    "skipToContent": "Langsung ke isi halaman"
   },
   "journey": {
     "waiting": {
@@ -484,7 +487,7 @@
       "here": " (posisi sekarang)"
     },
     "sessions": {
-      "intro": "Cari dan pilih pasien di kiri. Dokter dan kuota hari ini:",
+      "intro": "Pilih pasien dulu. Dokter dan kuota hari ini:",
       "none": "Tidak ada jadwal dokter hari ini",
       "full": "Penuh",
       "left": "sisa {count}",
@@ -1310,7 +1313,19 @@
     "emptyRx": "Resep kosong. Hubungi dokter pemeriksa.",
     "notHere": "Kunjungan ini tidak sedang di farmasi.",
     "from": "resep dari <b>{doctor}</b>, {poli}",
-    "title": "Penyerahan obat"
+    "title": "Penyerahan obat",
+    "stale": {
+      "heading": "Dari hari sebelumnya",
+      "closeAll": "Tutup semua",
+      "close": "Tutup",
+      "closeFor": "Tutup resep {name}",
+      "title": "Tutup {count} resep lama?",
+      "description": "Semua obatnya dicatat tidak diberikan: stok tidak berubah dan obat tidak ditagih. Kunjungan diteruskan ke kasir.",
+      "reason": "Alasan",
+      "defaultReason": "Pasien sudah pulang",
+      "confirm": "Tutup resep",
+      "done": "{count} resep ditutup."
+    }
   },
   "billing": {
     "errors": {
@@ -1581,7 +1596,9 @@
       "noBatch": "Tidak ada batch",
       "soonShort": "segera",
       "soon": "Segera",
-      "minimum": "Minimum {min} {unit}"
+      "minimum": "Minimum {min} {unit}",
+      "suggest": "Saran pesan {qty} {unit}",
+      "purchaseLow": "Catat pembelian stok menipis"
     },
     "card": {
       "allMedicines": "Semua obat",
@@ -1638,7 +1655,8 @@
       "addLine": "Tambah baris",
       "total": "Total {total}",
       "note": "Catatan",
-      "save": "Simpan pembelian"
+      "save": "Simpan pembelian",
+      "suggestedHint": "Diisi dari stok yang menipis; jumlahnya saran (dua kali stok minimum). Sesuaikan dengan faktur dan hapus obat yang tidak datang."
     },
     "opnames": {
       "intro": "Hitung stok fisik; selisih langsung menyesuaikan stok dan tercatat di kartu stok.",
@@ -1879,7 +1897,9 @@
       "deactivate": "Nonaktifkan",
       "title": "Nonaktifkan {name}?",
       "description": "{consequence} Data lama tetap tersimpan dan bisa diaktifkan lagi.",
-      "processing": "Memproses…"
+      "processing": "Memproses…",
+      "more": "Tindakan lain untuk {name}",
+      "undo": "Urungkan"
     },
     "polis": {
       "intro": "Poli dipakai untuk antrean, jadwal dokter, dan laporan.",
@@ -2507,7 +2527,7 @@
       "branchName": "Nama cabang pertama",
       "branchNameHint": "Lokasi klinik pertama Anda, mis. Klinik Sehat Cabang Soreang. Cabang lain bisa dibuka nanti, dan nama ini bisa diubah di Profil cabang.",
       "branchNamePlaceholder": "Klinik Sehat Cabang Soreang",
-      "branchNameDefault": "Klinik Sehat Cabang Soreang",
+      "branchNameDefault": "Cabang Utama",
       "companyStepHint": "Nama usaha, alamat web, dan cabang pertamanya.",
       "youStepHint": "Anda masuk sebagai pemilik dan bisa menambah staf nanti.",
       "strength": {

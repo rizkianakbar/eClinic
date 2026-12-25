@@ -129,11 +129,7 @@ function Entry(props: { logs: Log[]; text: AuditText }) {
   );
 
   return (
-    <li
-      className={cn(
-        'grid grid-cols-[3rem_1.75rem_minmax(0,1fr)] gap-x-3 px-4 py-3',
-        noop && count === 1 && 'opacity-65',
-      )}>
+    <li className="grid grid-cols-[3rem_1.75rem_minmax(0,1fr)] gap-x-3 px-4 py-3">
       <time dateTime={head.created_at} className="tabular pt-0.5 text-[0.8125rem] text-muted-foreground">
         {formatTime(head.created_at, locale)}
       </time>

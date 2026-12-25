@@ -90,3 +90,6 @@ export function profitLossStatement(input: {
     netMargin: margin(input.profit),
   };
 }
+
+/** Grid lines worth drawing: without data there is only the baseline, and a peak of 1 has no whole half. */
+export const chartGrid = (peak: number) => (peak === 0 ? [0] : peak === 1 ? [1, 0] : [1, 0.5, 0]);

@@ -12,8 +12,10 @@ import { Arrival, ArrivalScope } from '@/components/ui/arrival';
 import { buttonVariants } from '@/components/ui/button';
 import { Elapsed } from '@/components/ui/elapsed';
 import { Panel, PanelEmpty } from '@/components/ui/panel';
+import { suggestedOrder } from '@/features/inventory/inventory.lib';
 import type { listDispensedToday } from '@/features/pharmacy/pharmacy.service';
-import { formatTime } from '@/lib/dates';
+import { PharmacyCloseDialog } from '@/features/pharmacy/pharmacy-close-dialog';
+import { elapsed, formatDate, formatTime } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 import type { listLowStock, listPharmacyDesk } from './home.service';
 
@@ -23,6 +25,7 @@ type HomePharmacyProps = {
   dispensed: Awaited<ReturnType<typeof listDispensedToday>>;
   alerts: { low: number; expiring: number };
   now: number;
+  today: string;
 };
 
 type Waiting = HomePharmacyProps['waiting'][number];
@@ -32,15 +35,13 @@ const minutesSince = (iso: string, now: number) => Math.max(0, Math.floor((now -
 export function HomePharmacy(props: HomePharmacyProps) {
   const t = useTranslations();
   const locale = useLocale();
-  const [next, ...rest] = props.waiting;
+  const waiting = props.waiting.filter((visit) => visit.visit_date >= props.today);
+  const stale = props.waiting.filter((visit) => visit.visit_date < props.today);
+  const [next, ...rest] = waiting;
 
-  const duration = (minutes: number) =>
-    minutes < 60
-      ? t('common.elapsed.minutes', { minutes })
-      : t('common.elapsed.hours', { hours: Math.floor(minutes / 60), minutes: minutes % 60 });
+  const longest = elapsed(waiting.reduce((max, visit) => Math.max(max, minutesSince(visit.updated_at, props.now)), 0));
 
-  const longest = props.waiting.reduce((max, visit) => Math.max(max, minutesSince(visit.updated_at, props.now)), 0);
-  const shortVisits = props.waiting.filter((visit) => visit.shortCount > 0).length;
+  const shortVisits = waiting.filter((visit) => visit.shortCount > 0).length;
 
   const itemsHanded = props.dispensed.reduce(
     (sum, dispensation) => sum + dispensation.items.filter((item) => item.status === 'given').length,
@@ -52,10 +53,10 @@ export function HomePharmacy(props: HomePharmacyProps) {
       <dl className="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)] lg:grid-cols-4 lg:divide-y-0">
         <Figure
           label={t('home.pharmacy.waiting')}
-          value={props.waiting.length}
+          value={waiting.length}
           hint={
-            props.waiting.length
-              ? t('home.pharmacy.longest', { time: duration(longest) })
+            waiting.length
+              ? t('home.pharmacy.longest', { time: t(`common.elapsed.${longest.key}`, longest.values) })
               : t('home.pharmacy.queueEmpty')
           }
         />
@@ -129,6 +130,33 @@ export function HomePharmacy(props: HomePharmacyProps) {
               </Panel>
             )}
           </ArrivalScope>
+
+          {stale.length > 0 && (
+            <Panel
+              title={t('pharmacy.stale.heading')}
+              count={stale.length}
+              action={
+                <PharmacyCloseDialog visitIds={stale.map((visit) => visit.id)} label={t('pharmacy.stale.closeAll')} />
+              }>
+              <ul className="divide-y">
+                {stale.map((visit) => (
+                  <li key={visit.id} className="flex items-center gap-3 px-4 py-2.5">
+                    <Link href={`/pharmacy/${visit.id}`} className="min-w-0 flex-1 hover:underline">
+                      <span className="block truncate text-sm font-medium">{visit.patient?.full_name}</span>
+                      <span className="block text-xs text-muted-foreground">
+                        {formatDate(visit.visit_date, locale)} · {t('home.pharmacy.given', { count: visit.itemCount })}
+                      </span>
+                    </Link>
+                    <PharmacyCloseDialog
+                      visitIds={[visit.id]}
+                      label={t('pharmacy.stale.close')}
+                      accessibleLabel={t('pharmacy.stale.closeFor', { name: visit.patient?.full_name ?? '' })}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
         </div>
 
         <div className="flex flex-col gap-6">
@@ -165,10 +193,24 @@ export function HomePharmacy(props: HomePharmacyProps) {
                             style={{ width: `${Math.max(4, ratio * 100)}%` }}
                           />
                         </span>
+                        <span className="tabular text-xs text-muted-foreground">
+                          {t('inventory.stock.suggest', {
+                            qty: suggestedOrder(medicine.qty_on_hand ?? 0, medicine.min_stock ?? 0),
+                            unit: medicine.unit ?? '',
+                          })}
+                        </span>
                       </Link>
                     </li>
                   );
                 })}
+                <li>
+                  <Link
+                    href="/inventory/purchases/new?low=1"
+                    className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-primary hover:bg-muted/50">
+                    {t('inventory.stock.purchaseLow')}
+                    <ArrowRightIcon className="size-4" aria-hidden />
+                  </Link>
+                </li>
               </ul>
             )}
           </Panel>
@@ -332,20 +374,24 @@ type FigureProps = {
 };
 
 function Figure(props: FigureProps) {
-  const body = (
-    <>
-      <dt className="text-xs font-medium text-muted-foreground">{props.label}</dt>
+  return (
+    <div
+      className={cn(
+        'relative flex min-w-0 flex-col gap-0.5 px-5 py-4',
+        props.href && 'transition-colors hover:bg-muted/40',
+      )}>
+      <dt className="text-xs font-medium text-muted-foreground">
+        {props.href ? (
+          <Link href={props.href} className="after:absolute after:inset-0">
+            {props.label}
+          </Link>
+        ) : (
+          props.label
+        )}
+      </dt>
       <dd className={cn('numeral text-[1.5rem]', props.tone === 'warn' && 'text-status-cancelled')}>{props.value}</dd>
       <dd className="text-xs text-muted-foreground">{props.hint}</dd>
-    </>
-  );
-
-  return props.href ? (
-    <Link href={props.href} className="flex min-w-0 flex-col gap-0.5 px-5 py-4 transition-colors hover:bg-muted/40">
-      {body}
-    </Link>
-  ) : (
-    <div className="flex min-w-0 flex-col gap-0.5 px-5 py-4">{body}</div>
+    </div>
   );
 }
 

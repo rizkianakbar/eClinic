@@ -86,7 +86,7 @@ export function SiteHeroVisual() {
         </div>
 
         <div
-          className="absolute -bottom-10 left-2 w-[30%] min-w-32 rounded-[1.75rem] bg-foreground p-1.5 shadow-[0_30px_60px_-24px_rgb(15_47_40/0.6)] sm:-left-10"
+          className="absolute -bottom-10 left-2 w-[30%] min-w-32 rounded-[1.75rem] bg-foreground p-1.5 shadow-[0_30px_60px_-24px_rgb(15_47_40/0.6)] sm:-left-10 lg:left-6"
           style={{ transform: 'translateZ(60px)' }}>
           <Image src={ownerShot} alt="" sizes="220px" className="h-auto w-full rounded-[1.375rem]" />
         </div>

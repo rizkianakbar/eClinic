@@ -454,6 +454,34 @@ async function seedMasterData(client: Client, clinicId: string, doctorIds: Recor
   return { services, polis, medicines, suppliers };
 }
 
+// Each demo day uses medicines up; without this the dispensing of a later day fails. Loperamide and Povidone stay low
+// on purpose, for the low-stock alerts.
+async function restock(client: Client, suppliers: Map<string, string>) {
+  const low = must(
+    await client.from('medicine_stock').select('medicine_id, name, min_stock').eq('is_active', true).eq('is_low', true),
+    'low stock',
+  ).filter((row) => row.min_stock && !/^(Loperamide|Povidone)/.test(row.name ?? ''));
+  if (!low.length) return;
+  const stamp = jakartaToday().replaceAll('-', '');
+  must(
+    await client.rpc('receive_purchase', {
+      p_supplier_id: [...suppliers.values()][0],
+      p_invoice_no: `UJI-${stamp}`,
+      p_purchase_date: jakartaToday(),
+      p_note: 'Isi ulang stok (data uji)',
+      p_items: low.map((row) => ({
+        medicine_id: row.medicine_id,
+        batch_no: `UJI${stamp}`,
+        expiry_date: plusDays(540),
+        qty: row.min_stock! * 3,
+        unit_cost: Math.round(((MEDICINES.find(([name]) => name === row.name)?.[2] ?? 1000) * 0.6) / 10) * 10,
+      })),
+    }),
+    'restock',
+  );
+  console.log(`Stok: ${low.length} obat diisi ulang`);
+}
+
 async function seedStock(client: Client, medicines: Map<string, string>, suppliers: Map<string, string>) {
   const { count } = await client
     .from('purchases')
@@ -693,9 +721,24 @@ async function seedVisits(
     must(await c.nurse.from('vitals').insert({ visit_id: visitId, ...values }), 'vitals');
   };
 
-  const dispense = async (visitId: string) => {
+  const dispense = async (visitId: string, notGivenReason?: string) => {
     if ((await visitState(visitId)).status !== 'to_pharmacy') return;
-    must(await c.pharmacist.rpc('dispense_prescription', { p_visit_id: visitId, p_not_given: [] }), 'dispense');
+    const items = notGivenReason
+      ? must(
+          await c.pharmacist
+            .from('prescription_items')
+            .select('id, prescriptions!inner(visit_id)')
+            .eq('prescriptions.visit_id', visitId),
+          'prescription items',
+        )
+      : [];
+    must(
+      await c.pharmacist.rpc('dispense_prescription', {
+        p_visit_id: visitId,
+        p_not_given: items.map((item) => ({ prescription_item_id: item.id, reason: notGivenReason })),
+      }),
+      'dispense',
+    );
   };
 
   const pay = async (
@@ -754,7 +797,7 @@ async function seedVisits(
         );
         must(await client.rpc('sign_visit', { p_visit_id: visit.id }), 'sign');
       }
-      await dispense(visit.id);
+      await dispense(visit.id, 'Pasien sudah pulang (data demo)');
       await pay(visit.id, 'cash');
     } catch (error) {
       console.log(`  kunjungan lama ${visit.id} dilewati: ${error instanceof Error ? error.message : error}`);
@@ -932,6 +975,7 @@ async function main() {
     kia: ids.doctorKia,
   });
   await seedStock(clients.pharmacist, master.medicines, master.suppliers);
+  await restock(clients.pharmacist, master.suppliers);
   const patients = await seedPatients(clients.frontDesk, clinic.id);
   await seedVisits(clients, ids, patients, master);
   await seedExpenses(clients.owner);
