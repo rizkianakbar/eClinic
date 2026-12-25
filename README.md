@@ -145,8 +145,8 @@ bun run lint && bun run typecheck && bun run test   # Biome, tsc, Vitest
 bun run test:e2e                                    # Playwright
 ```
 
-A nightly GitHub Actions workflow (`.github/workflows/backup.yml`) backs up the database with
-`supabase db dump`, encrypts the dump with GPG, and keeps it as a workflow artifact.
+The nightly backup is **paused** (2026-12-26): `.github/workflows/backup.yml` runs only when started by hand from
+GitHub Actions. It dumps the database with `supabase db dump`, encrypts the dump with GPG, and keeps it as a workflow artifact.
 
 ## Status
 

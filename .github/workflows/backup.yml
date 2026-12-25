@@ -8,8 +8,9 @@
 name: Daily database backup
 
 on:
-  schedule:
-    - cron: "0 18 * * *" # 01:00 WIB
+  # Paused 2026-12-26: uncomment to resume the daily backup.
+  # schedule:
+  #   - cron: "0 18 * * *" # 01:00 WIB
   workflow_dispatch:
 
 permissions:
