@@ -1,4 +1,4 @@
-import { addDays, addMonths } from '@/lib/dates';
+import { addDays, addMonths, daysBetween } from '@/lib/dates';
 
 export type DateRange = { from: string; to: string };
 
@@ -7,16 +7,15 @@ const MAX_DAYS = 366;
 
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 
-function daysBetween(from: string, to: string) {
-  return (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
-}
+/** A real calendar date: "2026-02-31" has the shape but would fail in Postgres. */
+const isDate = (value: string) => ISO_DATE.test(value) && addDays(value, 0) === value;
 
 /** Report range from ?from=&to= (Jakarta dates); defaults to this month so far. Invalid input falls back. */
 export function parseRange(params: { from?: string | string[]; to?: string | string[] }, today: string): DateRange {
   const from = first(params.from);
   const to = first(params.to);
 
-  if (from && to && ISO_DATE.test(from) && ISO_DATE.test(to) && from <= to && daysBetween(from, to) <= MAX_DAYS) {
+  if (from && to && isDate(from) && isDate(to) && from <= to && daysBetween(from, to) <= MAX_DAYS) {
     return { from, to };
   }
 

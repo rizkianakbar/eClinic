@@ -4,7 +4,6 @@ import {
   BuildingIcon,
   CalendarClockIcon,
   HistoryIcon,
-  ListTreeIcon,
   PillIcon,
   StethoscopeIcon,
   TagIcon,
@@ -34,7 +33,6 @@ const GROUPS = [
       { href: '/settings/services', label: 'services', icon: TagIcon },
       { href: '/settings/medicines', label: 'medicines', icon: PillIcon },
       { href: '/settings/suppliers', label: 'suppliers', icon: TruckIcon },
-      { href: '/settings/icd10', label: 'icd10', icon: ListTreeIcon },
     ],
   },
   {

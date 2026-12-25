@@ -107,11 +107,17 @@ describe('ageInYears', () => {
 describe('patientWriteErrorMessage', () => {
   it('explains duplicate NIK and BPJS numbers', () => {
     expect(
-      patientWriteErrorMessage({ code: '23505', message: 'violates unique constraint "patients_clinic_nik_key"' }),
+      patientWriteErrorMessage({
+        code: '23505',
+        message: 'violates unique constraint "patients_organization_nik_key"',
+      }),
     ).toBe('patients.errors.nikTaken');
 
     expect(
-      patientWriteErrorMessage({ code: '23505', message: 'violates unique constraint "patients_clinic_bpjs_key"' }),
+      patientWriteErrorMessage({
+        code: '23505',
+        message: 'violates unique constraint "patients_organization_bpjs_key"',
+      }),
     ).toBe('patients.errors.bpjsTaken');
   });
 

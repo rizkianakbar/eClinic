@@ -8,7 +8,7 @@ import { createClient } from '@/lib/supabase/browser';
 export function useMedicineSearch(input: string) {
   const query = useDebouncedValue(input.trim(), 200);
 
-  return useQuery({
+  const result = useQuery({
     queryKey: queryKeys.medicines.search(query),
     enabled: query.length >= 2,
     placeholderData: keepPreviousData,
@@ -21,9 +21,12 @@ export function useMedicineSearch(input: string) {
         .order('name')
         .limit(15);
 
-      if (error) throw new Error('Pencarian obat gagal. Periksa koneksi internet lalu coba lagi.');
+      if (error) throw new Error('errors.searchFailed');
 
       return data;
     },
   });
+
+  // Until settled, `data` still belongs to the previous text: Enter must not pick from it.
+  return { ...result, settled: query === input.trim() && !result.isPlaceholderData };
 }

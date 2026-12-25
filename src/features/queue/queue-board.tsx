@@ -56,8 +56,9 @@ export function QueueBoard(props: QueueBoardProps) {
 
   if (board.isPending) return <QueueBoardSkeleton doctor={isDoctor} />;
 
-  if (board.isError) {
-    return <EmptyState title={t('queue.board.loadFailed')} description={board.error.message} />;
+  // A failed refresh keeps the last board on screen; only a board that never loaded is an error.
+  if (!board.data) {
+    return <EmptyState title={t('queue.board.loadFailed')} description={t('errors.loadFailed')} />;
   }
 
   const all = board.data;

@@ -126,7 +126,7 @@ without any hosts-file setup.
 
 The seed script creates one test account for each role (`*.uji@klinik.test`). In development, the
 login page shows one-click buttons for these accounts. To show them in a production demo, set
-`DEMO_LOGIN=true`.
+`DEMO_LOGIN=true`; staff accounts and passwords of the demo clinic are then locked.
 
 ```bash
 bun run lint && bun run typecheck && bun run test   # Biome, tsc, Vitest

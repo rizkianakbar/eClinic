@@ -107,7 +107,16 @@ exception when others then
   perform set_config('r.archive_last', 'refused: ' || sqlerrm, true);
 end $$;
 
+-- The receptionist, promoted to owner, joins every branch (0 missing).
+select public.switch_clinic(current_setting('t.c1')::uuid);
+update public.profiles set role = 'owner' where id = current_setting('t.desk')::uuid;
+
 reset role;
+select set_config('r.promoted_owner_missing', (
+  select count(*)::text from public.clinics c
+   where c.organization_id = (select organization_id from public.profiles where id = current_setting('t.desk')::uuid)
+     and not exists (select 1 from public.clinic_staff m
+                      where m.clinic_id = c.id and m.profile_id = current_setting('t.desk')::uuid)), true);
 select json_object_agg(name, setting order by name) as results
   from pg_settings where false
 union all
@@ -116,5 +125,6 @@ select json_object_agg(k, current_setting('r.' || k)) from unnest(array[
   'c2_medicines','c2_batches','c2_low_stock_rows','c2_invoices','c2_staff','c2_clinic_rows','history','previous','today',
   'desk_branches','desk_visits_today','desk_switch','desk_previous','desk_history_dx','desk_create_branch',
   'nurse_branches','nurse_c2_visits','nurse_no_branch_patients','nurse_no_branch_visits',
-  'desk_archive','archive_last','nurse_after_archive_branches','nurse_after_archive_visits']) k;
+  'desk_archive','archive_last','nurse_after_archive_branches','nurse_after_archive_visits',
+  'promoted_owner_missing']) k;
 rollback;

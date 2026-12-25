@@ -34,7 +34,11 @@ export function AppShell(props: AppShellProps) {
   const t = useTranslations();
 
   return (
-    <AppShellLiveProvider role={session.role} userId={session.userId} visitDate={todayInJakarta()}>
+    <AppShellLiveProvider
+      role={session.role}
+      userId={session.userId}
+      clinicId={session.clinicId}
+      visitDate={todayInJakarta()}>
       <div className="flex min-h-dvh flex-col">
         {/* box-content: the notch padding adds to the 4rem instead of squeezing it (--shell-dock-distance counts on it). */}
         <header className="box-content flex h-16 items-center gap-3 bg-card px-4 pt-[env(safe-area-inset-top)] sm:px-6 lg:px-8">

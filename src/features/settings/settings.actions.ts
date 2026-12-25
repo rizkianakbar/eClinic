@@ -1,6 +1,7 @@
 'use server';
 
 import { z } from 'zod';
+import { demoLoginsLocked } from '@/features/auth/auth.service';
 import { requireRole } from '@/lib/auth';
 import type { ActionResult } from '@/lib/query';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -20,7 +21,6 @@ import {
 import {
   createPoli,
   createStaff,
-  importIcd10,
   removeClinicLogo,
   resetStaffPassword,
   setPoli,
@@ -39,9 +39,13 @@ function invalid(error: z.ZodError): ActionResult<never> {
 }
 
 const NOT_FOUND: ActionResult<never> = { ok: false, error: 'settings.errors.notFound' };
+const DEMO_LOCKED: ActionResult<never> = { ok: false, error: 'auth.errors.demoLocked' };
 
 export async function createStaffAction(input: StaffCreateInput): Promise<ActionResult> {
   const session = await requireRole(...MANAGERS);
+
+  if (demoLoginsLocked(session.organizationSlug)) return DEMO_LOCKED;
+
   const parsed = staffCreateSchema.safeParse(input);
 
   if (!parsed.success) return invalid(parsed.error);
@@ -51,6 +55,8 @@ export async function createStaffAction(input: StaffCreateInput): Promise<Action
 
 export async function updateStaffAction(staffId: string, input: StaffInput): Promise<ActionResult> {
   const session = await requireRole(...MANAGERS);
+
+  if (demoLoginsLocked(session.organizationSlug)) return DEMO_LOCKED;
 
   if (!id.safeParse(staffId).success) return NOT_FOUND;
 
@@ -64,6 +70,8 @@ export async function updateStaffAction(staffId: string, input: StaffInput): Pro
 export async function setStaffActiveAction(staffId: string, isActive: boolean): Promise<ActionResult> {
   const session = await requireRole(...MANAGERS);
 
+  if (demoLoginsLocked(session.organizationSlug)) return DEMO_LOCKED;
+
   if (!id.safeParse(staffId).success) return NOT_FOUND;
 
   return setStaffActive(await createClient(), createAdminClient(), session, staffId, isActive === true);
@@ -71,6 +79,8 @@ export async function setStaffActiveAction(staffId: string, isActive: boolean): 
 
 export async function resetStaffPasswordAction(staffId: string, password: string): Promise<ActionResult> {
   const session = await requireRole(...MANAGERS);
+
+  if (demoLoginsLocked(session.organizationSlug)) return DEMO_LOCKED;
 
   if (!id.safeParse(staffId).success) return NOT_FOUND;
 
@@ -134,18 +144,4 @@ export async function removeClinicLogoAction(): Promise<ActionResult> {
   const session = await requireRole(...MANAGERS);
 
   return removeClinicLogo(await createClient(), session.clinicId);
-}
-
-const ICD10_MAX_BYTES = 4 * 1024 * 1024;
-
-export async function importIcd10Action(formData: FormData) {
-  await requireRole(...MANAGERS);
-
-  const file = formData.get('file');
-
-  if (!(file instanceof File) || file.size === 0) return { ok: false as const, error: 'settings.errors.pickIcd10' };
-  if (!/\.(xlsx|csv)$/i.test(file.name)) return { ok: false as const, error: 'settings.errors.icd10Type' };
-  if (file.size > ICD10_MAX_BYTES) return { ok: false as const, error: 'settings.errors.icd10Size' };
-
-  return importIcd10(createAdminClient(), file);
 }

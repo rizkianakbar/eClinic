@@ -63,7 +63,9 @@
       "supplier": "Nama supplier ini sudah ada.",
       "service": "Nama layanan ini sudah ada. Gunakan nama lain.",
       "staff": "Akun staf ini sudah ada."
-    }
+    },
+    "searchFailed": "Pencarian gagal. Periksa koneksi internet lalu coba lagi.",
+    "loadFailed": "Data gagal dimuat. Periksa koneksi internet; dicoba lagi otomatis."
   },
   "validation": {
     "amountNumber": "Isi dengan angka, contoh: 15000.",
@@ -216,7 +218,8 @@
       "wrongCredentials": "Email atau kata sandi salah. Periksa kembali lalu coba lagi.",
       "inactive": "Akun Anda tidak aktif. Hubungi admin klinik.",
       "devOnly": "Login cepat hanya tersedia saat pengembangan.",
-      "otherClinic": "Akun ini terdaftar di klinik lain. Masuk di {address}."
+      "otherClinic": "Akun ini terdaftar di klinik lain. Masuk di {address}.",
+      "demoLocked": "Akun demo dipakai bersama, jadi staf dan kata sandinya tidak bisa diubah di sini."
     },
     "password": {
       "changed": "Kata sandi diganti. Gunakan kata sandi baru saat masuk berikutnya.",
@@ -706,8 +709,6 @@
       "servicesHint": "Tindakan dan paket",
       "medicines": "Obat",
       "medicinesHint": "Daftar obat dan harga",
-      "icd10": "ICD-10",
-      "icd10Hint": "Daftar diagnosis",
       "clinic": "Profil klinik",
       "clinicHint": "Logo, alamat, kop surat"
     },
@@ -1241,7 +1242,8 @@
     "picker": {
       "placeholder": "Ketik nama obat",
       "searching": "Mencari…",
-      "notFound": "Obat tidak ditemukan atau tidak aktif."
+      "notFound": "Obat tidak ditemukan atau tidak aktif.",
+      "change": "Ganti"
     }
   },
   "pharmacy": {
@@ -1511,7 +1513,8 @@
       "saveFailed": "Data stok gagal disimpan; stok tidak berubah. Coba lagi, atau hubungi admin jika terus terjadi.",
       "notFound": "Data tidak ditemukan. Muat ulang halaman.",
       "medicineNotFound": "Obat tidak ditemukan. Muat ulang halaman.",
-      "supplierNotFound": "Supplier tidak ditemukan. Muat ulang halaman."
+      "supplierNotFound": "Supplier tidak ditemukan. Muat ulang halaman.",
+      "stockChanged": "Stok berubah sejak halaman ini dibuka. Muat ulang halaman, lalu periksa lagi selisihnya."
     },
     "tabs": {
       "label": "Bagian stok obat",
@@ -1833,14 +1836,8 @@
       "noProfileAccess": "Anda tidak punya akses untuk mengubah profil klinik.",
       "logoUploadFailed": "Logo gagal diunggah. Pastikan file PNG/JPG/WEBP maksimal 1 MB.",
       "profileUpdateFailed": "Profil klinik gagal diperbarui.",
-      "icd10Unreadable": "File tidak bisa dibaca. Gunakan Excel (.xlsx) atau CSV dengan kolom: kode, nama, nama Indonesia.",
-      "icd10NoRows": "Tidak ada baris ICD-10 yang valid. Periksa kolom: kode, nama, nama Indonesia.",
       "notFound": "Data tidak ditemukan. Muat ulang halaman.",
       "pickLogo": "Pilih file logo.",
-      "pickIcd10": "Pilih file ICD-10.",
-      "icd10Type": "File harus Excel (.xlsx) atau CSV.",
-      "icd10Size": "Ukuran file maksimal 4 MB.",
-      "icd10Stopped": "Impor berhenti di baris ke-{row}. Baris sebelumnya sudah tersimpan; coba impor ulang.",
       "consultationPrice": "Isi tarif konsultasi dalam rupiah, mis. 50.000."
     },
     "activity": {
@@ -1873,7 +1870,6 @@
       "services": "Tarif layanan",
       "medicines": "Obat",
       "suppliers": "Supplier",
-      "icd10": "ICD-10",
       "activity": "Log aktivitas"
     },
     "toggle": {
@@ -1988,23 +1984,11 @@
       "previewName": "Nama klinik",
       "previewNote": "Dipakai di surat sakit, surat rujukan, dan laporan cetak. Dokumen cetak selalu berbahasa Indonesia."
     },
-    "icd10": {
-      "available": "<b>{count}</b> kode ICD-10 tersedia untuk pencarian diagnosis.",
-      "format": "Format file",
-      "formatHint": "Excel (.xlsx) atau CSV, satu kode per baris: <k>kode, nama, nama Indonesia</k>. Baris judul boleh ada. Kode seperti <k>J069</k> otomatis menjadi <k>J06.9</k>. Kode yang sudah ada diperbarui, tidak ada yang dihapus.",
-      "imported": "{count} kode ICD-10 diimpor.",
-      "importing": "Mengimpor…",
-      "import": "Impor",
-      "result": "Diimpor: <b>{imported}</b> · Dilewati: <b>{skipped}</b>",
-      "line": "Baris {line}: {reason}",
-      "more": "… dan {count} lainnya"
-    },
     "title": "Pengaturan",
     "description": "Data klinik, staf, tarif, dan daftar master yang dipakai sehari-hari.",
     "importExcel": "Impor Excel",
     "loading": {
       "medicines": "Memuat obat",
-      "icd10": "Memuat kode ICD-10",
       "suppliers": "Memuat supplier",
       "activity": "Memuat log aktivitas",
       "schedules": "Memuat jadwal dokter",

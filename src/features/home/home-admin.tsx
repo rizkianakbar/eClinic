@@ -1,12 +1,4 @@
-import {
-  CalendarClockIcon,
-  ListTreeIcon,
-  PillIcon,
-  SettingsIcon,
-  StethoscopeIcon,
-  TagIcon,
-  UsersIcon,
-} from 'lucide-react';
+import { CalendarClockIcon, PillIcon, SettingsIcon, StethoscopeIcon, TagIcon, UsersIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Panel, PanelEmpty } from '@/components/ui/panel';
@@ -25,7 +17,6 @@ const SHORTCUTS = [
   { href: '/settings/polis', key: 'polis', icon: StethoscopeIcon },
   { href: '/settings/services', key: 'services', icon: TagIcon },
   { href: '/settings/medicines', key: 'medicines', icon: PillIcon },
-  { href: '/settings/icd10', key: 'icd10', icon: ListTreeIcon },
   { href: '/settings/clinic', key: 'clinic', icon: SettingsIcon },
 ] as const;
 

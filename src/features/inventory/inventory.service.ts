@@ -124,6 +124,7 @@ export async function listStock(
 
   const { data, count, error } = await request
     .order(options.filter === 'expiring' ? 'earliest_expiry' : 'name')
+    .order('medicine_id')
     .range(from, from + PAGE_SIZE - 1);
 
   if (error) throw new Error(`listStock failed: ${error.code}`);

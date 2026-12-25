@@ -63,7 +63,9 @@
       "supplier": "A supplier with this name exists.",
       "service": "A service with this name exists. Use another name.",
       "staff": "This staff account already exists."
-    }
+    },
+    "searchFailed": "The search failed. Check the internet connection and try again.",
+    "loadFailed": "The data couldn't be loaded. Check the internet connection; it retries automatically."
   },
   "validation": {
     "amountNumber": "Enter a number, for example: 15000.",
@@ -216,7 +218,8 @@
       "wrongCredentials": "Wrong email or password. Check them and try again.",
       "inactive": "Your account is inactive. Contact the clinic admin.",
       "devOnly": "Quick sign-in is only available during development.",
-      "otherClinic": "This account belongs to another clinic. Sign in at {address}."
+      "otherClinic": "This account belongs to another clinic. Sign in at {address}.",
+      "demoLocked": "The demo accounts are shared, so staff and passwords can't be changed here."
     },
     "password": {
       "changed": "Password changed. Use the new password next time you sign in.",
@@ -706,8 +709,6 @@
       "servicesHint": "Procedures and packages",
       "medicines": "Medicines",
       "medicinesHint": "Medicine list and prices",
-      "icd10": "ICD-10",
-      "icd10Hint": "Diagnosis list",
       "clinic": "Clinic profile",
       "clinicHint": "Logo, address, letterhead"
     },
@@ -1241,7 +1242,8 @@
     "picker": {
       "placeholder": "Type a medicine name",
       "searching": "Searching…",
-      "notFound": "Medicine not found or inactive."
+      "notFound": "Medicine not found or inactive.",
+      "change": "Change"
     }
   },
   "pharmacy": {
@@ -1511,7 +1513,8 @@
       "saveFailed": "The stock change could not be saved; stock is unchanged. Try again, or contact the admin if it keeps happening.",
       "notFound": "Not found. Reload the page.",
       "medicineNotFound": "Medicine not found. Reload the page.",
-      "supplierNotFound": "Supplier not found. Reload the page."
+      "supplierNotFound": "Supplier not found. Reload the page.",
+      "stockChanged": "The stock changed since this page was opened. Reload the page, then check the differences again."
     },
     "tabs": {
       "label": "Stock sections",
@@ -1833,14 +1836,8 @@
       "noProfileAccess": "You don't have access to change the clinic profile.",
       "logoUploadFailed": "The logo could not be uploaded. Use a PNG/JPG/WEBP file of 1 MB at most.",
       "profileUpdateFailed": "The clinic profile could not be updated.",
-      "icd10Unreadable": "The file can't be read. Use Excel (.xlsx) or CSV with the columns: code, name, Indonesian name.",
-      "icd10NoRows": "No valid ICD-10 rows. Check the columns: code, name, Indonesian name.",
       "notFound": "Not found. Reload the page.",
       "pickLogo": "Choose a logo file.",
-      "pickIcd10": "Choose an ICD-10 file.",
-      "icd10Type": "The file must be Excel (.xlsx) or CSV.",
-      "icd10Size": "The file can be 4 MB at most.",
-      "icd10Stopped": "The import stopped at row {row}. Earlier rows are saved; try importing again.",
       "consultationPrice": "Enter the consultation fee in rupiah, e.g. 50,000."
     },
     "activity": {
@@ -1873,7 +1870,6 @@
       "services": "Service prices",
       "medicines": "Medicines",
       "suppliers": "Suppliers",
-      "icd10": "ICD-10",
       "activity": "Activity log"
     },
     "toggle": {
@@ -1988,23 +1984,11 @@
       "previewName": "Clinic name",
       "previewNote": "Used on sick letters, referral letters and printed reports. Printed documents are always in Indonesian."
     },
-    "icd10": {
-      "available": "<b>{count}</b> ICD-10 codes available for diagnosis search.",
-      "format": "File format",
-      "formatHint": "Excel (.xlsx) or CSV, one code per row: <k>code, name, Indonesian name</k>. A header row is fine. Codes like <k>J069</k> become <k>J06.9</k>. Existing codes are updated; nothing is deleted.",
-      "imported": "{count, plural, one {# ICD-10 code} other {# ICD-10 codes}} imported.",
-      "importing": "Importing…",
-      "import": "Import",
-      "result": "Imported: <b>{imported}</b> · Skipped: <b>{skipped}</b>",
-      "line": "Row {line}: {reason}",
-      "more": "… and {count} more"
-    },
     "title": "Settings",
     "description": "Clinic details, staff, prices and the master lists used every day.",
     "importExcel": "Import Excel",
     "loading": {
       "medicines": "Loading medicines",
-      "icd10": "Loading ICD-10 codes",
       "suppliers": "Loading suppliers",
       "activity": "Loading the activity log",
       "schedules": "Loading doctor schedules",

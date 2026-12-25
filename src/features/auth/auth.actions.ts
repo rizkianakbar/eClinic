@@ -13,7 +13,7 @@ import { startBranchSession } from '@/features/branches/branches.service';
 import { createClient } from '@/lib/supabase/server';
 import { clinicHost } from '@/lib/tenant';
 import { changePasswordSchema, type SignInInput, signInSchema } from './auth.lib';
-import { changeOwnPassword, testAccountCredentials } from './auth.service';
+import { changeOwnPassword, demoLoginsLocked, testAccountCredentials } from './auth.service';
 
 export async function signIn(input: SignInInput): Promise<ActionResult<SignInResult>> {
   const parsed = signInSchema.safeParse(input);
@@ -121,7 +121,9 @@ export async function signOutIdle() {
 
 /** Any signed-in staff member changes their own password. */
 export async function changePasswordAction(input: unknown): Promise<ActionResult> {
-  await requireAccount();
+  const { account } = await requireAccount();
+
+  if (demoLoginsLocked(account.organizationSlug)) return { ok: false, error: 'auth.errors.demoLocked' };
 
   const parsed = changePasswordSchema.safeParse(input);
 

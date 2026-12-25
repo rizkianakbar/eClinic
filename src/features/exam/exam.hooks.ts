@@ -9,7 +9,7 @@ export function useIcd10Search(input: string) {
   const query = useDebouncedValue(input.trim(), 200);
   const search = parseIcd10Search(query);
 
-  return useQuery({
+  const result = useQuery({
     queryKey: queryKeys.icd10.search(query),
     enabled: search !== null,
     placeholderData: keepPreviousData,
@@ -23,9 +23,12 @@ export function useIcd10Search(input: string) {
 
       const { data, error } = await request.order('code').limit(20);
 
-      if (error) throw new Error('Pencarian ICD-10 gagal. Periksa koneksi internet lalu coba lagi.');
+      if (error) throw new Error('errors.searchFailed');
 
       return data;
     },
   });
+
+  // Until settled, `data` still belongs to the previous text: Enter must not pick from it.
+  return { ...result, settled: query === input.trim() && !result.isPlaceholderData };
 }

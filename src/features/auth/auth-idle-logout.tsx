@@ -52,7 +52,10 @@ export function AuthIdleLogout(props: AuthIdleLogoutProps) {
 
       if (!signingOut && Date.now() - last >= limit) {
         signingOut = true;
-        void signOutIdle();
+        // Offline at that moment: try again on the next check, or this shared PC would stay signed in.
+        signOutIdle().catch(() => {
+          signingOut = false;
+        });
       }
     };
 

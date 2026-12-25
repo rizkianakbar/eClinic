@@ -17,7 +17,7 @@ export function usePatientSearch(input: string) {
   const query = useDebouncedValue(input.trim(), 200);
   const search = parsePatientSearch(query);
 
-  return useQuery({
+  const result = useQuery({
     queryKey: queryKeys.patients.search(query),
     enabled: search !== null,
     placeholderData: keepPreviousData,
@@ -37,11 +37,14 @@ export function usePatientSearch(input: string) {
 
       const { data, error } = await request.order('full_name').limit(SEARCH_LIMIT);
 
-      if (error) throw new Error('Pencarian pasien gagal. Periksa koneksi internet lalu coba lagi.');
+      if (error) throw new Error('errors.searchFailed');
 
       return data;
     },
   });
+
+  // Until settled, `data` still belongs to the previous text: Enter must not pick from it.
+  return { ...result, settled: query === input.trim() && !result.isPlaceholderData };
 }
 
 export function useCreatePatient() {

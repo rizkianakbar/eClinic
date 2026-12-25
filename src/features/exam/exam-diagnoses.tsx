@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Floating } from '@/components/ui/floating';
 import { Input } from '@/components/ui/input';
+import { useMessage } from '@/i18n/message';
 import { useActionMutation } from '@/lib/query';
 import { cn } from '@/lib/utils';
 import { addDiagnosisAction, removeDiagnosisAction, setPrimaryDiagnosisAction } from './exam.actions';
@@ -89,6 +90,7 @@ function Icd10Picker(props: Icd10PickerProps) {
   const anchor = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [highlighted, setHighlighted] = useState(0);
+  const message = useMessage();
   const search = useIcd10Search(query);
   const results = parseIcd10Search(query) ? (search.data ?? []) : [];
   const active = Math.min(highlighted, Math.max(results.length - 1, 0));
@@ -108,7 +110,7 @@ function Icd10Picker(props: Icd10PickerProps) {
       setHighlighted(Math.max(active - 1, 0));
     } else if (event.key === 'Enter' && results[active]) {
       event.preventDefault();
-      pick(results[active].code);
+      if (search.settled) pick(results[active].code);
     }
   }
 
@@ -136,7 +138,11 @@ function Icd10Picker(props: Icd10PickerProps) {
       </div>
       {parseIcd10Search(query) && (
         <Floating anchor={anchor}>
-          {!search.isPending && results.length === 0 ? (
+          {search.isError ? (
+            <p role="alert" className="px-3 py-3 text-sm text-destructive">
+              {message('errors.searchFailed')}
+            </p>
+          ) : search.settled && !search.isPending && results.length === 0 ? (
             <p className="px-3 py-3 text-sm text-muted-foreground">{t('notFound')}</p>
           ) : (
             <ul className="min-h-0 overflow-y-auto p-1">

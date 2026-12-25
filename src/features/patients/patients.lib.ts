@@ -92,11 +92,11 @@ export function ageInYears(birthDate: string, today: string = todayInJakarta()) 
 /** Maps a Postgres error on patient insert/update to a message the front desk can act on. */
 export function patientWriteErrorMessage(error: { code?: string; message?: string }) {
   if (error.code === '23505') {
-    if (error.message?.includes('patients_clinic_nik_key')) {
+    if (error.message?.includes('patients_organization_nik_key')) {
       return 'patients.errors.nikTaken';
     }
 
-    if (error.message?.includes('patients_clinic_bpjs_key')) {
+    if (error.message?.includes('patients_organization_bpjs_key')) {
       return 'patients.errors.bpjsTaken';
     }
   }

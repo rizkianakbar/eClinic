@@ -33,12 +33,12 @@ export async function checkSlug(admin: Admin, slug: string): Promise<SlugAvailab
  * A one-time link that signs the person in on their clinic's subdomain (see app/auth/handoff). Nothing is
  * emailed: `generateLink` only mints the token.
  */
-export async function createHandoffUrl(admin: Admin, email: string, slug: string, next = '/dashboard') {
+export async function createHandoffUrl(admin: Admin, email: string, slug: string) {
   const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email });
 
   if (error) throw new Error(`createHandoffUrl failed: ${error.code ?? error.status}`);
 
-  const params = new URLSearchParams({ token_hash: data.properties.hashed_token, next });
+  const params = new URLSearchParams({ token_hash: data.properties.hashed_token });
 
   return clinicUrl(slug, `/auth/handoff?${params}`);
 }

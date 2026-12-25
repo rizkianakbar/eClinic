@@ -224,6 +224,8 @@ const STOCK_ERRORS: Record<string, string> = {
   items_invalid: 'inventory.errors.itemsInvalid',
   medicine_inactive: 'inventory.errors.medicineInactive',
   expiry_past: 'inventory.errors.expiryPast',
+  // The form asks for a reason on every difference it can see: a missing one means stock moved meanwhile.
+  opname_reason_required: 'inventory.errors.stockChanged',
 };
 
 /** Maps a stock write error to a message key. */

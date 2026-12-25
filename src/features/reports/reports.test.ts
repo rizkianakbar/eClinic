@@ -21,6 +21,7 @@ describe('parseRange', () => {
     });
 
     expect(parseRange({ from: '2026-11-10', to: '2026-11-01' }, '2026-11-12').from).toBe('2026-11-01');
+    expect(parseRange({ from: '2026-02-31', to: '2026-03-05' }, '2026-11-12').from).toBe('2026-11-01');
     expect(parseRange({ from: 'nope', to: '2026-11-01' }, '2026-11-12').from).toBe('2026-11-01');
     expect(parseRange({ from: '2024-01-01', to: '2026-11-01' }, '2026-11-12').from).toBe('2026-11-01');
   });

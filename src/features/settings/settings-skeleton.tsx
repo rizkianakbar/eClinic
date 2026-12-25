@@ -224,27 +224,6 @@ export function SettingsClinicSkeleton() {
   );
 }
 
-/** Kode ICD-10: the count, the format note and the upload. */
-export function SettingsIcd10Skeleton() {
-  const t = useTranslations('settings.icd10');
-
-  return (
-    <div className="flex max-w-2xl flex-col gap-4">
-      <SkeletonLine className="w-80" />
-      <div className="rounded-lg border p-4 text-sm">
-        <p className="mb-2 font-medium">{t('format')}</p>
-        <p className="text-muted-foreground">
-          {t.rich('formatHint', { k: (chunks) => <span className="tabular">{chunks}</span> })}
-        </p>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <InputFrame className="max-w-xs" />
-        <SkeletonButton className="w-16" />
-      </div>
-    </div>
-  );
-}
-
 /** Log aktivitas: heading, the period and filters, then a day of entries. */
 export function SettingsActivitySkeleton() {
   const t = useTranslations('settings.activity');

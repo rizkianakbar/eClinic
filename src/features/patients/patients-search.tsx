@@ -55,7 +55,7 @@ export function PatientSearch(props: PatientSearchProps) {
       setHighlighted(Math.max(active - 1, 0));
     } else if (event.key === 'Enter' && results[active]) {
       event.preventDefault();
-      choose(results[active]);
+      if (search.settled) choose(results[active]);
     }
   }
 
@@ -96,7 +96,13 @@ export function PatientSearch(props: PatientSearchProps) {
         </p>
       )}
 
-      {searching && !search.isPending && results.length === 0 && (
+      {searching && search.isError && (
+        <p role="alert" className="py-6 text-center text-sm text-destructive">
+          {t('errors.searchFailed')}
+        </p>
+      )}
+
+      {searching && search.settled && search.isSuccess && results.length === 0 && (
         <div
           className={cn(
             'flex flex-col items-center gap-3 py-6 text-center',

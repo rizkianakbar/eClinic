@@ -1,9 +1,7 @@
 import 'server-only';
 import type { DateRange } from '@/features/reports/reports.lib';
-import { keyed } from '@/i18n/keyed';
 import type { Session } from '@/lib/auth';
 import type { ActionResult } from '@/lib/query';
-import { readSpreadsheet } from '@/lib/spreadsheet';
 import type { createAdminClient } from '@/lib/supabase/admin';
 import type { SupabaseClient } from '@/lib/supabase/server';
 import { AUDIT_PAGE_SIZE } from './settings.constants';
@@ -12,7 +10,6 @@ import {
   masterDataErrorMessage,
   NEW_CONSULTATION,
   type PoliValues,
-  parseIcd10Rows,
   type StaffCreateValues,
   type StaffValues,
   staffAuthErrorMessage,
@@ -331,59 +328,6 @@ async function updateLogoPath(supabase: SupabaseClient, clinicId: string, path: 
   return { ok: true, data: undefined };
 }
 
-// ICD-10 import -------------------------------------------------------------------
-
-export async function countIcd10Codes(supabase: SupabaseClient) {
-  const { count, error } = await supabase.from('icd10_codes').select('code', { count: 'exact', head: true });
-
-  if (error) throw new Error(`countIcd10Codes failed: ${error.code}`);
-
-  return count ?? 0;
-}
-
-/**
- * Upserts the clinic's ICD-10 list (global reference table, written with the
- * service role after the caller's role was checked). Existing codes are updated, none deleted.
- */
-export async function importIcd10(
-  admin: AdminClient,
-  file: File,
-): Promise<ActionResult<{ imported: number; skipped: { line: number; reason: string }[]; skippedCount: number }>> {
-  let parsed: ReturnType<typeof parseIcd10Rows>;
-
-  try {
-    parsed = parseIcd10Rows(await readSpreadsheet(file));
-  } catch {
-    return {
-      ok: false,
-      error: 'settings.errors.icd10Unreadable',
-    };
-  }
-
-  if (parsed.rows.length === 0) {
-    return { ok: false, error: 'settings.errors.icd10NoRows' };
-  }
-
-  for (let start = 0; start < parsed.rows.length; start += 1000) {
-    const chunk = parsed.rows.slice(start, start + 1000).map((row) => ({ ...row, is_active: true }));
-    const { error } = await admin.from('icd10_codes').upsert(chunk, { onConflict: 'code' });
-
-    if (error) {
-      console.error('importIcd10: upsert failed', { code: error.code, offset: start });
-
-      return {
-        ok: false,
-        error: keyed('settings.errors.icd10Stopped', { row: start + 1 }),
-      };
-    }
-  }
-
-  return {
-    ok: true,
-    data: { imported: parsed.rows.length, skipped: parsed.skipped.slice(0, 20), skippedCount: parsed.skipped.length },
-  };
-}
-
 // Activity log -------------------------------------------------------------------
 
 /**
@@ -411,7 +355,11 @@ export async function listAuditLogs(
 
   // actor_id points at auth.users (no join through the API): the clinic's staff list is small, so it loads alongside.
   const [{ data, count, error }, staff] = await Promise.all([
-    request.order('created_at', { ascending: false }).range(from, from + AUDIT_PAGE_SIZE - 1),
+    // One transaction stamps all its rows with the same time: id keeps pages from repeating or skipping them.
+    request
+      .order('created_at', { ascending: false })
+      .order('id')
+      .range(from, from + AUDIT_PAGE_SIZE - 1),
     supabase.from('profiles').select('id, full_name'),
   ]);
 

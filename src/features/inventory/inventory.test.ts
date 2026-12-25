@@ -7,6 +7,7 @@ import {
   parseStockFilter,
   purchaseFormSchema,
   purchaseTotal,
+  stockErrorMessage,
   stockLevel,
   supplierSchema,
   toPurchasePayload,
@@ -153,5 +154,13 @@ describe('opnameFormSchema', () => {
       opnameFormSchema.safeParse({ note: '', rows: [{ batch_id: B1, system_qty: 5, counted: '', reason: '' }] }).error
         ?.issues[0]?.message,
     ).toBe('inventory.errors.countOne');
+  });
+});
+
+describe('stockErrorMessage', () => {
+  it('explains an opname posted after the stock moved', () => {
+    expect(stockErrorMessage({ code: 'P0001', message: 'opname_reason_required' })).toBe(
+      'inventory.errors.stockChanged',
+    );
   });
 });

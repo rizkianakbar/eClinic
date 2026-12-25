@@ -31,6 +31,7 @@ const ARRIVAL_HREF: Partial<Record<Role, (id: string) => string>> = {
 type AppShellLiveProviderProps = {
   role: Role;
   userId: string;
+  clinicId: string;
   visitDate: string;
   children: ReactNode;
 };
@@ -45,7 +46,7 @@ export function AppShellLiveProvider(props: AppShellLiveProviderProps) {
   const router = useRouter();
   const pathname = usePathname();
 
-  useQueueRealtime(props.visitDate);
+  useQueueRealtime(props.clinicId);
 
   const board = useQueueBoard(props.visitDate);
   const visits = board.data ?? [];

@@ -7,34 +7,42 @@ import { createClient } from '@/lib/supabase/browser';
 import type { QueueVisit } from './queue.lib';
 
 /**
- * The app's one Realtime subscription to today's visits (mounted once, in the
- * app shell). Any insert, update or delete refetches every queue query; bursts
+ * The app's one Realtime subscription to this branch's visits (mounted once, in the
+ * app shell). Filtered by branch, not date: every tenant shares the date, so a date filter
+ * makes the server check each change against every clinic's screens.
+ * Any insert, update or delete refetches every queue query; bursts
  * (signing moves a visit and writes several rows) collapse into one refetch.
  */
-export function useQueueRealtime(visitDate: string) {
+export function useQueueRealtime(clinicId: string) {
   const queryClient = useQueryClient();
 
   useEffect(() => {
     const supabase = createClient();
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let closed = false;
 
     const channel = supabase
-      .channel(`queue:${visitDate}`)
+      .channel(`queue:${clinicId}`)
       .on(
         'postgres_changes',
-        { event: '*', schema: 'public', table: 'visits', filter: `visit_date=eq.${visitDate}` },
+        { event: '*', schema: 'public', table: 'visits', filter: `clinic_id=eq.${clinicId}` },
         () => {
           clearTimeout(timer);
           timer = setTimeout(() => queryClient.invalidateQueries({ queryKey: queryKeys.queue.all }), 150);
         },
-      )
-      .subscribe();
+      );
+
+    // Join only once the session token is attached: joining without it is refused, and the board stops being live.
+    void supabase.realtime.setAuth().finally(() => {
+      if (!closed) channel.subscribe();
+    });
 
     return () => {
+      closed = true;
       clearTimeout(timer);
       supabase.removeChannel(channel);
     };
-  }, [visitDate, queryClient]);
+  }, [clinicId, queryClient]);
 }
 
 /**
@@ -58,7 +66,7 @@ export function useQueueBoard(visitDate: string) {
         .eq('visit_date', visitDate)
         .order('queue_no');
 
-      if (error) throw new Error('Antrean gagal dimuat. Periksa koneksi internet; daftar dicoba lagi otomatis.');
+      if (error) throw new Error('errors.loadFailed');
 
       return data;
     },
@@ -115,7 +123,7 @@ export function useDeskDetails(visitDate: string, visitIds: string[]) {
           .eq('is_primary', true),
       ]);
 
-      if (vitals.error || diagnoses.error) throw new Error('Rincian pasien gagal dimuat. Dicoba lagi otomatis.');
+      if (vitals.error || diagnoses.error) throw new Error('errors.loadFailed');
 
       const latest = new Map<string, VitalsReading & { created_at: string }>();
 

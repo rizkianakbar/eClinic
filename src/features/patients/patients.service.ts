@@ -90,6 +90,7 @@ export async function listPatients(
 
   const { data, count, error } = await request
     .order('created_at', { ascending: false })
+    .order('id')
     .range(from, from + PATIENTS_PAGE_SIZE - 1);
 
   if (error) throw new Error(`listPatients failed: ${error.code}`);

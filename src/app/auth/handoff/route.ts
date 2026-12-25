@@ -11,7 +11,6 @@ import { urlOnRequestHost } from '@/lib/tenant';
  */
 export async function GET(request: NextRequest) {
   const tokenHash = request.nextUrl.searchParams.get('token_hash');
-  const next = request.nextUrl.searchParams.get('next');
   const supabase = await createClient();
 
   if (!tokenHash) return NextResponse.redirect(urlOnRequestHost(request, '/login'));
@@ -35,9 +34,5 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(urlOnRequestHost(request, '/login?reason=link'));
   }
 
-  // Several branches: the picker first. Otherwise only a path on this host: never an open redirect.
-  const start = await startBranchSession(supabase, data.user.id);
-  const target = start !== '/dashboard' ? start : next?.startsWith('/') && !next.startsWith('//') ? next : '/dashboard';
-
-  return NextResponse.redirect(urlOnRequestHost(request, target));
+  return NextResponse.redirect(urlOnRequestHost(request, await startBranchSession(supabase, data.user.id)));
 }

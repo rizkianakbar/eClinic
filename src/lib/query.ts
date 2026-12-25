@@ -15,16 +15,17 @@ export type ErrorText = (message: string, values?: MessageValues) => string;
 export function makeQueryClient(text: { current: ErrorText }) {
   return new QueryClient({
     defaultOptions: {
-      queries: { staleTime: 30_000 },
+      // supabase-js already retries reads; retrying on top of that hid an error for over 30 seconds.
+      queries: { staleTime: 30_000, retry: false },
     },
     mutationCache: new MutationCache({
       onError(error) {
         // A Server Action that redirects (e.g. an expired session) is navigation, not a failure.
         if (isNavigationSignal(error)) return;
 
-        const values = error instanceof ActionError ? error.values : undefined;
-
-        toast.error(text.current(error.message || 'errors.generic', values));
+        // Anything else (network down, a crashed action) carries a technical English message, not one for staff.
+        if (error instanceof ActionError) toast.error(text.current(error.message || 'errors.generic', error.values));
+        else toast.error(text.current('errors.generic'));
       },
     }),
   });

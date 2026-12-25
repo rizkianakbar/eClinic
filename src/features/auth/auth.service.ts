@@ -67,6 +67,11 @@ export function devLoginEnabled(slug: string) {
   return slug === DEMO_SLUG && (process.env.NODE_ENV === 'development' || process.env.DEMO_LOGIN === 'true');
 }
 
+/** The public demo shares its logins with every visitor: nobody may change them there. Unlocked in `next dev`. */
+export function demoLoginsLocked(slug: string) {
+  return slug === DEMO_SLUG && process.env.DEMO_LOGIN === 'true' && process.env.NODE_ENV !== 'development';
+}
+
 const ROLE_ORDER: Role[] = ['owner', 'admin', 'front_desk', 'nurse', 'doctor', 'pharmacist', 'cashier'];
 
 /** Active test staff for the login page's quick buttons (no passwords leave the server). */

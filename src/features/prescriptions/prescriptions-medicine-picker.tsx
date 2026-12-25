@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { Floating } from '@/components/ui/floating';
 import { Input } from '@/components/ui/input';
+import { useMessage } from '@/i18n/message';
 import { cn } from '@/lib/utils';
 import { useMedicineSearch } from './prescriptions.hooks';
 
@@ -22,6 +23,7 @@ export function PrescriptionsMedicinePicker(props: PrescriptionsMedicinePickerPr
   const anchor = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [highlighted, setHighlighted] = useState(0);
+  const message = useMessage();
   const search = useMedicineSearch(query);
   const results = query.trim().length >= 2 ? (search.data ?? []) : [];
   const active = Math.min(highlighted, Math.max(results.length - 1, 0));
@@ -33,7 +35,7 @@ export function PrescriptionsMedicinePicker(props: PrescriptionsMedicinePickerPr
           {props.value.name} <span className="text-muted-foreground">({props.value.unit})</span>
         </span>
         <button type="button" className="text-xs underline" onClick={() => props.onChange(null)}>
-          ganti
+          {t('change')}
         </button>
       </div>
     );
@@ -54,7 +56,7 @@ export function PrescriptionsMedicinePicker(props: PrescriptionsMedicinePickerPr
       setHighlighted(Math.max(active - 1, 0));
     } else if (event.key === 'Enter' && results[active]) {
       event.preventDefault();
-      pick(results[active]);
+      if (search.settled) pick(results[active]);
     }
   }
 
@@ -78,7 +80,11 @@ export function PrescriptionsMedicinePicker(props: PrescriptionsMedicinePickerPr
           <ul className="min-h-0 divide-y overflow-y-auto">
             {results.length === 0 ? (
               <li className="px-3 py-2 text-sm text-muted-foreground">
-                {search.isPending ? t('searching') : t('notFound')}
+                {search.isError
+                  ? message('errors.searchFailed')
+                  : search.isPending || !search.settled
+                    ? t('searching')
+                    : t('notFound')}
               </li>
             ) : (
               results.map((medicine, index) => (
