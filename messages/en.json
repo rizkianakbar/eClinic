@@ -60,14 +60,14 @@
     "noAccessMaster": "You don't have access to make this change. Contact the clinic owner.",
     "saveFailed": "The data could not be saved. Try again, or contact the admin if it keeps happening.",
     "duplicate": {
-      "poli": "A clinic with this name exists. Use another name.",
+      "poli": "A poli with this name already exists. Use another name.",
       "medicine": "A medicine with this name exists. Use another name, or edit the existing one.",
       "supplier": "A supplier with this name exists.",
       "service": "A service with this name exists. Use another name.",
       "staff": "This staff account already exists."
     },
     "searchFailed": "The search failed. Check the internet connection and try again.",
-    "loadFailed": "The data couldn't be loaded. Check the internet connection; it retries automatically."
+    "loadFailed": "The data couldn't be loaded. We'll keep retrying, so check your internet connection."
   },
   "validation": {
     "amountNumber": "Enter a number, for example: 15000.",
@@ -145,7 +145,7 @@
       "large": "Large",
       "xlarge": "Extra",
       "sampleName": "Sample patient name",
-      "sampleMeta": "General clinic · Dr. Sample · waiting 5 min"
+      "sampleMeta": "Poli Umum · Dr. Sample · waiting 5 min"
     },
     "scope": {
       "switch": "Switch branch",
@@ -241,13 +241,13 @@
     "demo": {
       "eyebrow": "Demo clinic",
       "title": "Try eClinic from any desk",
-      "lead": "Pick a role to enter a sample clinic running today. No sign-up; change anything you like.",
+      "lead": "Pick a role to enter a sample clinic running today. You don't need to sign up, and you can change anything you like.",
       "recommended": "For owners",
       "withEmail": "Sign in with email",
       "roles": {
         "owner": {
           "title": "Clinic owner",
-          "body": "Today's revenue, patients and queue; reports and every branch."
+          "body": "Today's revenue, patients and queue, plus reports and every branch."
         },
         "front_desk": {
           "title": "Front desk",
@@ -267,7 +267,7 @@
         },
         "cashier": {
           "title": "Cashier",
-          "body": "Invoices already filled in; cash, QRIS, transfer."
+          "body": "Bills that are already filled in, paid by cash, QRIS or transfer."
         }
       }
     }
@@ -470,13 +470,13 @@
       "pickSchedule": "Choose a doctor's session.",
       "pickPayer": "Choose the payment type.",
       "quota_full": "This session's quota is full. Choose another session.",
-      "schedule_inactive": "This session, doctor or clinic is no longer active. Reload the page and choose another session.",
+      "schedule_inactive": "This session, doctor or poli is no longer active. Reload the page and choose another session.",
       "schedule_not_today": "This session is not for today. Reload the page and choose one of today's sessions.",
       "schedule_not_found": "Session not found. Reload the page and try again.",
       "patient_inactive": "This patient is inactive and cannot be registered.",
       "patient_not_found": "Patient not found. Reload the page and try again.",
       "bpjs_number_missing": "The patient has no BPJS number. Add it to the patient's details, or choose Self-pay.",
-      "duplicateToday": "The patient is already registered at this clinic today. See the visit history below.",
+      "duplicateToday": "The patient is already registered at this poli today. See the visit history below.",
       "noAccess": "You don't have access to register visits. Contact the clinic admin.",
       "failed": "The visit could not be registered. Try again, or contact the admin if it keeps happening.",
       "invalid": "The visit data is invalid."
@@ -522,7 +522,7 @@
       "anotherPatient": "Choose another patient (Esc)",
       "notSet": "Not set",
       "notMember": "Not a member",
-      "alreadyToday": "Already registered today: number <b>{number}</b>, {poli} ({status}). Register again only for a different clinic.",
+      "alreadyToday": "Already registered today: number <b>{number}</b>, {poli} ({status}). Register again only for a different poli.",
       "openPatient": "Open the patient's details and history",
       "inQueue": "Added to the queue",
       "queueNumber": "Queue number",
@@ -563,7 +563,7 @@
       "loading": "Loading the visit",
       "date": "Date",
       "registered": "Registered",
-      "poli": "Clinic",
+      "poli": "Poli",
       "doctor": "Doctor",
       "queueNo": "Queue number",
       "payment": "Payment",
@@ -581,7 +581,7 @@
       "not_allowed": "You don't have access to do this.",
       "not_your_patient": "Only this patient's doctor can start the exam.",
       "not_waiting": "This patient is no longer in the queue. The list updates by itself.",
-      "invalid_transition": "The visit's status has changed. The list updates by itself; try again.",
+      "invalid_transition": "The visit's status has changed. The list updates by itself, so try again.",
       "cancel_reason_required": "Enter the reason for cancelling.",
       "vitals_required": "This patient's vitals haven't been recorded. Ask the nurse to record them first, or record them yourself with the Vitals button.",
       "failed": "The queue could not be updated. Try again, or contact the admin if it keeps happening."
@@ -593,8 +593,8 @@
       "show": "Show",
       "mine": "My patients",
       "allDoctors": "All doctors",
-      "poli": "Clinic",
-      "allPolis": "All clinics",
+      "poli": "Poli",
+      "allPolis": "All polis",
       "emptyMine": "No patients for you yet today",
       "emptyAll": "No patients yet today",
       "emptyHint": "Patients appear here as soon as they're registered at the front desk.",
@@ -641,10 +641,10 @@
     "cancel": {
       "button": "Cancel visit",
       "title": "Cancel queue number {number} ({name})?",
-      "description": "The visit isn't deleted; its status becomes Cancelled with this reason.",
+      "description": "The visit isn't deleted. Its status becomes Cancelled with this reason.",
       "done": "Queue number {number} cancelled.",
       "reason": "Reason",
-      "placeholder": "e.g. patient left, wrong clinic",
+      "placeholder": "e.g. patient left, wrong poli",
       "submitting": "Cancelling…",
       "submit": "Cancel the visit"
     },
@@ -706,8 +706,8 @@
       "staffHint": "Add, deactivate, reset passwords",
       "schedules": "Doctor sessions",
       "schedulesHint": "Days, hours, quotas",
-      "polis": "Clinics",
-      "polisHint": "Clinics and consultation fees",
+      "polis": "Polis",
+      "polisHint": "Polis and consultation fees",
       "services": "Service fees",
       "servicesHint": "Procedures and packages",
       "medicines": "Medicines",
@@ -726,7 +726,7 @@
       "trend": "14-day trend",
       "reports": "Reports",
       "revenueToday": "Revenue today",
-      "paidInvoices": "{count, plural, one {# invoice} other {# invoices}} paid",
+      "paidInvoices": "{count, plural, one {# bill} other {# bills}} paid",
       "patientsToday": "Patients today",
       "bpjsCount": "{count} BPJS",
       "now": "Patients now",
@@ -791,7 +791,7 @@
       "noneToday": "No payments yet today.",
       "time": "Time",
       "patient": "Patient",
-      "invoiceNo": "Invoice no.",
+      "invoiceNo": "Bill no.",
       "method": "Method",
       "amount": "Amount",
       "printReceipt": "Print receipt",
@@ -829,7 +829,7 @@
     "tables": {
       "clinics": "Clinic profile",
       "profiles": "Staff",
-      "polis": "Clinic",
+      "polis": "Poli",
       "doctor_schedules": "Doctor session",
       "patients": "Patient",
       "visits": "Visit",
@@ -839,8 +839,8 @@
       "service_package_items": "Package item",
       "purchases": "Purchase",
       "stock_opnames": "Stock count",
-      "invoices": "Invoice",
-      "invoice_items": "Invoice line",
+      "invoices": "Bill",
+      "invoice_items": "Bill line",
       "payments": "Payment",
       "expenses": "Expense"
     },
@@ -900,7 +900,7 @@
       "voided_by": "Voided by",
       "discounted_by": "Discount by",
       "doctor_id": "Doctor",
-      "poli_id": "Clinic"
+      "poli_id": "Poli"
     },
     "values": {
       "draft": "Draft",
@@ -1032,7 +1032,7 @@
       "title": "Vital signs",
       "record": "Record vitals",
       "saved": "Vitals saved.",
-      "formHint": "Fill in what you measured; empty fields can be skipped.",
+      "formHint": "Fill in what you measured and leave the rest empty.",
       "save": "Save vitals",
       "button": "Vitals"
     },
@@ -1080,8 +1080,8 @@
       "sign": "Sign & finish",
       "signShort": "Sign",
       "confirmTitle": "Sign the medical record?",
-      "confirmBody": "The SOAP note and diagnoses will be locked; later corrections go through amendments. The patient goes on to the {station}.",
-      "pendingDrafts": " {items} isn't in the prescription yet; it will be added first.",
+      "confirmBody": "The SOAP note and diagnoses will be locked, and later corrections are recorded as amendments. The patient goes on to the {station}.",
+      "pendingDrafts": " {items} isn't in the prescription yet, so it will be added first.",
       "signing": "Signing…",
       "confirm": "Sign",
       "stepDone": "(done)",
@@ -1140,7 +1140,7 @@
       "createPrint": "Create & print",
       "destination": "Destination facility",
       "destinationPlaceholder": "e.g. Depok City Hospital",
-      "specialty": "Clinic or specialist",
+      "specialty": "Poli or specialist",
       "specialtyPlaceholder": "e.g. Internal medicine",
       "reason": "Reason for referral",
       "summary": "History & examination",
@@ -1176,7 +1176,7 @@
       "rxForward": "Goes to the pharmacy after signing.",
       "rxRequired": "Required: add a medicine, or choose \"No medicine needed\" with a reason.",
       "procedures": "Procedures and consumables",
-      "proceduresHint": "Optional. Billed automatically; consumables are taken from stock on signing.",
+      "proceduresHint": "Optional. Billed automatically, and consumables are taken from stock when you sign.",
       "letters": "Letters",
       "lettersHint": "Sick notes and referrals, printed on the clinic letterhead.",
       "amendments": "Amendments",
@@ -1228,7 +1228,7 @@
       "qty": "Qty",
       "signa": "Directions",
       "signaPlaceholder": "Directions (printed in Indonesian), e.g. 3 x 1 sesudah makan",
-      "notAdded": "Not in the prescription yet. Press Add (or Enter); if you forget, it's added when you sign.",
+      "notAdded": "Not in the prescription yet. Press Add (or Enter). If you forget, it's added when you sign.",
       "medicine": "Medicine"
     },
     "compound": {
@@ -1257,7 +1257,7 @@
       "not_given_reason_required": "Enter why {item} isn't given.",
       "not_at_pharmacy": "This prescription was already handed over, or the patient isn't at the pharmacy. Reload the page.",
       "not_allowed": "Only pharmacists can hand over medicine.",
-      "failed": "Handing over failed; stock is unchanged. Try again, or contact the admin if it keeps happening.",
+      "failed": "The medicines couldn't be handed over, and stock is unchanged. Try again, or contact the admin if it keeps happening.",
       "medicine": "medicine",
       "notFound": "Visit not found. Reload the page.",
       "invalid": "The handover data is invalid."
@@ -1278,7 +1278,7 @@
       "markNotGiven": "Mark not given",
       "reasonLabel": "Reason not given",
       "reason": "Reason",
-      "done": "Medicine handed over. Labels are ready to print; the patient goes on to the cashier.",
+      "done": "Medicine handed over, and the patient goes on to the cashier. Labels are ready to print.",
       "regular": "Ready-made medicines",
       "compoundMeta": "{quantity} {form} · {signa} · {count, plural, one {# ingredient} other {# ingredients}}, compounded then divided",
       "regularMeta": "{count, plural, one {# medicine} other {# medicines}}, handed over as they are",
@@ -1295,7 +1295,7 @@
       "afterStock": "Stock is taken from the batches shown (earliest expiry first).",
       "afterLabels": "A label for each medicine and compound is ready for the thermal printer.",
       "afterBpjs": "The patient goes on to the cashier to finish (BPJS, no payment).",
-      "afterUmum": "The patient goes on to the cashier; medicines not given aren't charged."
+      "afterUmum": "The patient goes on to the cashier. Medicines not given aren't charged."
     },
     "done": {
       "title": "Medicine handed over",
@@ -1320,7 +1320,7 @@
       "close": "Close",
       "closeFor": "Close prescription for {name}",
       "title": "Close {count, plural, one {# old prescription} other {# old prescriptions}}?",
-      "description": "All medicines are recorded as not given: stock does not change and nothing is charged for them. The visit moves on to the cashier.",
+      "description": "All medicines are recorded as not given, so stock doesn't change and nothing is charged for them. The visit moves on to the cashier.",
       "reason": "Reason",
       "defaultReason": "Patient already went home",
       "confirm": "Close",
@@ -1406,7 +1406,7 @@
     "void": {
       "button": "Void bill",
       "title": "Void {invoiceNo}?",
-      "description": "The bill isn't deleted; it becomes Void with this reason. The patient returns to the cashier for a new bill. Medicines already handed over don't change.",
+      "description": "The bill isn't deleted. It becomes Void with this reason, and the patient returns to the cashier for a new bill. Medicines already handed over don't change.",
       "done": "Bill voided. Create the replacement bill.",
       "reason": "Reason",
       "reasonPlaceholder": "e.g. wrong procedure entered",
@@ -1447,7 +1447,7 @@
     },
     "pay": {
       "done": "Payment done. The visit is closed.",
-      "bpjsNote": "Covered by BPJS. The patient doesn't pay; finish to close the visit.",
+      "bpjsNote": "Covered by BPJS, so the patient doesn't pay. Finish to close the visit.",
       "processing": "Processing…",
       "finish": "Finish visit",
       "method": "Payment method",
@@ -1525,7 +1525,7 @@
       "itemsInvalid": "A purchase line is incomplete. Check the quantity, price and batch number.",
       "medicineInactive": "A medicine is inactive. Remove its line, or activate the medicine in Settings.",
       "expiryPast": "A batch has expired. Don't accept it.",
-      "saveFailed": "The stock change could not be saved; stock is unchanged. Try again, or contact the admin if it keeps happening.",
+      "saveFailed": "The stock change couldn't be saved, and stock is unchanged. Try again, or contact the admin if it keeps happening.",
       "notFound": "Not found. Reload the page.",
       "medicineNotFound": "Medicine not found. Reload the page.",
       "supplierNotFound": "Supplier not found. Reload the page.",
@@ -1656,13 +1656,13 @@
       "total": "Total {total}",
       "note": "Note",
       "save": "Save purchase",
-      "suggestedHint": "Filled from low stock; quantities are suggestions (twice the minimum). Match them to the invoice and remove medicines that did not arrive."
+      "suggestedHint": "This list comes from low stock, with suggested quantities that bring each medicine back to twice its minimum. Match them to the invoice and remove medicines that didn't arrive."
     },
     "opnames": {
-      "intro": "Count physical stock; differences adjust stock at once and show on the stock card.",
+      "intro": "Count the physical stock. Differences adjust the stock at once and show on the stock card.",
       "start": "Start stock take",
       "empty": "No stock takes yet",
-      "emptyHint": "Count the medicines on the shelf and enter the count per batch. Differences from the system are adjusted at once and show on the stock card. Once a month is recommended.",
+      "emptyHint": "Count the medicines on the shelf and enter the count per batch. Differences from the system are adjusted at once and show on the stock card. We recommend doing this once a month.",
       "startFirst": "Start the first stock take",
       "colTime": "Time",
       "colBy": "By",
@@ -1796,7 +1796,7 @@
     "noneYet": "No expenses yet.",
     "form": {
       "record": "Record expense",
-      "description": "Goes into the profit and loss report. A mistake? Cancel it with a reason; it isn't deleted.",
+      "description": "This goes into the profit and loss report. If you make a mistake, cancel it with a reason. It won't be deleted.",
       "saved": "Expense recorded.",
       "amount": "Amount",
       "category": "Category",
@@ -1809,7 +1809,7 @@
     "void": {
       "button": "Cancel",
       "title": "Cancel this expense?",
-      "description": "{label}. It isn't deleted; it's marked cancelled with this reason.",
+      "description": "{label}. It isn't deleted, only marked cancelled with this reason.",
       "done": "Expense cancelled.",
       "reason": "Reason",
       "submit": "Cancel expense"
@@ -1829,9 +1829,9 @@
       "emailTaken": "This email is used by another account. Use another email.",
       "weakPassword": "The password is too weak. Use at least 8 characters mixing letters and digits.",
       "staffSaveFailed": "The staff account could not be saved. Try again, or contact the admin if it keeps happening.",
-      "poliNameRequired": "Enter the clinic name.",
-      "poliNameTooLong": "The clinic name is too long, 100 characters at most.",
-      "bpjsCodeTooLong": "The BPJS clinic code can be 10 characters at most.",
+      "poliNameRequired": "Enter the poli name.",
+      "poliNameTooLong": "The poli name is too long, 100 characters at most.",
+      "bpjsCodeTooLong": "The BPJS poli code can be 10 characters at most.",
       "pickConsultation": "Choose a consultation price.",
       "clinicNameRequired": "Enter the clinic name.",
       "clinicNameTooLong": "The clinic name can be 200 characters at most.",
@@ -1850,7 +1850,7 @@
       "cannotEdit": "You can't change this account. Your own account and owner accounts can only be changed by the clinic owner.",
       "activatedNoLogin": "The account is active, but sign-in isn't open yet. Try activating it again.",
       "revokedSessionLeft": "Access is revoked, but the old sign-in session is still open. Try deactivating again.",
-      "poliNotFound": "Clinic not found. Reload the page and try again.",
+      "poliNotFound": "Poli not found. Reload the page and try again.",
       "noProfileAccess": "You don't have access to change the clinic profile.",
       "logoUploadFailed": "The logo could not be uploaded. Use a PNG/JPG/WEBP file of 1 MB at most.",
       "profileUpdateFailed": "The clinic profile could not be updated.",
@@ -1883,7 +1883,7 @@
       "groupSecurity": "Security",
       "clinic": "Clinic profile",
       "staff": "Staff",
-      "polis": "Clinics",
+      "polis": "Polis",
       "schedules": "Doctor schedules",
       "services": "Service prices",
       "medicines": "Medicines",
@@ -1902,22 +1902,22 @@
       "undo": "Undo"
     },
     "polis": {
-      "intro": "Clinics are used for the queue, doctor schedules and reports.",
-      "empty": "No clinics yet. Add the first one, e.g. General Clinic.",
+      "intro": "Polis are used for the queue, doctor schedules and reports.",
+      "empty": "No polis yet. Add the first one, e.g. Poli Umum.",
       "colName": "Name",
       "colBpjs": "BPJS code",
       "colConsultation": "Consultation price",
       "colStatus": "Status",
       "colActions": "Actions",
-      "deactivateConsequence": "This clinic can't be picked for new visits and schedules."
+      "deactivateConsequence": "This poli can't be picked for new visits and schedules."
     },
     "poliForm": {
-      "add": "Add clinic",
+      "add": "Add poli",
       "editTitle": "Edit {name}",
-      "saved": "Clinic saved.",
-      "name": "Clinic name",
-      "nameHint": "e.g. General Clinic",
-      "bpjsCode": "BPJS clinic code",
+      "saved": "Poli saved.",
+      "name": "Poli name",
+      "nameHint": "e.g. Poli Umum",
+      "bpjsCode": "BPJS poli code",
       "bpjsHint": "optional, for PCare",
       "consultation": "Consultation price",
       "consultationHint": "billed automatically at the cashier",
@@ -1958,7 +1958,7 @@
       "nikHint": "for SATUSEHAT",
       "sip": "SIP number",
       "access": "Account access",
-      "accessHint": "Reset the password if they forget it. Deactivate when someone leaves; access is revoked at once.",
+      "accessHint": "Reset the password if they forget it. Deactivate the account when someone leaves, and their access is revoked at once.",
       "create": "Create account",
       "save": "Save changes"
     },
@@ -1993,7 +1993,7 @@
       "security": "Security",
       "securityHint": "Shared computers sign out by themselves when left idle.",
       "idle": "Sign out automatically after",
-      "idleHint": "Shorter is safer at the front desk; too short makes doctors sign in again often.",
+      "idleHint": "A shorter time is safer at the front desk, but too short and doctors have to sign in again often.",
       "presets": "Quick picks",
       "minutes": "min",
       "unsaved": "You have unsaved changes",
@@ -2014,10 +2014,10 @@
       "schedules": "Loading doctor schedules",
       "staff": "Loading staff",
       "clinic": "Loading the clinic profile",
-      "polis": "Loading clinics",
+      "polis": "Loading polis",
       "services": "Loading service prices"
     },
-    "catalogShared": "Clinics, tariffs, medicines and suppliers apply to every branch."
+    "catalogShared": "Polis, tariffs, medicines and suppliers apply to every branch."
   },
   "schedules": {
     "days": {
@@ -2035,7 +2035,7 @@
     "errors": {
       "pickDay": "Choose a day.",
       "pickDoctor": "Choose a doctor.",
-      "pickPoli": "Choose a clinic.",
+      "pickPoli": "Choose a poli.",
       "oneDay": "Choose at least one day.",
       "startRequired": "Enter the start time.",
       "endRequired": "Enter the end time.",
@@ -2044,15 +2044,15 @@
       "quotaMin": "The quota must be at least 1 patient.",
       "quotaMax": "The quota can be 500 patients at most.",
       "endAfterStart": "The end time must be after the start time.",
-      "overlap": "This overlaps another schedule of this doctor on that day. Nothing was saved; change the hours or deactivate the old schedule.",
-      "invalidRef": "The doctor or clinic isn't valid, or you don't have access. Reload the page and try again.",
+      "overlap": "This overlaps another schedule of the same doctor on that day, so nothing was saved. Change the hours or deactivate the old schedule.",
+      "invalidRef": "The doctor or poli isn't valid, or you don't have access. Reload the page and try again.",
       "saveFailed": "The schedule could not be saved. Try again, or contact the admin if it keeps happening.",
       "notFound": "Schedule not found. Reload the page.",
       "oneDayEdit": "Editing changes one day only. Add other days with Add schedule."
     },
-    "needsBoth": "Schedules need at least one active doctor and one active clinic.",
+    "needsBoth": "Schedules need at least one active doctor and one active poli.",
     "addDoctor": "Add a doctor account",
-    "addPoli": "Add a clinic",
+    "addPoli": "Add a poli",
     "summary": "{sessions} active sessions, open {days} days a week, quota {quota} patients per week. Quota = most patients per session.",
     "empty": "No doctor schedules yet",
     "emptyHint": "Add schedules so patients can be registered.",
@@ -2073,7 +2073,7 @@
     "editTitle": "Edit doctor schedule",
     "saved": "Schedule saved.",
     "doctor": "Doctor",
-    "poli": "Clinic",
+    "poli": "Poli",
     "pick": "Choose…",
     "practiceDays": "Practice days",
     "moreThanOne": "(more than one is fine)",
@@ -2095,7 +2095,7 @@
       "kpiBpjs": "BPJS visits",
       "kpiBpjsHint": "Service value {amount}",
       "perDay": "Revenue per day",
-      "perPoli": "By clinic",
+      "perPoli": "By poli",
       "poliLine": "{share}% · {invoices, plural, one {# bill} other {# bills}} · {bpjs} BPJS",
       "perMethod": "By payment method",
       "daily": "Daily breakdown",
@@ -2124,7 +2124,7 @@
       "statement": "Profit and loss statement",
       "noRevenuePeriod": "No revenue in this period yet",
       "ofRevenue": "{margin}% of revenue",
-      "note": "Revenue counts paid bills of general patients; voided bills don't count. The cost of medicines includes BPJS patients' medicines, while BPJS capitation isn't included yet, so profit can look smaller than it is."
+      "note": "Revenue counts paid bills of general patients, without voided bills. The cost of medicines includes BPJS patients' medicines, but BPJS capitation isn't included yet, so profit can look smaller than it is."
     },
     "fees": {
       "empty": "No doctor fees in this period",
@@ -2149,7 +2149,7 @@
       "returningHint": "{share}% came back",
       "perDay": "Average per day",
       "days": "{count, plural, one {# day} other {# days}}",
-      "perDoctor": "By doctor and clinic",
+      "perDoctor": "By doctor and poli",
       "newShort": "New",
       "returningShort": "Returning",
       "newCount": "{count} new",
@@ -2262,7 +2262,7 @@
     "drop": "Drop the file here, or click to choose",
     "dropHint": "Excel (.xlsx) or CSV, 4 MB at most",
     "columnsTitle": "Template columns",
-    "columnsNote": "The template's column titles are in Indonesian; don't change them.",
+    "columnsNote": "The template's column titles are in Indonesian. Don't change them.",
     "required": "required",
     "example": "Example: {example}",
     "rowsWithData": "{count, plural, one {# row} other {# rows}} with data",
@@ -2278,7 +2278,7 @@
     "skipped": "Skipped",
     "noRows": "No rows in this group.",
     "showing": "Showing {shown} of {total} rows.",
-    "invalidNote": "Rows that need fixing aren't imported. Fix them in Excel and upload again; data already in is recognised as “Unchanged”.",
+    "invalidNote": "Rows that need fixing aren't imported. Fix them in Excel and upload the file again. Data that's already in will show as “Unchanged”.",
     "done": "Import complete",
     "doneSummary": "{created} new {noun} added, {updated} updated.",
     "doneSkipped": "{skipped, plural, one {# row} other {# rows}} skipped.",
@@ -2290,11 +2290,11 @@
   "site": {
     "meta": {
       "title": "eClinic · Clinic management for primary care",
-      "description": "Registration, queue, electronic medical records, pharmacy, cashier and reports for primary care clinics, from one clinic to many branches. In the browser, nothing to install.",
+      "description": "Registration, queue, electronic medical records, pharmacy, cashier and reports for primary care clinics, from one clinic to many branches. It runs in the browser, with nothing to install.",
       "signupTitle": "Register your clinic",
-      "signupDescription": "Create your owner account and clinic on eClinic in two minutes: your own web address, a first branch, and a checklist that guides the rest.",
+      "signupDescription": "Create your owner account and clinic on eClinic in two minutes. You get your own web address, a first branch, and a checklist for what comes next.",
       "loginTitle": "Sign in to your clinic",
-      "loginDescription": "Sign in as an owner or staff member; eClinic opens your clinic's address.",
+      "loginDescription": "Sign in as an owner or staff member, and eClinic opens your clinic's address.",
       "ogAlt": "eClinic: one flow for every patient, from registration to going home."
     },
     "nav": {
@@ -2313,16 +2313,16 @@
     "language": "Language",
     "hero": {
       "title": "One flow for every patient, from registration to going home.",
-      "lead": "Clinic management for primary care, from one clinic to many branches: registration, queue, electronic medical records, pharmacy, cashier and owner reports. Shared by the whole staff, right in the browser.",
+      "lead": "Clinic management for primary care, from one clinic to many branches. Registration, queue, electronic medical records, pharmacy, cashier and owner reports are in one place. The whole staff shares it, right in the browser.",
       "primary": "Register your clinic",
       "secondary": "See the demo clinic",
       "demoNote": "The demo clinic holds sample data. Sign in as front desk, doctor, pharmacist, cashier or owner without registering.",
       "visualAlt": "The eClinic queue screen and the owner's home on a phone.",
-      "boardIntro": "Try it yourself: register as a patient and follow your own visit from desk to desk."
+      "boardIntro": "Try it yourself. Register as a patient and follow your own visit from desk to desk."
     },
     "board": {
       "title": "Today's queue",
-      "poli": "General clinic",
+      "poli": "Poli Umum",
       "label": "Sample queue board: patients move from the waiting room to the exam room, pharmacy, cashier, then home.",
       "you": {
         "name": "You",
@@ -2331,46 +2331,46 @@
         "next": "Next desk",
         "cta": "Register your clinic",
         "steps": {
-          "waiting": "The front desk registers you; a queue number is issued and the nurse records your vitals.",
-          "in_exam": "The doctor calls you, writes SOAP and the diagnosis, then sends the prescription, paperless.",
-          "to_pharmacy": "The prescription is already waiting at the pharmacy; medicines come from the batch closest to expiry.",
-          "to_cashier": "The invoice is complete when you arrive: consultation and medicines, ready to pay.",
-          "done": "Done. Five desks, no paper, and the owner sees it live on their phone."
+          "waiting": "The front desk registers you and you get a queue number. Then the nurse records your vitals.",
+          "in_exam": "The doctor calls you, writes the SOAP note and diagnosis, then sends the prescription without any paper.",
+          "to_pharmacy": "Your prescription is already waiting at the pharmacy. The medicines come from the batch closest to expiry.",
+          "to_cashier": "The bill for your consultation and medicines is complete when you arrive, so all you do is pay.",
+          "done": "Done. You went through five desks without any paper, and the owner saw it live on their phone."
         }
       }
     },
     "journey": {
       "title": "One visit, five desks",
-      "lead": "Every screen shows the same patient. When the doctor signs the record, the prescription appears at the pharmacy; when the medicines are handed over, the invoice appears at the cashier. No paper passed around.",
+      "lead": "Every screen shows the same patient. When the doctor signs the record, the prescription appears at the pharmacy. When the medicines are handed over, the bill appears at the cashier. Nobody has to pass paper around.",
       "who": "Done by",
       "stations": {
         "waiting": {
           "title": "Patients register and join the queue at once",
-          "body": "The front desk finds the patient by name, NIK, phone or MRN, picks the clinic and doctor, and a queue number is issued. The doctor's quota for the day is enforced. A patient can be called only once their vitals are recorded.",
+          "body": "The front desk finds the patient by name, NIK, phone or MRN, then picks the poli and doctor, and a queue number is issued. The system enforces the doctor's quota for the day. A patient can be called only once their vitals are recorded.",
           "who": "Front desk and nurses",
           "alt": "Queue screen: patients in the waiting room, exam room, pharmacy and cashier."
         },
         "in_exam": {
           "title": "Doctors write the record without switching screens",
-          "body": "SOAP, ICD-10 diagnoses found by their Indonesian disease names, procedures, prescriptions, and sick and referral letters. Once signed, the record is locked and corrections are kept as amendments.",
+          "body": "The doctor fills in the SOAP note, procedures, prescription, and sick and referral letters. ICD-10 diagnoses are found by their Indonesian disease names. Once signed, the record is locked and corrections are kept as amendments.",
           "who": "Doctors",
           "alt": "Exam screen: SOAP notes, vitals, diagnoses and the completeness checklist."
         },
         "to_pharmacy": {
           "title": "The prescription reaches the pharmacy before the patient does",
-          "body": "Medicines come from the batch closest to expiry, are recorded on the stock card, and their labels are ready to print. Compounded powders and capsules are supported. When stock runs short, an item is marked not given and is not charged.",
+          "body": "Medicines come from the batch closest to expiry and are recorded on the stock card, and their labels are ready to print. Compounded powders and capsules work too. When stock runs short, a medicine is marked not given and isn't charged.",
           "who": "Pharmacists and assistants",
           "alt": "Dispensing screen: the batch and expiry date of each medicine, with a label preview."
         },
         "to_cashier": {
-          "title": "The invoice is complete when the patient reaches the cashier",
-          "body": "Consultation, procedures, consumables and medicines are added automatically. Pay by cash, QRIS or transfer; BPJS patients pay nothing. Every discount has a reason, and a paid invoice can only be voided, never edited.",
+          "title": "The bill is complete when the patient reaches the cashier",
+          "body": "Consultation, procedures, consumables and medicines are added to the bill automatically. Patients pay by cash, QRIS or transfer, and BPJS patients pay nothing. Every discount has a reason. A paid bill can't be edited, only voided.",
           "who": "Cashiers",
           "alt": "Cashier screen: the patient waiting to pay, today's transactions and payment methods."
         },
         "done": {
           "title": "The owner follows the day from their phone",
-          "body": "Revenue, patient count and who is still in the clinic, live. Revenue, doctor fee, profit and loss, and top-ten-diseases reports download to Excel.",
+          "body": "Revenue, patient count and who is still in the clinic update live. Reports on revenue, doctor fees, profit and loss, and the top ten diseases can be downloaded to Excel.",
           "who": "Owner",
           "alt": "The owner's home on a phone: today's revenue, patient count and a 14-day trend."
         }
@@ -2378,7 +2378,7 @@
     },
     "access": {
       "title": "Who sees what",
-      "lead": "Access is checked on the server and in the database, not just hidden from the screen. Each clinic's data is kept apart in the database itself.",
+      "lead": "Access is checked on the server and in the database, so hiding a button on the screen isn't the only safeguard. Each clinic's data is also kept apart in the database itself.",
       "caption": "Access by role",
       "action": "Action",
       "allowed": "Allowed",
@@ -2387,7 +2387,7 @@
         "readRecords": "Read SOAP notes and diagnoses",
         "writeRecords": "Write and sign medical records",
         "vitals": "Record vitals",
-        "voidInvoice": "Void a paid invoice",
+        "voidInvoice": "Void a paid bill",
         "finance": "Financial reports and expenses",
         "activity": "Activity log"
       }
@@ -2413,11 +2413,11 @@
         },
         "integrations": {
           "term": "SATUSEHAT and BPJS PCare",
-          "body": "In progress. Visits, diagnoses and medicines will be sent in the background, with a delivery status screen."
+          "body": "In progress. Visits, diagnoses and medicines will be sent in the background, and a screen will show the delivery status."
         },
         "browser": {
           "term": "Nothing to install",
-          "body": "Runs in the browser on the clinic's computers and the owner's phone. Needs an internet connection."
+          "body": "It runs in the browser on the clinic's computers and the owner's phone. You need an internet connection."
         }
       }
     },
@@ -2426,7 +2426,7 @@
       "items": {
         "migrate": {
           "q": "Can we bring our existing data?",
-          "a": "Yes. Medicines, tariffs and suppliers import from Excel templates available in the app."
+          "a": "Yes. You can import medicines, tariffs and suppliers with the Excel templates in the app."
         },
         "offline": {
           "q": "What if the internet goes down?",
@@ -2434,21 +2434,21 @@
         },
         "setup": {
           "q": "What do we set up after registering?",
-          "a": "A checklist on the home screen guides six steps: clinic profile, clinics and consultation fees, doctors, practice schedules, medicines, and the rest of the staff."
+          "a": "A checklist on the home screen has six steps: clinic profile, polis and consultation fees, doctors, practice schedules, medicines, and the rest of the staff."
         },
         "domain": {
           "q": "Can we use our own domain?",
-          "a": "Every clinic gets its own address, like sehat.{domain}. Your own domain is being prepared."
+          "a": "Every clinic gets its own address, like sehat.{domain}. We're working on support for your own domain."
         },
         "branches": {
           "q": "Can we use it for several branches?",
-          "a": "Yes. The owner opens a new branch from the company overview; clinics, tariffs, medicines and patient records are there at once, while its queue, stock and cashier are its own. A branch no longer in use can be archived without losing its data."
+          "a": "Yes. The owner opens a new branch from the company overview. Polis, tariffs, medicines and patient records are there right away, but the branch has its own queue, stock and cashier. You can archive a branch you no longer use without losing its data."
         }
       }
     },
     "closing": {
       "title": "Look around the demo clinic first, or register yours now.",
-      "lead": "Registering takes two minutes. You then sign in as the owner, and a checklist guides the rest."
+      "lead": "Registering takes two minutes. After that you sign in as the owner and follow the checklist."
     },
     "footer": {
       "tagline": "Clinic management for primary care.",
@@ -2462,22 +2462,22 @@
     },
     "branches": {
       "title": "One company, many branches",
-      "lead": "Patients, staff and the price list are managed once for the company. Each branch runs its own queue, so a patient in Depok is never called in Bogor.",
+      "lead": "You manage patients, staff and the price list once, for the whole company. Each branch runs its own queue, so a patient in Depok is never called in Bogor.",
       "company": "Overview of every branch",
       "ownQueue": "Its own queue, stock and cashier",
       "next": "The next branch, any time",
       "sharedTitle": "Shared by every branch",
       "ownTitle": "Each branch its own",
       "shared": {
-        "patients": "Patients and their visit history: one medical record number at any branch.",
-        "staff": "Staff, assigned to one or several branches. Those at several choose their branch when they sign in.",
-        "catalog": "Clinics, tariffs, medicines and suppliers: set once, available at a new branch at once.",
-        "overview": "The owner's overview: revenue and patients of every branch on one screen."
+        "patients": "Patients and their visit history, with one medical record number at any branch.",
+        "staff": "Staff, who can be assigned to one or several branches. Those at several choose their branch when they sign in.",
+        "catalog": "Polis, tariffs, medicines and suppliers. You set them up once, and a new branch can use them right away.",
+        "overview": "The owner's overview, with every branch's revenue and patients on one screen."
       },
       "own": {
         "queue": "Queue and queue numbers, starting at 1 every day.",
         "stock": "Medicine stock, purchases and stock takes.",
-        "cashier": "Cashier, invoices and the branch's financial reports.",
+        "cashier": "Cashier, bills and the branch's financial reports.",
         "schedule": "Doctor schedules, the branch's profile and letterhead."
       }
     }
@@ -2485,7 +2485,7 @@
   "tenants": {
     "signup": {
       "title": "Register your clinic",
-      "lead": "Your owner account and clinic are ready in one step. After that, a checklist guides the rest.",
+      "lead": "Your owner account and clinic are ready in one step. After that, you just follow the checklist.",
       "haveAccount": "Already have an account?",
       "login": "Sign in",
       "you": "Owner account",
@@ -2512,11 +2512,11 @@
         "company": "Organization name",
         "branch": "Cabang Utama",
         "headline": "Your clinic, online today.",
-        "sub": "Sign up in two minutes. A checklist then guides the rest: clinics, doctors, schedules, medicines.",
+        "sub": "Signing up takes two minutes. After that, a checklist helps you add polis, doctors, schedules and medicines.",
         "yours": "your branch",
         "nextBranch": "next branch, any time",
         "facts": {
-          "browser": "Nothing to install: runs in the browser on the clinic's computers and the owner's phone.",
+          "browser": "Runs in the browser on the clinic's computers and the owner's phone, with nothing to install.",
           "data": "Your clinic owns its data and can export it to Excel at any time.",
           "branches": "Patients, staff and the price list are shared by every branch."
         }
@@ -2540,7 +2540,7 @@
     },
     "login": {
       "title": "Sign in to your clinic",
-      "lead": "For owners and staff. Sign in once here and we open your clinic.",
+      "lead": "For owners and staff. Sign in here once and we'll open your clinic.",
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
@@ -2578,7 +2578,7 @@
   },
   "onboarding": {
     "title": "Set up {clinic}",
-    "lead": "Steps before your first patient, in any order. This list goes away once everything is done.",
+    "lead": "Finish these steps before your first patient, in any order. This list goes away once everything is done.",
     "progress": "{done} of {total} done",
     "done": "Done",
     "steps": {
@@ -2588,8 +2588,8 @@
         "cta": "Open branch profile"
       },
       "polis": {
-        "title": "Add clinics and consultation fees",
-        "body": "Each poli needs a consultation fee so invoices fill themselves.",
+        "title": "Add polis and consultation fees",
+        "body": "Each poli needs a consultation fee so bills fill themselves in.",
         "cta": "Set up polis"
       },
       "doctors": {
@@ -2616,7 +2616,7 @@
     "companyGroup": "{company} data",
     "companyGroupHint": "once for every branch",
     "branchGroup": "{branch}",
-    "companyLead": "Company data is entered once and every branch uses it at once. Each branch then sets up its own profile, doctors, schedules and team.",
+    "companyLead": "You enter company data once, and every branch uses it right away. Each branch then sets up its own profile, doctors, schedules and team.",
     "branchesGroup": "Branches not ready yet",
     "branchReady": "{done} of {total} ready",
     "missing": "Still to do: {steps}",
@@ -2653,7 +2653,7 @@
       "after": "Once it is open, assign staff on the Staff page, then open the branch to set its doctor schedules.",
       "submit": "Open branch",
       "created": "{name} is open.",
-      "shared": "The company's clinics, tariffs, medicines and suppliers apply here at once. Stock starts at zero."
+      "shared": "The company's polis, tariffs, medicines and suppliers apply here at once. Stock starts at zero."
     },
     "staff": {
       "colName": "Staff",
@@ -2689,18 +2689,18 @@
       "open": "Open this branch",
       "delete": "Delete branch",
       "deleteTitle": "Delete {name}?",
-      "deleteBody": "The branch disappears from the branch choice and can no longer be used; staff working there are asked to choose another branch. Its visits, invoices and stock stay on record for reports and patient history, and the branch can be restored at any time.",
+      "deleteBody": "This branch disappears from the branch choice and can no longer be used. Staff working there are asked to choose another branch. Its visits, bills and stock stay on record for reports and patient history, and you can restore the branch at any time.",
       "typeName": "Type {name} to confirm",
       "deleteConfirm": "Delete branch",
       "deleted": "{name} deleted. Restore it from Archived if needed.",
       "archived": "Archived",
-      "archivedHint": "Deleted branches. Their data is kept; restore one to use it again.",
+      "archivedHint": "Deleted branches. Their data is kept, and you can restore one to use it again.",
       "restore": "Restore",
       "restored": "{name} restored."
     },
     "staff": {
       "title": "Staff",
-      "description": "Who works at which branch. Staff at several branches choose their branch every time they sign in; owners work at every branch.",
+      "description": "Set who works at which branch. Staff at several branches choose their branch every time they sign in, while owners work at every branch.",
       "addHint": "New staff accounts are created at their branch: open that branch, then Settings → Staff.",
       "loading": "Loading staff…"
     },

@@ -67,7 +67,7 @@
       "staff": "Akun staf ini sudah ada."
     },
     "searchFailed": "Pencarian gagal. Periksa koneksi internet lalu coba lagi.",
-    "loadFailed": "Data gagal dimuat. Periksa koneksi internet; dicoba lagi otomatis."
+    "loadFailed": "Data gagal dimuat dan akan dicoba lagi otomatis. Periksa koneksi internet Anda."
   },
   "validation": {
     "amountNumber": "Isi dengan angka, contoh: 15000.",
@@ -241,13 +241,13 @@
     "demo": {
       "eyebrow": "Klinik demo",
       "title": "Coba eClinic dari meja mana pun",
-      "lead": "Pilih peran untuk masuk ke klinik contoh yang sedang berjalan hari ini. Tanpa daftar, datanya boleh diubah bebas.",
+      "lead": "Pilih peran untuk masuk ke klinik contoh yang sedang berjalan hari ini. Anda tidak perlu mendaftar, dan datanya boleh diubah bebas.",
       "recommended": "Untuk pemilik",
       "withEmail": "Masuk dengan email",
       "roles": {
         "owner": {
           "title": "Pemilik klinik",
-          "body": "Pendapatan, pasien, dan antrean hari ini; laporan dan semua cabang."
+          "body": "Pendapatan, pasien, dan antrean hari ini, ditambah laporan dan semua cabang."
         },
         "front_desk": {
           "title": "Resepsionis",
@@ -267,7 +267,7 @@
         },
         "cashier": {
           "title": "Kasir",
-          "body": "Tagihan yang sudah terisi, tunai, QRIS, transfer."
+          "body": "Tagihan yang sudah terisi, dibayar tunai, QRIS, atau transfer."
         }
       }
     }
@@ -581,7 +581,7 @@
       "not_allowed": "Anda tidak punya akses untuk tindakan ini.",
       "not_your_patient": "Hanya dokter yang menangani pasien ini yang bisa memulai pemeriksaan.",
       "not_waiting": "Pasien ini sudah tidak dalam antrean. Daftar diperbarui otomatis.",
-      "invalid_transition": "Status kunjungan sudah berubah. Daftar diperbarui otomatis, coba lagi.",
+      "invalid_transition": "Status kunjungan sudah berubah. Daftar diperbarui otomatis, jadi silakan coba lagi.",
       "cancel_reason_required": "Alasan pembatalan wajib diisi.",
       "vitals_required": "Tanda vital pasien ini belum dicatat. Minta perawat mencatatnya dulu, atau catat sendiri lewat tombol Vital.",
       "failed": "Antrean gagal diperbarui. Coba lagi, atau hubungi admin jika terus terjadi."
@@ -641,7 +641,7 @@
     "cancel": {
       "button": "Batalkan",
       "title": "Batalkan antrean {number} ({name})?",
-      "description": "Kunjungan tidak dihapus; status menjadi Batal dengan alasan ini.",
+      "description": "Kunjungan tidak dihapus. Statusnya menjadi Batal dengan alasan ini.",
       "done": "Antrean {number} dibatalkan.",
       "reason": "Alasan",
       "placeholder": "contoh: pasien pulang, salah poli",
@@ -1032,7 +1032,7 @@
       "title": "Tanda vital",
       "record": "Catat tanda vital",
       "saved": "Tanda vital tersimpan.",
-      "formHint": "Isi yang diukur saja; kolom kosong boleh dilewati.",
+      "formHint": "Isi yang diukur saja. Kolom lain boleh dikosongkan.",
       "save": "Simpan tanda vital",
       "button": "Vital"
     },
@@ -1080,8 +1080,8 @@
       "sign": "Tanda tangani & selesai",
       "signShort": "Tanda tangani",
       "confirmTitle": "Tanda tangani rekam medis?",
-      "confirmBody": "Catatan SOAP dan diagnosis akan dikunci; koreksi setelahnya lewat amandemen. Pasien diteruskan ke {station}.",
-      "pendingDrafts": " {items} belum ditambahkan ke resep; akan ditambahkan dulu.",
+      "confirmBody": "Catatan SOAP dan diagnosis akan dikunci, dan koreksi setelahnya dicatat sebagai amandemen. Pasien diteruskan ke {station}.",
+      "pendingDrafts": " {items} belum ada di resep dan akan ditambahkan dulu.",
       "signing": "Menandatangani…",
       "confirm": "Tanda tangani",
       "stepDone": "(sudah)",
@@ -1176,7 +1176,7 @@
       "rxForward": "Diteruskan ke farmasi setelah tanda tangan.",
       "rxRequired": "Wajib: tambahkan obat, atau pilih \"Tidak perlu obat\" dengan alasannya.",
       "procedures": "Tindakan dan bahan habis pakai",
-      "proceduresHint": "Opsional. Masuk tagihan otomatis; bahan diambil dari stok saat tanda tangan.",
+      "proceduresHint": "Opsional. Masuk tagihan otomatis, dan bahannya diambil dari stok saat Anda tanda tangan.",
       "letters": "Surat",
       "lettersHint": "Surat sakit dan rujukan, dicetak dengan kop klinik.",
       "amendments": "Amandemen",
@@ -1228,7 +1228,7 @@
       "qty": "Jumlah",
       "signa": "Aturan pakai",
       "signaPlaceholder": "Aturan pakai, contoh: 3 x 1 sesudah makan",
-      "notAdded": "Belum masuk resep. Tekan Tambah (atau Enter); kalau lupa, obat ini ditambahkan saat tanda tangan.",
+      "notAdded": "Belum masuk resep. Tekan Tambah (atau Enter). Kalau lupa, obat ini ditambahkan saat Anda tanda tangan.",
       "medicine": "Obat"
     },
     "compound": {
@@ -1257,7 +1257,7 @@
       "not_given_reason_required": "Isi alasan {item} tidak diberikan.",
       "not_at_pharmacy": "Resep ini sudah diserahkan atau pasien tidak di farmasi. Muat ulang halaman.",
       "not_allowed": "Hanya apoteker yang bisa menyerahkan obat.",
-      "failed": "Penyerahan obat gagal; stok tidak berubah. Coba lagi, atau hubungi admin jika terus terjadi.",
+      "failed": "Obat gagal diserahkan dan stok tidak berubah. Coba lagi, atau hubungi admin jika terus terjadi.",
       "medicine": "obat",
       "notFound": "Kunjungan tidak ditemukan. Muat ulang halaman.",
       "invalid": "Data penyerahan tidak valid."
@@ -1278,7 +1278,7 @@
       "markNotGiven": "Tandai tidak diberikan",
       "reasonLabel": "Alasan tidak diberikan",
       "reason": "Alasan",
-      "done": "Obat diserahkan. Etiket siap dicetak; pasien diteruskan ke kasir.",
+      "done": "Obat diserahkan dan pasien diteruskan ke kasir. Etiket siap dicetak.",
       "regular": "Obat jadi",
       "compoundMeta": "{quantity} {form} · {signa} · {count} bahan, diracik lalu dibagi",
       "regularMeta": "{count} obat, diserahkan apa adanya",
@@ -1295,7 +1295,7 @@
       "afterStock": "Stok dipotong dari batch yang tertera (kedaluwarsa terdekat dulu).",
       "afterLabels": "Etiket tiap obat dan racikan siap dicetak di printer thermal.",
       "afterBpjs": "Pasien diteruskan ke kasir untuk diselesaikan (BPJS, tanpa bayar).",
-      "afterUmum": "Pasien diteruskan ke kasir; obat yang tidak diberikan tidak ditagih."
+      "afterUmum": "Pasien diteruskan ke kasir. Obat yang tidak diberikan tidak ditagih."
     },
     "done": {
       "title": "Obat sudah diserahkan",
@@ -1320,7 +1320,7 @@
       "close": "Tutup",
       "closeFor": "Tutup resep {name}",
       "title": "Tutup {count} resep lama?",
-      "description": "Semua obatnya dicatat tidak diberikan: stok tidak berubah dan obat tidak ditagih. Kunjungan diteruskan ke kasir.",
+      "description": "Semua obatnya dicatat tidak diberikan, jadi stok tidak berubah dan obatnya tidak ditagih. Kunjungan diteruskan ke kasir.",
       "reason": "Alasan",
       "defaultReason": "Pasien sudah pulang",
       "confirm": "Tutup resep",
@@ -1406,7 +1406,7 @@
     "void": {
       "button": "Batalkan tagihan",
       "title": "Batalkan {invoiceNo}?",
-      "description": "Tagihan tidak dihapus; statusnya menjadi Batal dengan alasan ini. Pasien kembali ke kasir untuk dibuatkan tagihan baru. Obat yang sudah diserahkan tidak berubah.",
+      "description": "Tagihan tidak dihapus. Statusnya menjadi Batal dengan alasan ini, dan pasien kembali ke kasir untuk dibuatkan tagihan baru. Obat yang sudah diserahkan tidak berubah.",
       "done": "Tagihan dibatalkan. Buat tagihan pengganti.",
       "reason": "Alasan",
       "reasonPlaceholder": "contoh: salah input tindakan",
@@ -1447,7 +1447,7 @@
     },
     "pay": {
       "done": "Pembayaran selesai. Kunjungan ditutup.",
-      "bpjsNote": "Ditanggung BPJS. Pasien tidak membayar; selesaikan untuk menutup kunjungan.",
+      "bpjsNote": "Ditanggung BPJS, jadi pasien tidak membayar. Selesaikan untuk menutup kunjungan.",
       "processing": "Memproses…",
       "finish": "Selesaikan kunjungan",
       "method": "Metode pembayaran",
@@ -1525,7 +1525,7 @@
       "itemsInvalid": "Ada baris pembelian yang belum lengkap. Periksa jumlah, harga, dan no. batch.",
       "medicineInactive": "Ada obat yang tidak aktif. Hapus barisnya atau aktifkan obat di Pengaturan.",
       "expiryPast": "Ada batch yang sudah kedaluwarsa. Jangan terima batch tersebut.",
-      "saveFailed": "Data stok gagal disimpan; stok tidak berubah. Coba lagi, atau hubungi admin jika terus terjadi.",
+      "saveFailed": "Data stok gagal disimpan dan stok tidak berubah. Coba lagi, atau hubungi admin jika terus terjadi.",
       "notFound": "Data tidak ditemukan. Muat ulang halaman.",
       "medicineNotFound": "Obat tidak ditemukan. Muat ulang halaman.",
       "supplierNotFound": "Supplier tidak ditemukan. Muat ulang halaman.",
@@ -1656,13 +1656,13 @@
       "total": "Total {total}",
       "note": "Catatan",
       "save": "Simpan pembelian",
-      "suggestedHint": "Diisi dari stok yang menipis; jumlahnya saran (dua kali stok minimum). Sesuaikan dengan faktur dan hapus obat yang tidak datang."
+      "suggestedHint": "Daftar ini diisi dari stok yang menipis, dengan saran jumlah sampai dua kali stok minimum. Sesuaikan dengan faktur dan hapus obat yang tidak datang."
     },
     "opnames": {
-      "intro": "Hitung stok fisik; selisih langsung menyesuaikan stok dan tercatat di kartu stok.",
+      "intro": "Hitung stok fisik. Selisihnya langsung menyesuaikan stok dan tercatat di kartu stok.",
       "start": "Mulai stok opname",
       "empty": "Belum pernah stok opname",
-      "emptyHint": "Hitung obat di rak, masukkan jumlahnya per batch. Selisih dengan catatan sistem langsung disesuaikan dan tercatat di kartu stok. Disarankan sebulan sekali.",
+      "emptyHint": "Hitung obat di rak, lalu masukkan jumlahnya per batch. Selisih dengan catatan sistem langsung disesuaikan dan tercatat di kartu stok. Sebaiknya dilakukan sebulan sekali.",
       "startFirst": "Mulai stok opname pertama",
       "colTime": "Waktu",
       "colBy": "Oleh",
@@ -1796,7 +1796,7 @@
     "noneYet": "Belum ada pengeluaran.",
     "form": {
       "record": "Catat pengeluaran",
-      "description": "Masuk ke laporan laba rugi. Salah catat? Batalkan dengan alasan, tidak dihapus.",
+      "description": "Pengeluaran ini masuk ke laporan laba rugi. Jika salah catat, batalkan dengan alasan. Datanya tidak dihapus.",
       "saved": "Pengeluaran tercatat.",
       "amount": "Jumlah",
       "category": "Kategori",
@@ -1809,7 +1809,7 @@
     "void": {
       "button": "Batalkan",
       "title": "Batalkan pengeluaran?",
-      "description": "{label}. Data tidak dihapus; ditandai batal dengan alasan ini.",
+      "description": "{label}. Data ini tidak dihapus, hanya ditandai batal dengan alasan ini.",
       "done": "Pengeluaran dibatalkan.",
       "reason": "Alasan",
       "submit": "Batalkan pengeluaran"
@@ -1958,7 +1958,7 @@
       "nikHint": "untuk SATUSEHAT",
       "sip": "Nomor SIP",
       "access": "Akses akun",
-      "accessHint": "Atur ulang kata sandi jika staf lupa. Nonaktifkan saat staf berhenti; aksesnya langsung dicabut.",
+      "accessHint": "Atur ulang kata sandi jika staf lupa. Nonaktifkan saat staf berhenti, dan aksesnya langsung dicabut.",
       "create": "Buat akun",
       "save": "Simpan perubahan"
     },
@@ -1993,7 +1993,7 @@
       "security": "Keamanan",
       "securityHint": "Komputer bersama keluar sendiri bila lama tidak dipakai.",
       "idle": "Keluar otomatis setelah",
-      "idleHint": "Lebih pendek lebih aman di meja depan; terlalu pendek membuat dokter sering login ulang.",
+      "idleHint": "Waktu yang lebih pendek lebih aman di meja depan, tetapi kalau terlalu pendek dokter jadi sering login ulang.",
       "presets": "Pilihan cepat",
       "minutes": "menit",
       "unsaved": "Ada perubahan yang belum disimpan",
@@ -2044,7 +2044,7 @@
       "quotaMin": "Kuota minimal 1 pasien.",
       "quotaMax": "Kuota maksimal 500 pasien.",
       "endAfterStart": "Jam selesai harus setelah jam mulai.",
-      "overlap": "Jadwal bentrok dengan jadwal lain dokter ini pada hari yang dipilih. Tidak ada yang disimpan; ubah jamnya atau nonaktifkan jadwal lama.",
+      "overlap": "Jadwal ini bentrok dengan jadwal lain dokter yang sama pada hari yang dipilih, jadi tidak ada yang disimpan. Ubah jamnya atau nonaktifkan jadwal lama.",
       "invalidRef": "Dokter atau poli tidak valid, atau Anda tidak punya akses. Muat ulang halaman lalu coba lagi.",
       "saveFailed": "Jadwal gagal disimpan. Coba lagi, atau hubungi admin jika terus terjadi.",
       "notFound": "Jadwal tidak ditemukan. Muat ulang halaman.",
@@ -2124,7 +2124,7 @@
       "statement": "Laporan laba rugi",
       "noRevenuePeriod": "Belum ada pendapatan pada periode ini",
       "ofRevenue": "{margin}% dari pendapatan",
-      "note": "Pendapatan dihitung dari tagihan pasien umum yang lunas; tagihan batal tidak dihitung. Harga pokok obat termasuk obat pasien BPJS, sedangkan pendapatan kapitasi BPJS belum termasuk, jadi laba bisa tampak lebih kecil dari sebenarnya."
+      "note": "Pendapatan dihitung dari tagihan pasien umum yang lunas, tanpa tagihan yang dibatalkan. Harga pokok obat termasuk obat pasien BPJS, sedangkan pendapatan kapitasi BPJS belum termasuk, jadi laba bisa tampak lebih kecil dari sebenarnya."
     },
     "fees": {
       "empty": "Tidak ada jasa medis pada periode ini",
@@ -2262,7 +2262,7 @@
     "drop": "Tarik file ke sini, atau klik untuk memilih",
     "dropHint": "Excel (.xlsx) atau CSV, maksimal 4 MB",
     "columnsTitle": "Kolom di template",
-    "columnsNote": "Judul kolom di template berbahasa Indonesia; jangan diubah.",
+    "columnsNote": "Judul kolom di template berbahasa Indonesia. Jangan diubah.",
     "required": "wajib",
     "example": "Contoh: {example}",
     "rowsWithData": "{count} baris berisi data",
@@ -2278,7 +2278,7 @@
     "skipped": "Dilewati",
     "noRows": "Tidak ada baris di kelompok ini.",
     "showing": "Menampilkan {shown} dari {total} baris.",
-    "invalidNote": "Baris yang perlu diperbaiki tidak ikut diimpor. Perbaiki di Excel lalu unggah lagi; data yang sudah masuk akan dikenali sebagai “Tidak berubah”.",
+    "invalidNote": "Baris yang perlu diperbaiki tidak ikut diimpor. Perbaiki di Excel, lalu unggah lagi. Data yang sudah masuk akan dikenali sebagai “Tidak berubah”.",
     "done": "Impor selesai",
     "doneSummary": "{created} {noun} baru ditambahkan, {updated} diperbarui.",
     "doneSkipped": "{skipped} baris dilewati.",
@@ -2290,11 +2290,11 @@
   "site": {
     "meta": {
       "title": "eClinic · Sistem manajemen klinik pratama",
-      "description": "Pendaftaran, antrean, rekam medis elektronik, farmasi, kasir, dan laporan untuk klinik pratama, dari satu klinik sampai banyak cabang. Di browser, tanpa instalasi.",
+      "description": "Pendaftaran, antrean, rekam medis elektronik, farmasi, kasir, dan laporan untuk klinik pratama, dari satu klinik sampai banyak cabang. Berjalan di browser, tanpa instalasi.",
       "signupTitle": "Daftarkan klinik Anda",
-      "signupDescription": "Buat akun pemilik dan klinik Anda di eClinic dalam dua menit. Alamat web sendiri, cabang pertama, dan daftar persiapan yang memandu sisanya.",
+      "signupDescription": "Buat akun pemilik dan klinik Anda di eClinic dalam dua menit. Anda mendapat alamat web sendiri, cabang pertama, dan daftar persiapan untuk langkah berikutnya.",
       "loginTitle": "Masuk ke klinik Anda",
-      "loginDescription": "Masuk sebagai pemilik atau staf; eClinic membuka alamat klinik Anda.",
+      "loginDescription": "Masuk sebagai pemilik atau staf, lalu eClinic membuka alamat klinik Anda.",
       "ogAlt": "eClinic: satu alur untuk setiap pasien, dari pendaftaran sampai pulang."
     },
     "nav": {
@@ -2313,12 +2313,12 @@
     "language": "Bahasa",
     "hero": {
       "title": "Satu alur untuk setiap pasien, dari pendaftaran sampai pulang.",
-      "lead": "Sistem manajemen untuk klinik pratama, dari satu klinik sampai banyak cabang: pendaftaran, antrean, rekam medis elektronik, farmasi, kasir, dan laporan pemilik. Dipakai bersama oleh seluruh staf, langsung di browser.",
+      "lead": "Sistem manajemen untuk klinik pratama, dari satu klinik sampai banyak cabang. Pendaftaran, antrean, rekam medis elektronik, farmasi, kasir, dan laporan pemilik ada di satu tempat. Seluruh staf memakainya bersama, langsung di browser.",
       "primary": "Daftarkan klinik",
       "secondary": "Lihat klinik demo",
       "demoNote": "Klinik demo berisi data contoh. Masuk sebagai resepsionis, dokter, apoteker, kasir, atau pemilik tanpa mendaftar.",
       "visualAlt": "Layar antrean eClinic dan beranda pemilik di ponsel.",
-      "boardIntro": "Coba sendiri: daftarkan diri Anda sebagai pasien dan ikuti kunjungan Anda dari meja ke meja."
+      "boardIntro": "Coba sendiri. Daftarkan diri Anda sebagai pasien, lalu ikuti kunjungan Anda dari meja ke meja."
     },
     "board": {
       "title": "Antrean hari ini",
@@ -2331,46 +2331,46 @@
         "next": "Meja berikutnya",
         "cta": "Daftarkan klinik Anda",
         "steps": {
-          "waiting": "Resepsionis mendaftarkan Anda; nomor antrean terbit dan perawat mencatat tanda vital.",
-          "in_exam": "Dokter memanggil Anda, menulis SOAP dan diagnosis, lalu mengirim resep tanpa kertas.",
-          "to_pharmacy": "Resep sudah menunggu di farmasi; obat disiapkan dari batch yang paling dekat kedaluwarsa.",
-          "to_cashier": "Tagihan sudah lengkap saat Anda tiba: konsultasi dan obat, tinggal bayar.",
-          "done": "Selesai. Lima meja, tanpa kertas, dan pemilik melihatnya langsung di ponsel."
+          "waiting": "Resepsionis mendaftarkan Anda dan nomor antrean terbit. Setelah itu perawat mencatat tanda vital Anda.",
+          "in_exam": "Dokter memanggil Anda, menulis SOAP dan diagnosis, lalu mengirim resepnya tanpa kertas.",
+          "to_pharmacy": "Resep Anda sudah menunggu di farmasi. Obatnya diambil dari batch yang paling dekat kedaluwarsa.",
+          "to_cashier": "Tagihan konsultasi dan obat sudah lengkap saat Anda tiba, jadi Anda tinggal membayar.",
+          "done": "Selesai. Anda melewati lima meja tanpa kertas, dan pemilik melihatnya langsung di ponsel."
         }
       }
     },
     "journey": {
       "title": "Satu kunjungan, lima meja",
-      "lead": "Setiap layar menampilkan pasien yang sama. Saat dokter menandatangani rekam medis, resep muncul di farmasi; saat obat diserahkan, tagihan muncul di kasir. Tidak ada kertas yang dioper.",
+      "lead": "Setiap layar menampilkan pasien yang sama. Saat dokter menandatangani rekam medis, resepnya muncul di farmasi. Saat obat diserahkan, tagihannya muncul di kasir. Tidak ada kertas yang perlu dioper.",
       "who": "Dikerjakan oleh",
       "stations": {
         "waiting": {
           "title": "Pasien terdaftar dan langsung masuk antrean",
-          "body": "Resepsionis mencari pasien dengan nama, NIK, nomor telepon, atau No. RM, memilih poli dan dokter, dan nomor antrean terbit. Kuota dokter hari itu dijaga. Pasien baru bisa dipanggil setelah tanda vitalnya dicatat.",
+          "body": "Resepsionis mencari pasien dengan nama, NIK, nomor telepon, atau No. RM, lalu memilih poli dan dokter, dan nomor antrean terbit. Sistem menjaga kuota dokter hari itu. Pasien baru bisa dipanggil setelah tanda vitalnya dicatat.",
           "who": "Resepsionis dan perawat",
           "alt": "Layar antrean: pasien di ruang tunggu, ruang periksa, farmasi, dan kasir."
         },
         "in_exam": {
           "title": "Dokter menulis rekam medis tanpa berpindah layar",
-          "body": "SOAP, diagnosis ICD-10 yang dicari dengan nama penyakit dalam bahasa Indonesia, tindakan, resep, serta surat sakit dan rujukan. Setelah ditandatangani, rekam medis terkunci dan koreksi dicatat sebagai amandemen.",
+          "body": "Dokter mengisi SOAP, tindakan, resep, serta surat sakit dan rujukan. Diagnosis ICD-10 dicari dengan nama penyakit dalam bahasa Indonesia. Setelah ditandatangani, rekam medis terkunci dan koreksi dicatat sebagai amandemen.",
           "who": "Dokter",
           "alt": "Layar pemeriksaan: catatan SOAP, tanda vital, diagnosis, dan daftar kelengkapan."
         },
         "to_pharmacy": {
           "title": "Resep sampai di farmasi lebih dulu dari pasiennya",
-          "body": "Obat diambil dari batch yang paling dekat kedaluwarsa, tercatat di kartu stok, dan etiketnya siap dicetak. Racikan puyer dan kapsul didukung. Bila stok kurang, obat ditandai tidak diberikan dan tidak ditagih.",
+          "body": "Obat diambil dari batch yang paling dekat kedaluwarsa dan tercatat di kartu stok, dan etiketnya siap dicetak. Racikan puyer dan kapsul juga bisa. Bila stok kurang, obat ditandai tidak diberikan dan tidak ditagih.",
           "who": "Apoteker dan asisten apoteker",
           "alt": "Layar penyerahan obat: batch dan tanggal kedaluwarsa tiap obat, dengan pratinjau etiket."
         },
         "to_cashier": {
           "title": "Tagihan sudah lengkap saat pasien tiba di kasir",
-          "body": "Konsultasi, tindakan, bahan habis pakai, dan obat masuk sendiri. Bayar tunai, QRIS, atau transfer; pasien BPJS tidak membayar. Diskon selalu disertai alasan, dan tagihan lunas hanya bisa dibatalkan, tidak diubah.",
+          "body": "Konsultasi, tindakan, bahan habis pakai, dan obat masuk sendiri ke tagihan. Pasien membayar tunai, QRIS, atau transfer, dan pasien BPJS tidak membayar. Diskon selalu disertai alasan. Tagihan yang sudah lunas tidak bisa diubah, hanya bisa dibatalkan.",
           "who": "Kasir",
           "alt": "Layar kasir: pasien menunggu pembayaran, transaksi hari ini, dan metode pembayaran."
         },
         "done": {
           "title": "Pemilik melihat harinya dari ponsel",
-          "body": "Pendapatan, jumlah pasien, dan siapa yang masih di klinik, diperbarui langsung. Laporan pendapatan, jasa medis, laba rugi, dan sepuluh penyakit terbanyak bisa diunduh ke Excel.",
+          "body": "Pendapatan, jumlah pasien, dan siapa yang masih di klinik diperbarui langsung. Laporan pendapatan, jasa medis, laba rugi, dan sepuluh penyakit terbanyak bisa diunduh ke Excel.",
           "who": "Pemilik",
           "alt": "Beranda pemilik di ponsel: pendapatan hari ini, jumlah pasien, dan tren 14 hari."
         }
@@ -2378,7 +2378,7 @@
     },
     "access": {
       "title": "Siapa melihat apa",
-      "lead": "Hak akses diperiksa di server dan di basis data, bukan hanya disembunyikan dari layar. Data setiap klinik terpisah di tingkat basis data.",
+      "lead": "Hak akses diperiksa di server dan di basis data, jadi menyembunyikan tombol di layar bukan satu-satunya pengaman. Data setiap klinik juga dipisahkan di basis datanya.",
       "caption": "Hak akses per peran",
       "action": "Tindakan",
       "allowed": "Boleh",
@@ -2405,7 +2405,7 @@
         },
         "audit": {
           "term": "Jejak perubahan",
-          "body": "Log aktivitas mencatat siapa mengubah data master, keuangan, dan operasional, dan kapan."
+          "body": "Log aktivitas mencatat siapa yang mengubah data master, keuangan, dan operasional, serta kapan."
         },
         "idle": {
           "term": "Aman di komputer bersama",
@@ -2413,11 +2413,11 @@
         },
         "integrations": {
           "term": "SATUSEHAT dan BPJS PCare",
-          "body": "Sedang dikerjakan. Kunjungan, diagnosis, dan obat akan terkirim di latar belakang, dengan layar status pengiriman."
+          "body": "Sedang dikerjakan. Nantinya kunjungan, diagnosis, dan obat terkirim di latar belakang, dan statusnya terlihat di layar pengiriman."
         },
         "browser": {
           "term": "Tanpa instalasi",
-          "body": "Berjalan di browser komputer klinik dan ponsel pemilik. Membutuhkan koneksi internet."
+          "body": "Berjalan di browser, baik di komputer klinik maupun di ponsel pemilik. Anda perlu koneksi internet."
         }
       }
     },
@@ -2426,7 +2426,7 @@
       "items": {
         "migrate": {
           "q": "Bisakah memindahkan data lama?",
-          "a": "Bisa. Obat, tarif, dan supplier diimpor dari templat Excel yang tersedia di aplikasi."
+          "a": "Bisa. Anda bisa mengimpor obat, tarif, dan supplier dengan templat Excel yang tersedia di aplikasi."
         },
         "offline": {
           "q": "Bagaimana jika internet putus?",
@@ -2434,21 +2434,21 @@
         },
         "setup": {
           "q": "Apa yang perlu disiapkan setelah mendaftar?",
-          "a": "Daftar persiapan di beranda memandu enam langkah: profil klinik, poli dan tarif konsultasi, dokter, jadwal praktik, daftar obat, dan staf lain."
+          "a": "Daftar persiapan di beranda berisi enam langkah: profil klinik, poli dan tarif konsultasi, dokter, jadwal praktik, daftar obat, dan staf lain."
         },
         "domain": {
           "q": "Bisakah memakai domain sendiri?",
-          "a": "Setiap klinik mendapat alamat sendiri, misalnya sehat.{domain}. Domain milik klinik sendiri sedang disiapkan."
+          "a": "Setiap klinik mendapat alamat sendiri, misalnya sehat.{domain}. Kami sedang menyiapkan dukungan untuk domain milik klinik."
         },
         "branches": {
           "q": "Bisakah dipakai untuk beberapa cabang?",
-          "a": "Bisa. Pemilik membuka cabang baru dari Ikhtisar perusahaan; poli, tarif, obat, dan data pasien langsung tersedia di sana, sementara antrean, stok, dan kasirnya terpisah. Cabang yang tidak dipakai lagi bisa diarsipkan tanpa kehilangan datanya."
+          "a": "Bisa. Pemilik membuka cabang baru dari Ikhtisar perusahaan. Poli, tarif, obat, dan data pasien langsung tersedia di sana, sedangkan antrean, stok, dan kasirnya terpisah. Cabang yang tidak dipakai lagi bisa diarsipkan tanpa kehilangan datanya."
         }
       }
     },
     "closing": {
       "title": "Lihat dulu klinik demo, atau langsung daftarkan klinik Anda.",
-      "lead": "Pendaftaran selesai dalam dua menit. Setelah itu Anda masuk sebagai pemilik, dan daftar persiapan memandu sisanya."
+      "lead": "Pendaftaran selesai dalam dua menit. Setelah itu Anda masuk sebagai pemilik dan mengikuti daftar persiapan."
     },
     "footer": {
       "tagline": "Sistem manajemen klinik pratama.",
@@ -2462,17 +2462,17 @@
     },
     "branches": {
       "title": "Satu perusahaan, banyak cabang",
-      "lead": "Pasien, staf, dan daftar harga dikelola sekali di tingkat perusahaan. Setiap cabang menjalankan antreannya sendiri, jadi pasien di Depok tidak pernah terpanggil di Bogor.",
+      "lead": "Anda mengelola pasien, staf, dan daftar harga sekali saja di tingkat perusahaan. Setiap cabang menjalankan antreannya sendiri, jadi pasien di Depok tidak pernah terpanggil di Bogor.",
       "company": "Ikhtisar semua cabang",
       "ownQueue": "Antrean, stok, dan kasir sendiri",
       "next": "Cabang berikutnya, kapan saja",
       "sharedTitle": "Dipakai bersama semua cabang",
       "ownTitle": "Milik tiap cabang",
       "shared": {
-        "patients": "Pasien dan riwayat kunjungannya: satu nomor rekam medis di cabang mana pun.",
-        "staff": "Staf, ditugaskan ke satu atau beberapa cabang. Yang bertugas di beberapa cabang memilih cabangnya saat masuk.",
-        "catalog": "Poli, tarif, obat, dan supplier: diatur sekali, langsung berlaku di cabang baru.",
-        "overview": "Ikhtisar pemilik: pendapatan dan pasien semua cabang dalam satu layar."
+        "patients": "Pasien dan riwayat kunjungannya, dengan satu nomor rekam medis di cabang mana pun.",
+        "staff": "Staf, yang bisa ditugaskan ke satu atau beberapa cabang. Staf di beberapa cabang memilih cabangnya saat masuk.",
+        "catalog": "Poli, tarif, obat, dan supplier. Anda mengaturnya sekali, dan cabang baru langsung bisa memakainya.",
+        "overview": "Ikhtisar pemilik, dengan pendapatan dan pasien semua cabang dalam satu layar."
       },
       "own": {
         "queue": "Antrean dan nomor antrean, mulai dari 1 setiap hari.",
@@ -2485,7 +2485,7 @@
   "tenants": {
     "signup": {
       "title": "Daftarkan klinik Anda",
-      "lead": "Akun pemilik dan klinik Anda siap dalam satu langkah. Setelah itu, daftar persiapan memandu sisanya.",
+      "lead": "Akun pemilik dan klinik Anda siap dalam satu langkah. Setelah itu Anda tinggal mengikuti daftar persiapan.",
       "haveAccount": "Sudah punya akun?",
       "login": "Masuk",
       "you": "Akun pemilik",
@@ -2512,11 +2512,11 @@
         "company": "Nama instansi",
         "branch": "Cabang Utama",
         "headline": "Klinik Anda online hari ini.",
-        "sub": "Daftar dalam dua menit. Setelah itu daftar persiapan memandu sisanya: poli, dokter, jadwal, obat.",
+        "sub": "Pendaftaran selesai dalam dua menit. Setelah itu, daftar persiapan membantu Anda mengisi poli, dokter, jadwal, dan obat.",
         "yours": "cabang Anda",
         "nextBranch": "cabang berikutnya, kapan saja",
         "facts": {
-          "browser": "Tanpa instalasi: berjalan di browser komputer klinik dan ponsel pemilik.",
+          "browser": "Berjalan di browser komputer klinik dan ponsel pemilik, tanpa instalasi.",
           "data": "Data milik klinik Anda, bisa diekspor ke Excel kapan saja.",
           "branches": "Pasien, staf, dan daftar harga dipakai bersama semua cabang."
         }
@@ -2540,7 +2540,7 @@
     },
     "login": {
       "title": "Masuk ke klinik Anda",
-      "lead": "Untuk pemilik dan staf. Masuk sekali di sini, kami bukakan klinik Anda.",
+      "lead": "Untuk pemilik dan staf. Cukup masuk di sini, lalu kami bukakan klinik Anda.",
       "email": "Email",
       "password": "Kata sandi",
       "submit": "Masuk",
@@ -2578,7 +2578,7 @@
   },
   "onboarding": {
     "title": "Siapkan {clinic}",
-    "lead": "Langkah sebelum pasien pertama. Urutannya bebas; daftar ini hilang sendiri setelah semua selesai.",
+    "lead": "Selesaikan langkah ini sebelum pasien pertama, dengan urutan bebas. Daftar ini hilang sendiri setelah semuanya selesai.",
     "progress": "{done} dari {total} selesai",
     "done": "Selesai",
     "steps": {
@@ -2616,7 +2616,7 @@
     "companyGroup": "Data {company}",
     "companyGroupHint": "sekali untuk semua cabang",
     "branchGroup": "{branch}",
-    "companyLead": "Data perusahaan diisi sekali dan langsung dipakai semua cabang. Setiap cabang lalu menyiapkan profil, dokter, jadwal, dan timnya sendiri.",
+    "companyLead": "Data perusahaan cukup diisi sekali dan langsung dipakai semua cabang. Setelah itu, setiap cabang menyiapkan profil, dokter, jadwal, dan timnya sendiri.",
     "branchesGroup": "Cabang yang belum siap",
     "branchReady": "{done} dari {total} siap",
     "missing": "Belum: {steps}",
@@ -2689,18 +2689,18 @@
       "open": "Buka cabang ini",
       "delete": "Hapus cabang",
       "deleteTitle": "Hapus {name}?",
-      "deleteBody": "Cabang ini hilang dari pilihan cabang dan tidak bisa dipakai lagi; staf yang sedang di sini diminta memilih cabang lain. Data kunjungan, tagihan, dan stoknya tetap tersimpan untuk laporan dan riwayat pasien, dan cabang bisa dipulihkan kapan saja.",
+      "deleteBody": "Cabang ini hilang dari pilihan cabang dan tidak bisa dipakai lagi. Staf yang sedang di sini diminta memilih cabang lain. Data kunjungan, tagihan, dan stoknya tetap tersimpan untuk laporan dan riwayat pasien, dan cabang ini bisa dipulihkan kapan saja.",
       "typeName": "Ketik {name} untuk memastikan",
       "deleteConfirm": "Hapus cabang",
       "deleted": "{name} dihapus. Pulihkan dari Diarsipkan bila perlu.",
       "archived": "Diarsipkan",
-      "archivedHint": "Cabang yang sudah dihapus. Datanya tetap ada; pulihkan untuk memakainya lagi.",
+      "archivedHint": "Cabang yang sudah dihapus. Datanya tetap ada, dan cabangnya bisa dipulihkan untuk dipakai lagi.",
       "restore": "Pulihkan",
       "restored": "{name} dipulihkan."
     },
     "staff": {
       "title": "Staf",
-      "description": "Siapa bertugas di cabang mana. Staf di beberapa cabang memilih cabangnya setiap kali masuk; pemilik bertugas di semua cabang.",
+      "description": "Atur siapa bertugas di cabang mana. Staf di beberapa cabang memilih cabangnya setiap kali masuk, sedangkan pemilik bertugas di semua cabang.",
       "addHint": "Akun staf baru dibuat di cabangnya: buka cabang itu, lalu Pengaturan → Staf.",
       "loading": "Memuat staf…"
     },

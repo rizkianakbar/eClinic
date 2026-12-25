@@ -1,14 +1,17 @@
 # eClinic
 
-A clinic management system for Indonesian primary-care clinics (*klinik pratama*), offered as SaaS:
-a clinic signs up on the landing page, picks its address (`<clinic>.clinic.rzknkbr.xyz`), and lands in its own
-workspace with a setup checklist. Built first for a real client clinic, it runs the whole patient visit in one browser app: registration, queue, electronic
-medical records, pharmacy, cashier, and the owner's finance reports. It is designed to send data to
-the national health platforms (SATUSEHAT and BPJS PCare).
+eClinic is a clinic management system for Indonesian primary-care clinics (*klinik pratama*). It was built first
+for a real client clinic, and it's now offered as SaaS. A clinic signs up on the landing page, picks its address
+(`<clinic>.clinic.rzknkbr.xyz`), and gets its own workspace with a setup checklist.
 
-The interface is available in Bahasa Indonesia and English, and each staff member picks one.
+The whole patient visit runs in one browser app: registration, queue, electronic medical records, pharmacy,
+cashier, and the owner's finance reports. It's designed to send data to the national health platforms
+(SATUSEHAT and BPJS PCare), but sending isn't built yet.
 
-Landing: `clinic.rzknkbr.xyz`. Live demo: `demo.clinic.rzknkbr.xyz`. Its login page offers one-click test accounts for every role.
+The interface comes in Bahasa Indonesia and English, and each staff member picks their own.
+
+Landing: `clinic.rzknkbr.xyz`. Live demo: `demo.clinic.rzknkbr.xyz`. The demo's login page has one-click
+test accounts for every role.
 
 ## What it does
 
@@ -41,18 +44,21 @@ register        vitals (nurse)    SOAP, ICD-10,   FEFO          invoice,
 
 ## Engineering decisions
 
-**The database enforces the rules.** Every operation that writes to several tables at once is a
-single Postgres function called through `supabase.rpc()`. This covers visit creation with queue
-numbering, dispensing, checkout, voiding, receiving purchases and stock opname. Each one either
-completes fully or not at all. The functions live in a `private` schema that the API does not expose,
-check the caller's role and clinic themselves, and are reached through thin `SECURITY INVOKER`
-wrappers. Users have no direct write access to stock tables.
+### The database enforces the rules
 
-**Multi-tenant from the first migration.** Every business table has a `clinic_id`. Row Level
-Security is enabled on all tables, with policies based on `auth_clinic_id()` and `auth_role()`. Role
-checks are also repeated in every Server Action, so access is enforced in two places.
+Every operation that writes to several tables at once is a single Postgres function called through
+`supabase.rpc()`, so it either completes fully or not at all. That covers visit creation with queue numbering,
+dispensing, checkout, voiding, receiving purchases and stock opname. The functions live in a `private` schema that
+the API doesn't expose, and they check the caller's role and clinic themselves. The app reaches them through thin
+`SECURITY INVOKER` wrappers. Users can't write to the stock tables directly.
 
-**Clinical and financial integrity.**
+### Multi-tenant from the first migration
+
+Every business table has a `clinic_id`. Row Level Security is enabled on all tables, with policies based on
+`auth_clinic_id()` and `auth_role()`. Every Server Action checks the role again, so access is enforced in two places.
+
+### Clinical and financial integrity
+
 - The visit status is a state machine whose transitions are checked in database triggers.
 - Signed medical records can only be changed by adding amendments.
 - Paid invoices are never edited. A correction means voiding the invoice and issuing a new one.
@@ -62,10 +68,11 @@ checks are also repeated in every Server Action, so access is enforced in two pl
 - Dates are stored in UTC, and reports use Asia/Jakarta time.
 - MRN, invoice and queue numbers come from counter rows locked during the update.
 
-**Feature-based structure, thin routes.** Route files only parse input with Zod, check the user's role
-and call a service. Business logic lives in `src/features/<feature>/<feature>.service.ts`, written as
-plain functions that receive a Supabase client so they can be tested. Each feature keeps its
-components, actions, schemas, hooks and tests together:
+### Feature-based structure, thin routes
+
+Route files only parse input with Zod, check the user's role and call a service. Business logic lives in
+`src/features/<feature>/<feature>.service.ts`, written as plain functions that receive a Supabase client so they
+can be tested. Each feature keeps its components, actions, schemas, hooks and tests together:
 
 ```
 src/features/pharmacy/
@@ -77,22 +84,27 @@ src/features/pharmacy/
   pharmacy.test.ts
 ```
 
-**Fast navigation on clinic hardware.**
-- Server Components fetch independent data in parallel, so requests do not wait on each other.
+### Fast navigation on clinic hardware
+
+- Server Components fetch independent data in parallel, so requests don't wait on each other.
 - Secondary panels stream in behind `Suspense` placeholders shaped like the final content.
 - Every route has its own loading screen showing the real page layout.
 - Links are prefetched when the user hovers over or focuses them.
 - One filtered Realtime channel feeds every live view: the queue, worklists and status board.
 
-**Integrations use the outbox pattern (in progress).** SATUSEHAT (FHIR R4) and BPJS PCare are never
-called during a user's request. Each completed visit adds a row to `integration_jobs` in the same
-transaction. A pg_cron worker claims jobs with `FOR UPDATE SKIP LOCKED`, waits for parent resources to
-sync first, retries with backoff and marks jobs as dead after repeated failures. Staff can resend
-failed jobs from a status screen.
+### Integrations use the outbox pattern (in progress)
 
-**Privacy.** Patient data is sensitive health data under Indonesian law (UU PDP 27/2022). Logs contain
-ids only, storage buckets are private, sessions log out after an idle period, and the clinic can
-export all of its data to Excel.
+SATUSEHAT (FHIR R4) and BPJS PCare are never called during a user's request. Each completed visit adds a row to
+`integration_jobs` in the same transaction, and that part works today.
+
+The worker that sends the jobs is designed but not built. pg_cron will start it, and it will claim jobs with
+`FOR UPDATE SKIP LOCKED`, wait for parent resources to sync first, and retry with backoff. After repeated failures it
+will mark the job as dead, and staff will be able to resend it from a status screen.
+
+### Privacy
+
+Patient data is sensitive health data under Indonesian law (UU PDP 27/2022). Logs contain ids only, storage buckets
+are private, sessions log out after an idle period, and the clinic can export all of its data to Excel.
 
 ## Project layout
 
@@ -121,12 +133,12 @@ bun run dev
 ```
 
 Open `http://localhost:3000` for the marketing site (signup, login) and `http://demo.localhost:3000` for the
-demo clinic; a clinic you register lands on `http://<slug>.localhost:3000`. Browsers resolve `*.localhost`
-without any hosts-file setup.
+demo clinic. A clinic you register opens at `http://<slug>.localhost:3000`. Browsers resolve `*.localhost`
+on their own, so you don't need to edit your hosts file.
 
 The seed script creates one test account for each role (`*.uji@klinik.test`). In development, the
 login page shows one-click buttons for these accounts. To show them in a production demo, set
-`DEMO_LOGIN=true`; staff accounts and passwords of the demo clinic are then locked.
+`DEMO_LOGIN=true`, which also locks the demo clinic's staff accounts and passwords.
 
 ```bash
 bun run lint && bun run typecheck && bun run test   # Biome, tsc, Vitest
@@ -142,7 +154,7 @@ A nightly GitHub Actions workflow (`.github/workflows/backup.yml`) backs up the 
 | --- | --- |
 | Registration, queue, examination, pharmacy, inventory, cashier, reports, settings | Done |
 | Excel import (medicines, suppliers, tariffs) | Done; staff and doctors still to do |
-| SATUSEHAT and BPJS PCare integration | Next: the outbox and FHIR mappers are designed but not built yet |
+| SATUSEHAT and BPJS PCare integration | Next: completed visits are queued; the worker, FHIR mappers and status screen are designed but not built yet |
 | Production hardening (Sentry, uptime monitoring, tested restore) | Not started |
 | SaaS: landing page, self-service signup, subdomain per clinic, demo clinic, setup checklist | Done |
 | Multi-branch: company with branches, shared patients and catalogue, company pages, branch switcher, archive | Done |
