@@ -12,7 +12,6 @@ type BranchToday = {
   series: { day: string; revenue: number; patients: number }[];
 };
 
-/** Where a branch's patients are now, as journey-station counts. */
 export function stationCounts(branch: Pick<BranchToday, JourneyStatus>): Record<JourneyStatus, number> {
   return {
     waiting: branch.waiting,
@@ -23,7 +22,6 @@ export function stationCounts(branch: Pick<BranchToday, JourneyStatus>): Record<
   };
 }
 
-/** The whole company: every branch added up, today and per day (series align: same days, same order). */
 export function companyTotals(branches: readonly BranchToday[]) {
   const days = branches[0]?.series.map((entry) => entry.day) ?? [];
 

@@ -33,44 +33,36 @@ function dateFormatter(locale: AppLocale, style: 'day' | 'date' | 'dateTime' | '
   return formatter;
 }
 
-/** Calendar date in Jakarta as "YYYY-MM-DD" (use for visit_date, report ranges, counter scopes). */
 export function toJakartaDate(date: Date) {
   return isoDateFormatter.format(date);
 }
 
-/** Today's calendar date in Jakarta as "YYYY-MM-DD". */
 export function todayInJakarta() {
   return toJakartaDate(new Date());
 }
 
-/** e.g. "12 November 2026". Printouts use the default (Bahasa). */
 export function formatDate(date: Date | string, locale: AppLocale = 'id') {
   return dateFormatter(locale, 'date').format(new Date(date));
 }
 
-/** e.g. "Kamis, 12 November 2026" (en: "Thursday, 12 November 2026"). */
 export function formatDay(date: Date | string, locale: AppLocale = 'id') {
   return dateFormatter(locale, 'day').format(new Date(date));
 }
 
-/** e.g. "12 Nov 2026, 09.30" (en: "12 Nov 2026, 09:30"). */
 export function formatDateTime(date: Date | string, locale: AppLocale = 'id') {
   return dateFormatter(locale, 'dateTime').format(new Date(date));
 }
 
-/** ISO weekday (1 = Monday ... 7 = Sunday) of a "YYYY-MM-DD" calendar date. */
 export function isoWeekday(date: string) {
   const day = new Date(`${date}T00:00:00Z`).getUTCDay();
 
   return day === 0 ? 7 : day;
 }
 
-/** Clock time in Jakarta, e.g. "09.30" (en: "09:30"). */
 export function formatTime(date: Date | string, locale: AppLocale = 'id') {
   return dateFormatter(locale, 'time').format(new Date(date));
 }
 
-/** Adds calendar months to a "YYYY-MM-DD" date, clamping to the month's last day (31 Jan + 1 → 28/29 Feb). */
 export function addMonths(date: string, months: number) {
   const [year, month, day] = date.split('-').map(Number);
   const target = new Date(Date.UTC(year, month - 1 + months, 1));
@@ -81,14 +73,12 @@ export function addMonths(date: string, months: number) {
   return target.toISOString().slice(0, 10);
 }
 
-/** Adds calendar days to a "YYYY-MM-DD" date (negative goes back). */
 export function addDays(date: string, days: number) {
   const [year, month, day] = date.split('-').map(Number);
 
   return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
 }
 
-/** Whole days from `from` to `to` (both "YYYY-MM-DD"). */
 export function daysBetween(from: string, to: string) {
   const toUtc = (date: string) => {
     const [year, month, day] = date.split('-').map(Number);
@@ -101,10 +91,6 @@ export function daysBetween(from: string, to: string) {
 
 const relativeFormatters = new Map<AppLocale, Intl.RelativeTimeFormat>();
 
-/**
- * How long ago a calendar date was: "Hari ini", "Kemarin", "5 hari yang lalu", "3 minggu yang lalu"
- * (en: "Today", "Yesterday", "5 days ago"). Rounded down to days, weeks, months or years.
- */
 export function relativeDay(date: string, today: string, locale: AppLocale = 'id') {
   let formatter = relativeFormatters.get(locale);
 

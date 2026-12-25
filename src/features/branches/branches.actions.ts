@@ -12,7 +12,6 @@ import {
   switchBranch,
 } from './branches.service';
 
-/** Start working at a branch (picker, switcher, company overview). The client then reloads the whole app. */
 export async function switchBranchAction(clinicId: string): Promise<ActionResult> {
   const { account } = await requireAccount();
 
@@ -48,7 +47,6 @@ export async function renameOrganizationAction(input: unknown): Promise<ActionRe
   return renameOrganization(await createClient(), parsed.data);
 }
 
-/** Who works at which branch (owner, from the company pages). */
 export async function setBranchAssignmentAction(input: {
   profileId: string;
   clinicId: string;

@@ -10,7 +10,6 @@ type Option = { id: string; name: string };
 
 type SchedulesProps = {
   schedules: Awaited<ReturnType<typeof listSchedules>>;
-  /** ISO weekday of today in Jakarta (1 = Monday), to mark today's column. */
   today: number;
   doctors: Option[];
   polis: Option[];

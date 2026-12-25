@@ -19,7 +19,6 @@ type PatientsListProps = Awaited<ReturnType<typeof listPatients>> & {
 
 const FILTERS: readonly PatientPayerFilter[] = ['all', 'bpjs', 'umum'];
 
-/** Every patient: who they are, how to reach them, and when they last came. */
 export function PatientsList(props: PatientsListProps) {
   const t = useTranslations();
   const locale = useLocale();
@@ -89,7 +88,6 @@ export function PatientsList(props: PatientsListProps) {
                         {t('patients.mrn')} {patient.mrn} · {t(`sex.${patient.sex as 'male' | 'female'}`)},{' '}
                         {t('patients.ageShort', { age: ageInYears(patient.birth_date) })}
                       </span>
-                      {/* Phones: the last visit folds under the name instead of a squeezed column. */}
                       <span className="block text-[0.8125rem] text-muted-foreground sm:hidden">
                         {patient.lastVisit
                           ? t('patients.list.last', {

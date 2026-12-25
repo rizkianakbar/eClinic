@@ -6,7 +6,6 @@ import { isLocale, LOCALE_COOKIE } from '@/i18n/locales';
 import { getHostTenant, requireAccount } from '@/lib/auth';
 import type { ActionResult } from '@/lib/query';
 
-/** Where the browser goes after signing in: the dashboard, or the branch picker. */
 type SignInResult = { next: '/dashboard' | '/branch' | '/company' };
 
 import { startBranchSession } from '@/features/branches/branches.service';
@@ -28,7 +27,6 @@ export async function signIn(input: SignInInput): Promise<ActionResult<SignInRes
   return signInWith(parsed.data);
 }
 
-/** Development only: signs in as a seeded test account by email, so testing roles needs no typing. */
 export async function signInAsTestAccount(email: string): Promise<ActionResult<SignInResult>> {
   const tenant = await getHostTenant();
   const credentials = tenant.kind === 'clinic' ? testAccountCredentials(String(email), tenant.slug) : null;
@@ -61,7 +59,6 @@ async function signInWith(credentials: { email: string; password: string }): Pro
     return { ok: false, error: 'auth.errors.inactive' };
   }
 
-  // Each clinic signs in on its own address; an account never opens another clinic's.
   if (tenant.kind !== 'clinic' || profile.organization?.slug !== tenant.slug) {
     await supabase.auth.signOut({ scope: 'local' });
 
@@ -72,17 +69,14 @@ async function signInWith(credentials: { email: string; password: string }): Pro
     };
   }
 
-  // One branch: work there. Several: the picker asks every time (the owner starts at the company overview).
   const next = await startBranchSession(supabase, data.user.id);
 
-  // This computer's login page greets the next person in the language of the last one.
   await rememberLocale(profile.locale);
 
   // The client navigates on success: a redirect() thrown inside a mutation would surface as an error.
   return { ok: true, data: { next } };
 }
 
-/** The signed-in person switches the screen language (Akun saya). Printouts stay in Bahasa. */
 export async function setLocaleAction(locale: string): Promise<ActionResult> {
   await requireAccount();
 
@@ -111,7 +105,6 @@ export async function signOut(): Promise<ActionResult> {
   return { ok: true, data: undefined };
 }
 
-/** Automatic sign-out after the clinic's idle timeout. */
 export async function signOutIdle() {
   const supabase = await createClient();
 
@@ -119,7 +112,6 @@ export async function signOutIdle() {
   redirect('/login?reason=idle');
 }
 
-/** Any signed-in staff member changes their own password. */
 export async function changePasswordAction(input: unknown): Promise<ActionResult> {
   const { account } = await requireAccount();
 

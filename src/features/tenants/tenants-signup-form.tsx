@@ -16,22 +16,15 @@ import { useSignUp, useSlugAvailability } from './tenants.hooks';
 import { passwordStrength, type SignupInput, type SignupValues, signupSchema } from './tenants.lib';
 
 type TenantsSignupFormProps = {
-  /** Above the form: logo (phones), language, "sign in instead". */
   header: ReactNode;
 };
 
-/**
- * Signup as two numbered steps (the company, then its owner) beside a dark panel that shows, live, what is being
- * created: the address, the company with its first branch and room for more, and what the owner lands on.
- */
 export function TenantsSignupForm(props: TenantsSignupFormProps) {
   const t = useTranslations('tenants.signup');
   const locale = useLocale();
-  // Bot checks: when the form appeared, and a field only bots fill (hidden from people and screen readers).
   const [startedAt] = useState(() => Date.now());
   const website = useRef<HTMLInputElement>(null);
   const signUp = useSignUp(() => ({ website: website.current?.value ?? '', startedAt }));
-  // Until the person edits the subdomain, it follows the company name.
   const [slugEdited, setSlugEdited] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -53,7 +46,6 @@ export function TenantsSignupForm(props: TenantsSignupFormProps) {
   const availability = useSlugAvailability(slug);
   const verdict = availability.settled ? availability.data : undefined;
   const taken = verdict?.status === 'taken';
-  // Said while typing: taken, or a problem typing more will not fix ("too short" waits for submit).
   const liveError = taken
     ? 'tenants.errors.slugTaken'
     : verdict?.status === 'invalid' && !verdict.error.endsWith('.short')
@@ -70,7 +62,6 @@ export function TenantsSignupForm(props: TenantsSignupFormProps) {
 
   return (
     <div className="relative isolate min-h-dvh overflow-x-clip px-4 pt-[env(safe-area-inset-top)] pb-16 sm:px-6">
-      {/* The landing's light: this is the marketing site, not a clinic's staff login. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 -top-48 -z-10 h-160 bg-[radial-gradient(45%_50%_at_50%_45%,rgb(23_115_92/0.16),transparent_70%)]"
@@ -253,7 +244,6 @@ type StepProps = {
   children: ReactNode;
 };
 
-/** One of the two steps: a numbered card, because signing up is a sequence (the company, then you). */
 function Step(props: StepProps) {
   return (
     <fieldset className="flex flex-col gap-5 rounded-2xl border bg-card p-5 shadow-[0_1px_2px_rgb(20_32_29/0.04)] sm:p-6">
@@ -272,7 +262,6 @@ function Step(props: StepProps) {
   );
 }
 
-/** Three bars under the password: length, then letters and digits mixed, then a long one. */
 function PasswordStrength(props: { password: string }) {
   const t = useTranslations('tenants.signup.strength');
   const score = passwordStrength(props.password);
@@ -307,7 +296,6 @@ type SlugStatusProps = {
   availability: ReturnType<typeof useSlugAvailability>;
 };
 
-/** Inside the address field, on the right: checking, available, or taken. */
 function SlugStatus(props: SlugStatusProps) {
   const t = useTranslations('tenants.signup');
   const { availability } = props;
@@ -340,7 +328,6 @@ function SlugStatus(props: SlugStatusProps) {
   );
 }
 
-/** "Cabang Depok" → "D": the branch badge, as in the header's switcher. */
 function initialsOf(name: string) {
   return (
     name
@@ -353,7 +340,6 @@ function initialsOf(name: string) {
   );
 }
 
-/** Under the title: the clinic's own web address, live, with its availability. The thing they are claiming. */
 function AddressChip(props: { slug: string; availability: ReturnType<typeof useSlugAvailability> }) {
   const t = useTranslations('tenants.signup');
   const status = props.availability.settled ? props.availability.data?.status : undefined;
@@ -377,10 +363,6 @@ function AddressChip(props: { slug: string; availability: ReturnType<typeof useS
   );
 }
 
-/**
- * Beside the form (wide screens): the clinic they are creating, as it will look. The app's header breadcrumb, the
- * owner's greeting, and the company over its first branch with room for the next; then what matters to an owner.
- */
 function SignupPreview(props: { control: Control<SignupInput, unknown, SignupValues> }) {
   const t = useTranslations('tenants.signup');
   const [companyName, branchName, fullName] = useWatch({

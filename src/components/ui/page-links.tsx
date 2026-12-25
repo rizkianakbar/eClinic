@@ -7,13 +7,10 @@ type PageLinksProps = {
   page: number;
   pageSize: number;
   total: number;
-  /** Current search params to keep (filters, query); `page` is replaced. */
   params?: Record<string, string>;
-  /** The total, counted in the caller's words and language, e.g. "120 obat" / "120 medicines". */
   countLabel: string;
 };
 
-/** Previous / next links for server-paginated lists. Renders nothing on a single page. */
 export function PageLinks(props: PageLinksProps) {
   const t = useTranslations('common.pagination');
   const pages = Math.max(1, Math.ceil(props.total / props.pageSize));

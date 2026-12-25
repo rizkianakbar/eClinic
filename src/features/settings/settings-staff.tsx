@@ -12,11 +12,9 @@ import { SettingsStaffPasswordDialog } from './settings-staff-password-dialog';
 type SettingsStaffProps = {
   session: Session;
   staff: Awaited<ReturnType<typeof listStaff>>;
-  /** `?new=1` or `?new=<role>` (from the setup checklist): open the create form, role preset. */
   create?: { open: boolean; role?: Role };
 };
 
-/** Each role keeps one colour wherever staff are listed. */
 const ROLE_TONES: Record<Role, string> = {
   owner: 'bg-[#1e3a34] text-white',
   admin: 'bg-muted text-foreground',
@@ -82,7 +80,6 @@ export function SettingsStaff(props: SettingsStaffProps) {
                       <span className="block truncate text-[0.8125rem] text-muted-foreground">
                         {member.email ?? t('settings.staff.noEmail')}
                       </span>
-                      {/* Phones: role (and status) fold under the e-mail. */}
                       <span className="mt-1 flex items-center gap-2 sm:hidden">
                         <span
                           className={cn(

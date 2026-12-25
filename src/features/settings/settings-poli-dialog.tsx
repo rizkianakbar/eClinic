@@ -72,7 +72,6 @@ function PoliForm(props: SettingsPoliDialogProps & { onDone: () => void }) {
         : {
             name: '',
             bpjs_poli_code: '',
-            // A new company has no consultation tariff yet: start with "+ Tarif baru" so the fee is set right here.
             consultation_service_id: props.consultationServices.length === 0 ? NEW_CONSULTATION : '',
             consultation_price: '',
           },

@@ -10,14 +10,11 @@ import { ExamVitalsForm } from './exam-vitals-form';
 type ExamVitalsDialogProps = {
   visitId: string;
   patientName: string;
-  /** "compact" on queue tickets; "default" on the exam page; "lg" as the room card's main action. */
   size?: 'compact' | 'default' | 'lg';
   label?: string;
-  /** Filled (the next thing to do) instead of outline. */
   primary?: boolean;
 };
 
-/** Nurse triage from the queue board while the patient waits. */
 export function ExamVitalsDialog(props: ExamVitalsDialogProps) {
   const t = useTranslations('exam.vitals');
   const [open, setOpen] = useState(false);

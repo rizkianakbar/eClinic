@@ -20,11 +20,9 @@ type BillingPackageDialogProps = {
   packageId: string;
   packageName: string;
   contents: { service_id: string; qty: number }[];
-  /** Active non-package services that can go in a package. */
   services: { id: string; name: string; price: number }[];
 };
 
-/** Which services a package includes (shown on the invoice line). */
 export function BillingPackageDialog(props: BillingPackageDialogProps) {
   const t = useTranslations('billing.package');
   const tc = useTranslations('common');

@@ -16,7 +16,6 @@ export function useSignIn() {
   });
 }
 
-/** Development quick login: one click per test account. */
 export function useTestAccountSignIn() {
   const router = useRouter();
 

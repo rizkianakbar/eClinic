@@ -30,7 +30,6 @@ const admin = createClient<Database>(SUPABASE_URL, SECRET, {
 
 type Result = { data: unknown; error: { message: string; code?: string; details?: string } | null };
 
-/** Throws on a Supabase error; otherwise the data (null only for writes without a select). */
 function must<R extends Result>(result: R, what: string): NonNullable<R['data']> {
   if (result.error)
     throw new Error(`${what}: ${result.error.code ?? ''} ${result.error.message} ${result.error.details ?? ''}`);
@@ -43,8 +42,6 @@ const plusDays = (days: number) => {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 };
-
-// 1. ICD-10 -------------------------------------------------------------------------
 
 const ICD10_ID: Record<string, string> = {
   'A01.0': 'Demam tifoid',
@@ -151,8 +148,6 @@ async function seedIcd10() {
   if (missingId.length) console.log(`  (kode Indonesia tanpa padanan WHO: ${missingId.join(', ')})`);
 }
 
-// 2. Staff --------------------------------------------------------------------------
-
 const STAFF = {
   owner: { email: 'pemilik.uji@klinik.test', role: 'owner', full_name: 'Pemilik (Uji)' },
   admin: { email: 'admin.uji@klinik.test', role: 'admin', full_name: 'Admin (Uji)' },
@@ -246,7 +241,6 @@ async function signIn(key: StaffKey): Promise<Client> {
   return client;
 }
 
-/** Find a row by name, or insert it. */
 async function findOrCreate<T extends { id: string }>(
   find: () => PromiseLike<{ data: T | null; error: { message: string } | null }>,
   create: () => PromiseLike<{ data: T | null; error: { message: string } | null }>,
@@ -258,8 +252,6 @@ async function findOrCreate<T extends { id: string }>(
   if (!created) throw new Error(`create ${what}: no row`);
   return created;
 }
-
-// 3. Master data (as admin) ----------------------------------------------------------
 
 const SERVICES = [
   {
@@ -394,7 +386,6 @@ async function seedMasterData(client: Client, clinicId: string, doctorIds: Recor
     polis.set(poli.name, row.id);
   }
 
-  // Every day of the week, so testing works on any day.
   const sessions = [
     { doctor: doctorIds.gp, poli: 'Poli Umum', start: '08:00', end: '14:00', quota: 40 },
     { doctor: doctorIds.gp, poli: 'Poli Umum', start: '16:00', end: '21:00', quota: 30 },
@@ -463,8 +454,6 @@ async function seedMasterData(client: Client, clinicId: string, doctorIds: Recor
   return { services, polis, medicines, suppliers };
 }
 
-// 4. Stock (as pharmacist) -------------------------------------------------------------
-
 async function seedStock(client: Client, medicines: Map<string, string>, suppliers: Map<string, string>) {
   const { count } = await client
     .from('purchases')
@@ -475,7 +464,6 @@ async function seedStock(client: Client, medicines: Map<string, string>, supplie
     return;
   }
   const lines = MEDICINES.map(([name, , price, minStock], index) => {
-    // A few deliberate alerts: low stock and near expiry.
     const lowStock = name.startsWith('Loperamide') || name.startsWith('Povidone');
     const nearExpiry = name.startsWith('Vitamin C') || name.startsWith('OBH');
     return {
@@ -507,7 +495,6 @@ async function seedStock(client: Client, medicines: Map<string, string>, supplie
     }),
     'purchase 2',
   );
-  // Second, later batch of Paracetamol to show FEFO across batches.
   must(
     await client.rpc('receive_purchase', {
       p_supplier_id: secondSupplier,
@@ -528,8 +515,6 @@ async function seedStock(client: Client, medicines: Map<string, string>, supplie
   );
   console.log('Stok: 3 pembelian uji, termasuk stok menipis dan hampir kedaluwarsa');
 }
-
-// 5. Patients (as front desk) ------------------------------------------------------------
 
 const PATIENTS: [string, string, 'male' | 'female', boolean][] = [
   ['Ahmad Fauzi', '1985-03-12', 'male', true],
@@ -584,8 +569,6 @@ async function seedPatients(client: Client, clinicId: string) {
   console.log(`Pasien: ${ids.length} pasien uji (${PATIENTS.filter((p) => p[3]).length} BPJS)`);
   return ids;
 }
-
-// 6. Today's demo visits at every stage -----------------------------------------------------
 
 async function seedVisits(
   c: Record<StaffKey, Client>,
@@ -654,7 +637,6 @@ async function seedVisits(
   ) => {
     const state = await visitState(visitId);
     if (state.status !== 'waiting' && state.status !== 'registered') return;
-    // Nobody is called before vitals (clinic rule); with no nurse free, the doctor records them.
     if (!state.vitals_recorded_at)
       must(
         await doctor.from('vitals').insert({ visit_id: visitId, systolic: 120, diastolic: 80, pulse: 80 }),
@@ -745,8 +727,6 @@ async function seedVisits(
     );
   };
 
-  // Yesterday's leftovers: a demo shows a calm, current day, not visits that never finished. Close earlier days'
-  // open visits the way staff would: cancel who never got seen, dispense, take payment, sign with "no medicine".
   const { data: stale } = await c.frontDesk
     .from('visits')
     .select('id, status')
@@ -782,7 +762,6 @@ async function seedVisits(
   }
   if (stale?.length) console.log(`Kunjungan lama: ${stale.length} ditutup`);
 
-  // Completed visits (feed the cashier, reports and dashboard).
   const v1 = await register(0, gp, 'bpjs');
   await vitals(v1, {
     systolic: 120,
@@ -869,7 +848,6 @@ async function seedVisits(
   await dispense(v4);
   await pay(v4, 'transfer');
 
-  // One at each station, for hands-on testing.
   const atCashier = await register(1, gp, 'bpjs');
   await examine(c.doctorGp, atCashier, {
     soap: {
@@ -931,8 +909,6 @@ async function seedExpenses(owner: Client) {
   );
   console.log('Pengeluaran: 3 pengeluaran uji');
 }
-
-// Run ------------------------------------------------------------------------------------
 
 async function main() {
   const { data: clinics, error } = await admin

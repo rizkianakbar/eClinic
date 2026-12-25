@@ -18,7 +18,6 @@ export type NavIcon =
 
 export type NavItem = {
   href: string;
-  /** Message key under `nav`. */
   label:
     | 'dashboard'
     | 'registration'
@@ -39,7 +38,6 @@ export type NavItem = {
   roles: readonly Role[] | 'all';
 };
 
-/** Sidebar entries, in the order of a patient's visit, then management. */
 export const NAV_ITEMS: readonly NavItem[] = [
   {
     href: '/dashboard',
@@ -113,17 +111,12 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
 ];
 
-/** Roles whose home is their station page; /dashboard sends them there. */
 export const STATION_HOME: Partial<Record<Role, string>> = {
   front_desk: '/registration',
   pharmacist: '/pharmacy',
   cashier: '/cashier',
 };
 
-/**
- * The company scope (owner only, outside any branch; Vercel's team pages above its projects). Billing and a custom
- * domain will join Pengaturan here.
- */
 export const COMPANY_NAV_ITEMS: readonly NavItem[] = [
   {
     href: '/company',
@@ -161,7 +154,6 @@ export function navItemsFor(role: Role, items: readonly NavItem[] = NAV_ITEMS) {
 
 type StationStatus = 'waiting' | 'to_pharmacy' | 'to_cashier';
 
-/** The station each role works, and whose arrivals it should be told about (`label`: key under shell.station). */
 export const ROLE_STATION: Partial<
   Record<
     Role,
@@ -191,7 +183,6 @@ type StripVisit = {
   skipped_at?: string | null;
 };
 
-/** Visits waiting at the user's own station right now (skipped patients excluded). */
 export function myStationVisits<T extends StripVisit>(visits: readonly T[], role: Role, userId: string) {
   const station = ROLE_STATION[role];
 
@@ -205,7 +196,6 @@ export function myStationVisits<T extends StripVisit>(visits: readonly T[], role
   );
 }
 
-/** Ids present now that were not before: who just arrived. */
 export function newArrivals<T extends { id: string }>(previous: ReadonlySet<string> | null, current: readonly T[]) {
   if (!previous) return [];
 
@@ -216,13 +206,11 @@ export function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** The tab for this page: the most specific match wins (/company/branches is Cabang, not Ikhtisar at /company). */
 export function activeNavHref(pathname: string, items: readonly Pick<NavItem, 'href'>[]) {
   return items.filter((item) => isActivePath(pathname, item.href)).sort((a, b) => b.href.length - a.href.length)[0]
     ?.href;
 }
 
-/** Per-computer text sizes (labels: shell.textSize.<value>). */
 export const TEXT_SIZES = ['normal', 'large', 'xlarge'] as const;
 
 export type TextSize = (typeof TEXT_SIZES)[number];

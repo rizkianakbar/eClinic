@@ -10,7 +10,6 @@ const first = (value: string | string[] | undefined) => (Array.isArray(value) ? 
 /** A real calendar date: "2026-02-31" has the shape but would fail in Postgres. */
 const isDate = (value: string) => ISO_DATE.test(value) && addDays(value, 0) === value;
 
-/** Report range from ?from=&to= (Jakarta dates); defaults to this month so far. Invalid input falls back. */
 export function parseRange(params: { from?: string | string[]; to?: string | string[] }, today: string): DateRange {
   const from = first(params.from);
   const to = first(params.to);
@@ -22,7 +21,6 @@ export function parseRange(params: { from?: string | string[]; to?: string | str
   return { from: `${today.slice(0, 7)}-01`, to: today };
 }
 
-/** Quick ranges for the filter; `key` names them in messages (reports.range.*). */
 export function rangePresets(today: string) {
   const thisMonth = `${today.slice(0, 7)}-01`;
   const lastMonthStart = addMonths(thisMonth, -1);
@@ -46,7 +44,6 @@ export function parseReportTab(value: string | string[] | undefined): ReportTab 
   return REPORT_TABS.includes(tab as ReportTab) ? (tab as ReportTab) : 'revenue';
 }
 
-/** Every exportable report (Excel and print/PDF), with its Indonesian title. */
 export const EXPORT_REPORTS = {
   revenue: 'Laporan Pendapatan',
   'doctor-fees': 'Laporan Jasa Medis',
@@ -62,12 +59,10 @@ export function isExportReport(value: string): value is ExportReport {
   return Object.hasOwn(EXPORT_REPORTS, value);
 }
 
-/** e.g. "laporan-pendapatan_2026-11-01_2026-11-12.xlsx" */
 export function exportFileName(report: ExportReport, range: DateRange) {
   return `${EXPORT_REPORTS[report].toLowerCase().replace(/\s+/g, '-')}_${range.from}_${range.to}.xlsx`;
 }
 
-/** Every date in the range, oldest first (for charts that must show empty days too). */
 export function rangeDays(range: DateRange) {
   const days: string[] = [];
 
@@ -76,11 +71,6 @@ export function rangeDays(range: DateRange) {
   return days;
 }
 
-/**
- * The income statement as lines: revenue, cost of medicines, gross profit,
- * operating expenses, net profit, with margins against revenue (null when
- * there is no revenue to compare with).
- */
 export function profitLossStatement(input: {
   revenue: number;
   medicine_cost: number;

@@ -5,12 +5,7 @@ export const MAX_ROWS = 1000;
 
 type Page<T> = PromiseLike<{ data: T[] | null; error: { code?: string } | null }>;
 
-/**
- * Every row of a query, fetched in pages of MAX_ROWS. Without this a list or a
- * total silently stops at the first 1000 rows. `page(from, to)` must apply
- * `.range(from, to)` to a query with a total order (end with a unique column,
- * e.g. `.order("id")`), or rows can repeat or go missing between pages.
- */
+/** The query must end its order with a unique column, or rows repeat or go missing between pages. */
 export async function fetchAll<T>(label: string, page: (from: number, to: number) => Page<T>): Promise<T[]> {
   const rows: T[] = [];
 

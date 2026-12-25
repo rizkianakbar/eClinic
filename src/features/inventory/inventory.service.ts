@@ -16,9 +16,6 @@ import {
 
 const ok: ActionResult = { ok: true, data: undefined };
 
-// Medicines -------------------------------------------------------------------
-
-/** One page of medicines (active first), optionally filtered by name. */
 export async function listMedicines(supabase: SupabaseClient, options: { query: string; page: number }) {
   const from = (options.page - 1) * MEDICINES_PAGE_SIZE;
 
@@ -63,8 +60,6 @@ export async function updateMedicine(
   return data ? ok : { ok: false, error: 'inventory.errors.medicineNotFound' };
 }
 
-// Suppliers -------------------------------------------------------------------
-
 export async function listSuppliers(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('suppliers')
@@ -102,11 +97,8 @@ export async function updateSupplier(
   return data ? ok : { ok: false, error: 'inventory.errors.supplierNotFound' };
 }
 
-// Stock --------------------------------------------------------------------------
-
 const PAGE_SIZE = MEDICINES_PAGE_SIZE;
 
-/** Stock per active medicine, filtered and paginated. `cutoff` = last near-expiry date. */
 export async function listStock(
   supabase: SupabaseClient,
   options: { filter: StockFilter; query: string; page: number; cutoff: string },
@@ -142,7 +134,6 @@ export async function listStock(
   };
 }
 
-/** Counts for the alert badges. */
 export async function countStockAlerts(supabase: SupabaseClient, cutoff: string) {
   const [low, expiring] = await Promise.all([
     supabase
@@ -182,7 +173,6 @@ export async function getMedicineStock(supabase: SupabaseClient, medicineId: str
   return stock.data ? { ...stock.data, batches: batches.data } : null;
 }
 
-/** Kartu stok, newest first, with the running balance from the view. */
 export async function listStockCard(supabase: SupabaseClient, medicineId: string, page: number) {
   const from = (page - 1) * PAGE_SIZE;
 
@@ -198,8 +188,6 @@ export async function listStockCard(supabase: SupabaseClient, medicineId: string
 
   return { movements: data, total: count ?? 0 };
 }
-
-// Purchases ----------------------------------------------------------------------
 
 export async function listPurchases(supabase: SupabaseClient, page: number) {
   const from = (page - 1) * PAGE_SIZE;
@@ -240,7 +228,6 @@ export async function listActiveSuppliers(supabase: SupabaseClient) {
   return data;
 }
 
-/** Atomic in the database: purchase, batches and stock movements, or nothing. */
 export async function receivePurchase(
   supabase: SupabaseClient,
   payload: PurchasePayload,
@@ -258,9 +245,6 @@ export async function receivePurchase(
   return { ok: true, data: { id: data } };
 }
 
-// Stock opname -------------------------------------------------------------------
-
-/** Every batch with stock (expired ones included: opname is where they are written off). */
 export async function listOpnameBatches(supabase: SupabaseClient) {
   // Every batch in stock must be on the count sheet, so page past the 1000-row cap.
   const data = await fetchAll('listOpnameBatches', (from, to) =>
@@ -313,10 +297,6 @@ export async function getStockOpname(supabase: SupabaseClient, opnameId: string)
   return data;
 }
 
-/**
- * Headline numbers for the stock pages: active medicines, stock value at purchase cost, and the two
- * alerts. One database call (`stock_summary`), computed over every batch.
- */
 export async function getStockSummary(supabase: SupabaseClient, cutoff: string) {
   const { data, error } = await supabase.rpc('stock_summary', { p_cutoff: cutoff }).single();
 
@@ -325,7 +305,6 @@ export async function getStockSummary(supabase: SupabaseClient, cutoff: string) 
   return data;
 }
 
-/** Purchases since `since` ("YYYY-MM-DD"): how many invoices and how much was spent. */
 export async function getPurchaseMonth(supabase: SupabaseClient, since: string) {
   const { data, error } = await supabase.from('purchases').select('total').gte('purchase_date', since);
 

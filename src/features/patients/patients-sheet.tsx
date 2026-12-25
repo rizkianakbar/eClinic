@@ -12,7 +12,6 @@ type PatientsSheetProps =
   | { mode: 'create'; trigger?: 'default' | 'compact' | 'link'; onSaved?: () => void }
   | { mode: 'edit'; patientId: string; mrn: string; defaultValues: PatientInput };
 
-/** New patient or edit patient, in a drawer over the current page. */
 export function PatientsSheet(props: PatientsSheetProps) {
   const t = useTranslations('patients.sheet');
   const [open, setOpen] = useState(false);

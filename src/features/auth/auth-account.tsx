@@ -10,7 +10,6 @@ import { AuthChangePasswordForm } from './auth-change-password-form';
 import { AuthLocaleSwitch } from './auth-locale-switch';
 import { SignOutButton } from './auth-sign-out-button';
 
-/** Keys, and the message key (account.shortcuts.*) of what they do. */
 const SHORTCUTS = [
   [['Ctrl', 'K'], 'search'],
   [['/'], 'slash'],
@@ -22,23 +21,15 @@ const SHORTCUTS = [
 
 type AuthAccountProps = {
   account: Account;
-  /** The branch I am working at now, if any (the owner on the company pages has none). */
   currentId: string | null;
-  /** The branch's auto sign-out (or the company default outside a branch). */
   idleLogoutMinutes: number;
-  /** undefined while it loads (the loading screen draws the same page around it). */
   profile: Awaited<ReturnType<typeof getOwnProfile>> | undefined;
 };
 
-/**
- * Akun saya: who I am at the company (instansi) and where I work, my password, this computer's text size,
- * shortcuts, and signing out. It belongs to the person, so it reads the same inside a branch or on the company pages.
- */
 export function AuthAccount(props: AuthAccountProps) {
   const { account: session } = props;
   const t = useTranslations();
   const current = session.branches.find((branch) => branch.id === props.currentId);
-  // Owners work at every branch: say so rather than list them.
   const branches =
     session.role === 'owner'
       ? t('account.profile.allBranches', { count: session.branches.length })
@@ -138,7 +129,6 @@ type SectionProps = {
   children: ReactNode;
 };
 
-/** Label and explanation on the left, the setting on the right. */
 function Section(props: SectionProps) {
   return (
     <section
@@ -155,7 +145,6 @@ function Section(props: SectionProps) {
 
 type FactProps = {
   label: string;
-  /** undefined while the profile loads. */
   value: string | undefined;
 };
 

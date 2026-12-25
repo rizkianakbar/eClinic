@@ -24,7 +24,6 @@ const DOT: Record<string, string> = { insert: 'bg-primary', update: 'bg-sky-500'
 
 const isAction = (action: string): action is AuditAction => AUDIT_ACTIONS.includes(action as AuditAction);
 
-/** Words for the feed in the reader's language: tables, verbs, fields and before/after values. */
 function useAuditText() {
   const t = useTranslations();
   const locale = useLocale();
@@ -102,7 +101,6 @@ function Actor(props: { name: string; system: boolean }) {
   );
 }
 
-/** One entry: a single change, or a run of the same change folded into one line. */
 function Entry(props: { logs: Log[]; text: AuditText }) {
   const { text } = props;
   const locale = useLocale();
@@ -191,11 +189,6 @@ function Entry(props: { logs: Log[]; text: AuditText }) {
   );
 }
 
-/**
- * Who changed what, when, as a feed grouped by day. Bursts (an import, a
- * package edit) fold into one entry; the day headers stay in view while
- * scrolling. Clinical records are not here: they lock on signing and keep amendments.
- */
 export function SettingsActivity(props: SettingsActivityProps) {
   const text = useAuditText();
   const { t } = text;
@@ -237,7 +230,6 @@ export function SettingsActivity(props: SettingsActivityProps) {
         <section key={day} className="rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)]">
           <header className="sticky top-[3.3rem] z-10 flex items-center justify-between gap-3 rounded-t-xl border-b bg-card/95 px-4 py-2.5 backdrop-blur">
             <h2 className="text-sm font-semibold">
-              {/* Today and yesterday get their name in front; older days read best as the date alone. */}
               {daysBetween(day, props.today) < 2
                 ? `${relativeDay(day, props.today, locale)}, ${formatDate(day, locale)}`
                 : formatDate(day, locale)}

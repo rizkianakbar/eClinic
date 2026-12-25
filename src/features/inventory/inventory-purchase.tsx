@@ -12,7 +12,6 @@ type InventoryPurchaseProps = {
   purchase: NonNullable<Awaited<ReturnType<typeof getPurchase>>>;
 };
 
-/** A received purchase. Read-only: corrections go through stock opname. Each line became a batch. */
 export function InventoryPurchase(props: InventoryPurchaseProps) {
   const t = useTranslations('inventory');
   const locale = useLocale();

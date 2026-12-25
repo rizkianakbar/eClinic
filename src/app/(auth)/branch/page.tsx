@@ -7,10 +7,6 @@ import { requireAccount } from '@/lib/auth';
 
 export const generateMetadata = pageTitle('branches.picker.title');
 
-/**
- * Where a person who works at several branches starts every sign-in, and where "Ganti cabang" leads. Nothing
- * of a branch is visible until one is chosen (no active branch = no access).
- */
 export default async function BranchPage() {
   const { account, currentId } = await requireAccount();
   const t = await getTranslations('branches.picker');

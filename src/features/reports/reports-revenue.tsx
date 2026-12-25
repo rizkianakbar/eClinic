@@ -12,9 +12,7 @@ import { ReportsSection } from './reports-section';
 
 type ReportsRevenueProps = {
   report: Awaited<ReturnType<typeof getRevenueReport>>;
-  /** Every day of the period, for the chart. */
   days: string[];
-  /** Print view: the daily table is shown open. */
   print?: boolean;
 };
 
@@ -29,7 +27,6 @@ const isMethod = (method: string): method is (typeof PAYMENT_METHODS)[number] =>
 
 const share = (part: number, total: number) => (total > 0 ? Math.round((part / total) * 100) : 0);
 
-/** Money in: how much, when, from which poli, by which method. */
 export function ReportsRevenue(props: ReportsRevenueProps) {
   const t = useTranslations('reports.revenue');
   const tm = useTranslations('paymentMethod');

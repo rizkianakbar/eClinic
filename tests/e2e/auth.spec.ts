@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// The demo clinic (baseURL) and its seeded test accounts (scripts/seed-test-data.ts).
 const PASSWORD = 'UjiKlinik#2026';
 
 async function signIn(page: import('@playwright/test').Page, email: string) {

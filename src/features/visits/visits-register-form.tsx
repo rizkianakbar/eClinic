@@ -36,15 +36,11 @@ type VisitsRegisterFormProps = {
   hasBpjsNumber: boolean;
   sessions: PracticeSession[];
   canManageSchedules: boolean;
-  /** Jakarta time "HH:MM": preselects a session that is still running. */
   now?: string;
-  /** "panel": one session per row, for the narrow registration panel. */
   layout?: 'page' | 'panel';
-  /** Called after the visit is created (the desk shows the queue ticket). */
   onRegistered?: (visit: RegisteredVisit) => void;
 };
 
-/** Keyboard-first: the submit button has focus, so Enter registers the default session. */
 export function VisitsRegisterForm(props: VisitsRegisterFormProps) {
   const t = useTranslations();
   const message = useMessage();
@@ -155,7 +151,6 @@ export function VisitsRegisterForm(props: VisitsRegisterFormProps) {
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">{t('visits.register.doctor')}</legend>
         {(() => {
-          // Sessions whose hours are over fold away, so the doctors still practising come first.
           const ended = props.now ? props.sessions.filter((session) => sessionEnded(session, props.now!)) : [];
 
           const current = props.sessions.filter((session) => !ended.includes(session));

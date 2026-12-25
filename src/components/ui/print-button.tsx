@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 
-/** Opens the browser print dialog. Hidden on paper. */
 export function PrintButton() {
   const t = useTranslations('common');
 

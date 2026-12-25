@@ -34,15 +34,12 @@ import { QueueVitalChips } from './queue-vital-chips';
 type QueueDeskProps = {
   actor: Actor;
   visitDate: string;
-  /** My practice sessions today (with quota use), from the server. */
   sessions: PracticeSession[];
-  /** Server render time for the wait timers' first paint. */
   now: number;
 };
 
 const minutesSince = (iso: string, now: number) => Math.max(0, Math.floor((now - Date.parse(iso)) / 60_000));
 
-/** The doctor's home: the room, how my day is going, who waits for me (with triage), and who I have seen. */
 export function QueueDesk(props: QueueDeskProps) {
   const t = useTranslations();
   const board = useQueueBoard(props.visitDate);
@@ -82,7 +79,6 @@ export function QueueDesk(props: QueueDeskProps) {
       <div className="flex flex-col gap-6">
         <DoctorRoom visits={all} actor={props.actor} visitDate={props.visitDate} vitals={vitals} />
 
-        {/* Phones: the schedule takes the first row, the three counts share the second. */}
         <dl className="grid grid-cols-6 overflow-hidden rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)] lg:grid-cols-4">
           <DayFigure label={t('queue.desk.schedule')} className="col-span-6 border-b lg:col-span-1 lg:border-b-0">
             {props.sessions.length === 0 ? (
@@ -264,7 +260,6 @@ type WaitingRowProps = {
   now: number;
 };
 
-/** One waiting patient: number, who, triage vitals, how long they have waited, and my next action. */
 function WaitingRow(props: WaitingRowProps) {
   const { visit, actor, visitDate } = props;
   const t = useTranslations();

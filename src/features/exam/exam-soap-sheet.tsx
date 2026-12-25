@@ -6,19 +6,15 @@ import { SOAP_FIELDS } from './exam.constants';
 type SoapName = (typeof SOAP_FIELDS)[number]['name'];
 
 type ExamSoapSheetProps = {
-  /** One control (or read-only text) per SOAP part. */
   render: (field: (typeof SOAP_FIELDS)[number]) => ReactNode;
-  /** Parts to show; all four by default. */
   only?: readonly SoapName[];
   className?: string;
 };
 
-/** S, O, A, P as one sheet: the letter on the left, the writing on the right. */
 export function ExamSoapSheet(props: ExamSoapSheetProps) {
   const fields = props.only ? SOAP_FIELDS.filter((field) => props.only!.includes(field.name)) : SOAP_FIELDS;
 
   return (
-    // Inside a flush exam card the sheet runs edge to edge; elsewhere it keeps its own frame.
     <div
       className={cn(
         'overflow-hidden rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)] in-data-flush:rounded-none in-data-flush:border-0 in-data-flush:shadow-none',
@@ -44,7 +40,6 @@ type SoapTextProps = {
   note: Record<SoapName, string | null>;
 };
 
-/** Read-only SOAP, skipping empty parts. */
 export function SoapText(props: SoapTextProps) {
   const t = useTranslations('exam.soap');
   const parts = SOAP_FIELDS.filter((field) => props.note[field.name]).map((field) => field.name);

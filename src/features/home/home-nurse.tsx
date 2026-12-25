@@ -9,12 +9,10 @@ import type { listTodayVisits } from './home.service';
 
 type HomeNurseProps = {
   waiting: Awaited<ReturnType<typeof listTodayVisits>>;
-  /** visit id -> latest vitals time */
   vitals: Map<string, string>;
   now: number;
 };
 
-/** Triage: who in the waiting room still needs vitals before the doctor sees them. */
 export function HomeNurse(props: HomeNurseProps) {
   const t = useTranslations('home.nurse');
   const locale = useLocale();

@@ -59,7 +59,6 @@ export default async function CashierPage() {
           ))}
         </dl>
       </header>
-      {/* Date.now() here is the server render time for the wait timers (first paint; they tick on the client). */}
       <HomeCashier waiting={waiting} paid={paid} now={Date.now()} />
     </>
   );

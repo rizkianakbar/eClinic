@@ -8,7 +8,6 @@ type VisitsStationBarsProps = {
   className?: string;
 };
 
-/** Where today's patients are: one bar per station, scaled to the busiest (owner's Beranda, company overview). */
 export function VisitsStationBars(props: VisitsStationBarsProps) {
   const t = useTranslations('journey');
   const busiest = Math.max(1, ...Object.values(props.counts));

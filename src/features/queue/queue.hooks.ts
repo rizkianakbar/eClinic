@@ -6,13 +6,7 @@ import { queryKeys } from '@/lib/query-keys';
 import { createClient } from '@/lib/supabase/browser';
 import type { QueueVisit } from './queue.lib';
 
-/**
- * The app's one Realtime subscription to this branch's visits (mounted once, in the
- * app shell). Filtered by branch, not date: every tenant shares the date, so a date filter
- * makes the server check each change against every clinic's screens.
- * Any insert, update or delete refetches every queue query; bursts
- * (signing moves a visit and writes several rows) collapse into one refetch.
- */
+/** Filtered by branch: a date filter would make the server check each change against every clinic's screens. */
 export function useQueueRealtime(clinicId: string) {
   const queryClient = useQueryClient();
 
@@ -45,16 +39,11 @@ export function useQueueRealtime(clinicId: string) {
   }, [clinicId, queryClient]);
 }
 
-/**
- * Today's visits for the clinic (RLS). Kept live by `useQueueRealtime` in the
- * shell, refetched on every screen that opens it, and every 60 s as a safety net.
- */
 export function useQueueBoard(visitDate: string) {
   const queryKey = queryKeys.queue.board(visitDate);
 
   return useQuery({
     queryKey,
-    // Live data: every screen that opens the board refetches it, so a status changed elsewhere is never shown stale.
     staleTime: 0,
     refetchInterval: 60_000,
     queryFn: async (): Promise<QueueVisit[]> => {
@@ -73,7 +62,6 @@ export function useQueueBoard(visitDate: string) {
   });
 }
 
-/** Runs a queue Server Action and refreshes the board (Realtime also refreshes other screens). */
 export function useQueueAction<TVariables>(
   visitDate: string,
   action: (variables: TVariables) => Promise<ActionResult>,
@@ -87,17 +75,10 @@ export function useQueueAction<TVariables>(
 }
 
 export type DeskDetails = {
-  /** Latest vitals reading per visit. */
   vitals: Map<string, VitalsReading & { created_at: string }>;
-  /** Primary diagnosis per visit. */
   diagnoses: Map<string, { code: string; name: string }>;
 };
 
-/**
- * What the doctor's desk shows beside each patient: the latest vitals (triage
- * done?) and, for finished visits, the primary diagnosis. Refetches when the
- * set of visits changes and every minute.
- */
 export function useDeskDetails(visitDate: string, visitIds: string[]) {
   const ids = [...visitIds].sort();
 

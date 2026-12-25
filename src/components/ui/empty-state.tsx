@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils';
 type EmptyStateProps = {
   icon?: LucideIcon;
   title: string;
-  /** What to do next. An empty screen is an invitation to act. */
   description?: ReactNode;
   action?: ReactNode;
   className?: string;

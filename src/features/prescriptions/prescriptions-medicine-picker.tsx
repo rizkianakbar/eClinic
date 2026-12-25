@@ -17,7 +17,6 @@ type PrescriptionsMedicinePickerProps = {
   invalid?: boolean;
 };
 
-/** Type to search active medicines; arrows + Enter to pick. Shows the pick with a "change" link. */
 export function PrescriptionsMedicinePicker(props: PrescriptionsMedicinePickerProps) {
   const t = useTranslations('rx.picker');
   const anchor = useRef<HTMLDivElement>(null);

@@ -24,7 +24,6 @@ export default async function RegistrationPage() {
   const supabase = await createClient();
   const [visits, sessions] = await Promise.all([listTodayVisits(supabase, today), listTodaySessions(supabase)]);
 
-  // Latest active visit per patient today, to warn before registering twice.
   const registeredToday: Record<
     string,
     { queueNo: number; poliName: string; status: (typeof visits)[number]['status'] }

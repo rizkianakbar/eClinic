@@ -33,7 +33,6 @@ type DataImportDialogProps = {
 
 type Filter = 'all' | ImportRowStatus;
 
-/** Chip per row status; names in messages (dataImport.status.*). */
 const STATUS_CHIP: Record<ImportRowStatus, string> = {
   new: 'bg-secondary text-secondary-foreground',
   update: 'bg-sky-50 text-sky-800',
@@ -41,14 +40,8 @@ const STATUS_CHIP: Record<ImportRowStatus, string> = {
   invalid: 'bg-destructive/10 text-destructive',
 };
 
-/** Rows drawn at once; the counts above always cover the whole file. */
 const SHOWN = 200;
 
-/**
- * Bulk add from Excel: download the template (empty or with today's data),
- * drop the filled file, check the preview, import. The server parses the
- * file again on import, so the preview can never be edited into bad data.
- */
 export function DataImportDialog(props: DataImportDialogProps) {
   const t = useTranslations('dataImport');
   const locale = useLocale();
@@ -103,7 +96,6 @@ export function DataImportDialog(props: DataImportDialogProps) {
   for (const row of rows ?? []) counts[row.status] += 1;
 
   const toSave = counts.new + (updateExisting ? counts.update : 0);
-  // Problems first, then what will change, so the rows that need attention are on top.
   const order: Record<ImportRowStatus, number> = { invalid: 0, new: 1, update: 2, same: 3 };
 
   const visible = (rows ?? [])

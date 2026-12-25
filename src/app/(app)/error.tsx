@@ -10,7 +10,6 @@ type AppErrorProps = {
   reset: () => void;
 };
 
-/** A page failed to load (network, server). Data on other pages is safe. */
 export default function AppError(props: AppErrorProps) {
   const t = useTranslations();
 

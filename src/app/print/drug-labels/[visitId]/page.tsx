@@ -11,7 +11,6 @@ import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = { title: 'Etiket obat' };
 
-/** 58 mm thermal labels, one per given item or racikan. */
 export default async function DrugLabelsPage(props: PageProps<'/print/drug-labels/[visitId]'>) {
   await requireRole('pharmacist');
 

@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-// Screen language per staff member (i18n/request.ts). Messages are precompiled at build time: no ICU parser
-// in the browser bundle, and formatting is a plain function call.
 const withNextIntl = createNextIntlPlugin({
   requestConfig: './src/i18n/request.ts',
   experimental: { messages: { path: './messages', format: 'json', locales: ['id', 'en'], precompile: true } },
@@ -16,14 +14,10 @@ const nextConfig: NextConfig = {
   // Uploads: logo (1 MB) and Excel imports (up to 4 MB), plus multipart overhead. Default is 1 MB.
   experimental: {
     serverActions: { bodySizeLimit: '5mb' },
-    // Client router cache: a page visited (dynamic) or warmed on hover (static = full prefetch) is reused
-    // for 30 s, so going back to a tab is instant. Every mutation calls router.refresh(), which clears it,
-    // and live screens (queue, cashier, pharmacy) refresh themselves on Realtime events.
+    // Client router cache; router.refresh() after a mutation clears it.
     staleTimes: { dynamic: 30, static: 30 },
   },
   poweredByHeader: false,
-  // Every response: no framing (clickjacking on shared clinic PCs), no MIME sniffing, no full URLs leaked to other
-  // sites, HTTPS pinned, and no powerful browser features the app never uses.
   async headers() {
     return [
       {
@@ -43,7 +37,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Clinic logo: signed URLs from the private Storage bucket.
   images: {
     remotePatterns: supabaseHost
       ? [{ protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/sign/**' }]

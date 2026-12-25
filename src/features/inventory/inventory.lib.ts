@@ -10,7 +10,6 @@ const optionalText = (max: number, message: string) =>
     .refine((value) => value.length <= max, message)
     .transform((value) => value || null);
 
-/** Suggestions for the unit field; any short text is allowed. */
 export const MEDICINE_UNITS = [
   'tablet',
   'kaplet',
@@ -59,19 +58,14 @@ export type SupplierValues = z.output<typeof supplierSchema>;
 
 export const MEDICINES_PAGE_SIZE = 25;
 
-/** Page number from the URL, 1-based and never below 1. */
 export function parsePage(value: string | string[] | undefined) {
   const page = Number(Array.isArray(value) ? value[0] : value);
 
   return Number.isInteger(page) && page > 1 ? page : 1;
 }
 
-// Stock --------------------------------------------------------------------------
-
-/** Batches expiring within this many months are flagged (clinic decision). */
 export const NEAR_EXPIRY_MONTHS = 3;
 
-/** Last expiry date (inclusive) that counts as near expiry, from a Jakarta "today". */
 export function nearExpiryCutoff(today: string) {
   return addMonths(today, NEAR_EXPIRY_MONTHS);
 }
@@ -94,14 +88,11 @@ export function parseStockFilter(value: string | string[] | undefined): StockFil
   return STOCK_FILTERS.includes(filter as StockFilter) ? (filter as StockFilter) : 'all';
 }
 
-// Purchases ----------------------------------------------------------------------
-
 const pickedMedicine = z
   .object({ id: z.uuid(), name: z.string(), unit: z.string() })
   .nullable()
   .refine((medicine) => medicine !== null, 'inventory.errors.pickMedicine');
 
-/** Purchase form; output is the payload for receive_purchase(). Dates are checked against Jakarta "today". */
 export function purchaseFormSchema(today: string) {
   return z.object({
     supplier_id: z.uuid('inventory.errors.pickSupplier'),
@@ -138,7 +129,6 @@ export function purchaseFormSchema(today: string) {
 export type PurchaseFormInput = z.input<ReturnType<typeof purchaseFormSchema>>;
 export type PurchaseFormValues = z.output<ReturnType<typeof purchaseFormSchema>>;
 
-/** Payload for receive_purchase(): medicine objects become ids. */
 export function toPurchasePayload(values: PurchaseFormValues) {
   return {
     supplier_id: values.supplier_id,
@@ -155,9 +145,6 @@ export function purchaseTotal(items: readonly { qty: number; unit_cost: number }
   return items.reduce((total, item) => total + item.qty * item.unit_cost, 0);
 }
 
-// Stock opname -------------------------------------------------------------------
-
-/** One row per batch; rows left blank are not part of the opname. */
 export const opnameFormSchema = z
   .object({
     note: optionalText(500, 'inventory.errors.noteTooLong'),
@@ -205,7 +192,6 @@ export const opnameFormSchema = z
 export type OpnameFormInput = z.input<typeof opnameFormSchema>;
 export type OpnameValues = z.output<typeof opnameFormSchema>;
 
-/** What the action receives (the form's output), re-validated on the server. */
 export const opnamePayloadSchema = z.object({
   note: z.string().max(500).nullable(),
   items: z
@@ -216,7 +202,6 @@ export const opnamePayloadSchema = z.object({
     .max(2000),
 });
 
-/** Database error code -> message key. */
 const STOCK_ERRORS: Record<string, string> = {
   not_allowed: 'inventory.errors.notAllowed',
   supplier_inactive: 'inventory.errors.supplierInactive',
@@ -228,7 +213,6 @@ const STOCK_ERRORS: Record<string, string> = {
   opname_reason_required: 'inventory.errors.stockChanged',
 };
 
-/** Maps a stock write error to a message key. */
 export function stockErrorMessage(error: { code?: string; message?: string }) {
   if (error.code === 'P0001' && error.message && STOCK_ERRORS[error.message]) return STOCK_ERRORS[error.message];
 

@@ -29,7 +29,6 @@ type HomeProps = {
   today: string;
 };
 
-/** Beranda is each role's workstation: what is waiting for me, then today's context. */
 export function Home(props: HomeProps) {
   const managing = props.session.role === 'owner' || props.session.role === 'admin';
   const now = new Date();
@@ -37,14 +36,12 @@ export function Home(props: HomeProps) {
   return (
     <>
       <HomeHeader session={props.session} today={props.today}>
-        {/* Each part streams on its own: the greeting paints at once, the rest fills in as its data arrives. */}
         {managing && (
           <Suspense fallback={<HomeClinicTodaySkeleton />}>
             <ClinicToday supabase={props.supabase} now={jakartaClock(now)} />
           </Suspense>
         )}
       </HomeHeader>
-      {/* A new clinic's setup list; established clinics render nothing here, so no placeholder either. */}
       {managing && (
         <Suspense fallback={null}>
           <Setup supabase={props.supabase} session={props.session} />
@@ -60,11 +57,9 @@ export function Home(props: HomeProps) {
 type HomeHeaderProps = {
   session: Session;
   today: string;
-  /** Right side: today's clinic hours (owner, admin). */
   children?: ReactNode;
 };
 
-/** The date and greeting: needs only the session, so the loading screen draws it for real. */
 export function HomeHeader(props: HomeHeaderProps) {
   const t = useTranslations('home');
   const locale = useLocale();
@@ -115,14 +110,13 @@ async function ClinicToday(props: { supabase: SupabaseClient; now: string }) {
 
 async function RoleDesk(props: HomeProps) {
   const { session, supabase, today } = props;
-  // Server render time: the first paint of the wait timers (then they tick on the client).
   const now = Date.now();
 
   switch (session.role) {
     case 'cashier':
     case 'pharmacist':
     case 'front_desk':
-      return null; // their home is their station page (see STATION_HOME)
+      return null;
     case 'doctor': {
       const sessions = (await listTodaySessions(supabase)).filter((item) => item.doctorId === session.userId);
 
@@ -165,7 +159,6 @@ async function RoleDesk(props: HomeProps) {
         getOwnerTrend(supabase, today, days),
       ]);
 
-      // No visit in two weeks and none today (a new clinic): an empty state that says what fills it, not flat charts.
       if (trend.visits.length === 0 && dashboard.patients === 0 && trend.revenue.length === 0) {
         return <HomeOwnerFirstDay />;
       }
@@ -184,7 +177,6 @@ async function RoleDesk(props: HomeProps) {
   }
 }
 
-/** The owner's Beranda before the first patient: what will appear here, and the one action that starts it. */
 function HomeOwnerFirstDay() {
   const t = useTranslations('home.firstDay');
 

@@ -16,15 +16,12 @@ export type ImportColumn = {
   key: string;
   header: string;
   required: boolean;
-  /** Shown in the guide sheet and the drawer. */
   hint: string;
   example: string | number;
-  /** Fixed choices: the template gets a dropdown. */
   options?: readonly string[];
   width: number;
 };
 
-/** Paket needs its item list, so it is not importable; the rest map label -> enum. */
 const SERVICE_TYPES = ['consultation', 'procedure', 'other'] as const;
 const FEE_TYPES = ['none', 'fixed', 'percent'] as const;
 
@@ -35,20 +32,16 @@ function fromLabel<T extends string>(labels: Record<T, string>, allowed: readonl
 
   const match = allowed.find((key) => key === text || labels[key].toLowerCase() === text);
 
-  // An unknown label is passed through, so the schema reports "pilih ..." for that row.
   return match ?? text;
 }
 
 type KindConfig = {
-  /** Singular noun for messages ("obat"). */
   noun: string;
   title: string;
   fileName: string;
   columns: readonly ImportColumn[];
   schema: z.ZodType;
-  /** Cells keyed by column -> the schema's input. */
   toInput: (cells: Record<string, string>) => unknown;
-  /** A saved row -> template cells, for "download current data". */
   toCells: (row: Record<string, unknown>) => (string | number)[];
 };
 
@@ -204,13 +197,11 @@ export const IMPORT_CONFIG: Record<ImportKind, KindConfig> = {
   },
 };
 
-/** Largest file the clinic is expected to bring (a full formulary is a few thousand rows). */
 export const IMPORT_MAX_ROWS = 3000;
 export const IMPORT_MAX_BYTES = 4 * 1024 * 1024;
 
 export type ImportRowStatus = 'new' | 'update' | 'same' | 'invalid';
 
-/** True when every imported field already holds this value, so saving would change nothing. */
 export function sameAsSaved(values: Record<string, unknown>, saved: Record<string, unknown>) {
   return Object.entries(values).every(
     ([key, value]) =>
@@ -220,10 +211,8 @@ export function sameAsSaved(values: Record<string, unknown>, saved: Record<strin
 }
 
 export type ImportPreviewRow = {
-  /** Row number in Excel, so staff can find it. */
   line: number;
   status: ImportRowStatus;
-  /** Cell text per column, as typed. */
   cells: string[];
   errors: string[];
 };
@@ -236,12 +225,6 @@ function normalizeHeader(text: string) {
   return text.toLowerCase().replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 }
 
-/**
- * Validates a sheet against the kind's columns. Columns are found by their
- * header text (any order, "*" ignored), so a reordered template still works.
- * Each row goes through the same Zod schema as the add form; a name that
- * repeats within the file is reported on the later row.
- */
 export function parseImportRows(
   kind: ImportKind,
   sheet: readonly (readonly string[])[],

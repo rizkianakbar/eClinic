@@ -5,13 +5,8 @@ import { toast } from 'sonner';
 import type { MessageValues } from '@/i18n/keyed';
 import { queryKeys } from './query-keys';
 
-/** Turns an error's message key into text in the current language (see i18n/message). */
 export type ErrorText = (message: string, values?: MessageValues) => string;
 
-/**
- * One QueryClient per browser session. Mutation errors are toasted here, once, not at each call site.
- * `text` is read at toast time, so a language switch applies without rebuilding the client.
- */
 export function makeQueryClient(text: { current: ErrorText }) {
   return new QueryClient({
     defaultOptions: {
@@ -40,13 +35,8 @@ export function isNavigationSignal(error: unknown) {
   );
 }
 
-/**
- * Result shape for Server Actions called from useMutation. `error` is a message key (translated in the browser,
- * in the user's language), with `values` for its placeholders.
- */
 export type ActionResult<T = void> = { ok: true; data: T } | { ok: false; error: string; values?: MessageValues };
 
-/** A failed action, carried to the MutationCache with its placeholder values. */
 export class ActionError extends Error {
   constructor(
     message: string,
@@ -56,19 +46,12 @@ export class ActionError extends Error {
   }
 }
 
-/** Turns a failed ActionResult into a thrown Error so the MutationCache toasts it. */
 export function unwrap<T>(result: ActionResult<T>) {
   if (!result.ok) throw new ActionError(result.error, result.values);
 
   return result.data;
 }
 
-/**
- * useMutation around a Server Action that changes server-rendered data:
- * throws on failure (toasted by the MutationCache) and refreshes the route on success.
- * It also refetches today's queue: signing, dispensing, paying and registering all
- * move a patient, and the board is cached across pages (Realtime is the second net).
- */
 export function useActionMutation<TVariables, TData = void>(
   action: (variables: TVariables) => Promise<ActionResult<TData>>,
 ) {
@@ -84,7 +67,6 @@ export function useActionMutation<TVariables, TData = void>(
   });
 }
 
-/** The value after it stopped changing for `delayMs` (search-as-you-type). */
 export function useDebouncedValue<T>(value: T, delayMs: number) {
   const [debounced, setDebounced] = useState(value);
 

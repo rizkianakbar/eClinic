@@ -16,7 +16,6 @@ import { cn } from '@/lib/utils';
 import { STOCK_FILTERS } from './inventory.lib';
 import { InventorySearchSkeleton } from './inventory-search';
 
-/** The stock summary beside the Stok obat title (it streams in on its own). */
 export function InventorySummarySkeleton() {
   const t = useTranslations('inventory.summary');
 
@@ -30,7 +29,6 @@ export function InventorySummarySkeleton() {
   );
 }
 
-/** Stok: filter, search, and the stock rows (name, level bar, nearest expiry). */
 export function InventoryStockSkeleton() {
   const t = useTranslations('inventory');
 
@@ -52,7 +50,6 @@ export function InventoryStockSkeleton() {
   );
 }
 
-/** Pembelian: this month's total, the button, and the invoice rows. */
 export function InventoryPurchasesSkeleton() {
   const t = useTranslations('inventory');
 
@@ -89,7 +86,6 @@ export function InventoryPurchasesSkeleton() {
   );
 }
 
-/** Stok opname: the explanation, the button, and the past counts. */
 export function InventoryOpnamesSkeleton() {
   const t = useTranslations('inventory.opnames');
 
@@ -129,7 +125,6 @@ function BackLink(props: BackLinkProps) {
   );
 }
 
-/** The title block of a detail page: tile, name, and its tags. */
 function DetailTitleSkeleton(props: { tags: string[]; tile?: string }) {
   return (
     <div className="flex items-center gap-3">
@@ -148,7 +143,6 @@ function DetailTitleSkeleton(props: { tags: string[]; tile?: string }) {
   );
 }
 
-/** One purchase invoice: supplier, total, and its batch lines. */
 export function InventoryPurchaseSkeleton() {
   const t = useTranslations('inventory.purchase');
 
@@ -179,7 +173,6 @@ export function InventoryPurchaseSkeleton() {
   );
 }
 
-/** One finished stock count: title line, and the counted batches. */
 export function InventoryOpnameSkeleton() {
   const t = useTranslations('inventory.opname');
 
@@ -206,7 +199,6 @@ export function InventoryOpnameSkeleton() {
   );
 }
 
-/** A medicine's stock card: current stock beside the movement history. */
 export function InventoryStockCardSkeleton() {
   const t = useTranslations('inventory.card');
 
@@ -274,7 +266,6 @@ type FieldSkeletonProps = {
   className?: string;
 };
 
-/** A form field (FormField): the real label, the control still loading, and its hint. */
 export function FieldSkeleton(props: FieldSkeletonProps) {
   return (
     <div className={cn('flex flex-col gap-1.5', props.className)}>
@@ -285,7 +276,6 @@ export function FieldSkeleton(props: FieldSkeletonProps) {
   );
 }
 
-/** Catat pembelian: invoice fields, the batch lines, and the total. */
 export function InventoryPurchaseFormSkeleton() {
   const t = useTranslations('inventory');
   const tc = useTranslations('common');
@@ -317,7 +307,6 @@ export function InventoryPurchaseFormSkeleton() {
   );
 }
 
-/** Stok opname baru: the filter and every batch with stock. */
 export function InventoryOpnameFormSkeleton() {
   const t = useTranslations('inventory');
 
@@ -340,7 +329,6 @@ export function InventoryOpnameFormSkeleton() {
   );
 }
 
-/** An empty input box (the Input frame): a field that is still loading reads as a field, not a grey bar. */
 export function InputFrame(props: { className?: string }) {
   return (
     <span

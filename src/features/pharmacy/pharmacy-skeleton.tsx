@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import { placeholders, Skeleton, SkeletonButton, SkeletonLine } from '@/components/ui/skeleton';
 import { VisitsJourneyPosition } from '@/features/visits/visits-journey-line';
 
-/** Menyiapkan resep for one visit: the patient card, the prescription lines, and the summary beside them. */
 export function PharmacyDispenseSkeleton() {
   const t = useTranslations();
 

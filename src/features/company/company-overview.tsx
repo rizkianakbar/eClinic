@@ -13,10 +13,6 @@ type CompanyOverviewProps = {
   branches: Awaited<ReturnType<typeof getOrganizationOverview>>;
 };
 
-/**
- * The company's day, with the owner's Beranda building blocks: the 14-day trend and where patients are now, for all
- * branches together; then one card per branch to open it.
- */
 export function CompanyOverview(props: CompanyOverviewProps) {
   const t = useTranslations();
   const totals = companyTotals(props.branches);

@@ -10,12 +10,6 @@ import { STATION_COLORS } from '@/features/visits/visits-journey-line';
 import { cn } from '@/lib/utils';
 import { addVisitor, BOARD_DONE, BOARD_START, BOARD_TICK_MS, nextBoard } from './site.lib';
 
-/**
- * The hero's living example of the product's signature: a queue board where patients move through the five
- * stations, in the journey colours. The visitor can join as a patient ("Coba: daftarkan pasien") and follow their own
- * visit, with a line at each desk on what the clinic does there; at home, the invitation to register. Reduced motion:
- * the board holds still, and a registered visitor appears at each step as they press again.
- */
 export function SiteJourneyBoard() {
   const t = useTranslations();
   const [state, setState] = useState({ patients: BOARD_START, served: 21, tick: 0 });
@@ -43,7 +37,6 @@ export function SiteJourneyBoard() {
   }, []);
 
   function register() {
-    // A fresh visit starts on an even tick, so the first move comes on the next step.
     setState((current) => ({
       ...current,
       patients: addVisitor(current.patients, t('site.board.you.name')),
@@ -51,7 +44,6 @@ export function SiteJourneyBoard() {
     }));
   }
 
-  // Without motion, each press moves the visitor one desk on.
   function step() {
     setState((current) => {
       const next = nextBoard(current.patients, current.tick % 2 === 0 ? current.tick : current.tick + 1);
@@ -119,14 +111,12 @@ export function SiteJourneyBoard() {
               <ul className="flex min-w-0 flex-1 flex-wrap gap-1.5 sm:flex-col sm:flex-nowrap">
                 {here.map((patient) => (
                   <li
-                    // A new key per station: moving re-enters, so the chip slides in where it arrived.
                     key={`${patient.no}:${station.status}`}
                     className={cn(
                       'site-arrive flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs',
                       patient.you
                         ? 'bg-primary text-primary-foreground shadow-[0_6px_16px_-8px_rgb(23_115_92/0.7)] ring-2 ring-primary/25'
                         : color.soft,
-                      // Gone home: quieter, but never faded below readable contrast.
                       index === BOARD_DONE && !patient.you && 'bg-muted',
                     )}>
                     <span className={cn('tabular font-semibold', patient.you ? 'text-primary-foreground' : color.text)}>
@@ -148,7 +138,6 @@ export function SiteJourneyBoard() {
         })}
       </ol>
 
-      {/* The visitor's own visit, desk by desk: what the clinic does for them there. */}
       {visitorStation && (
         <div
           role="status"

@@ -83,7 +83,6 @@ type Icd10PickerProps = {
   onPick: (code: string) => void;
 };
 
-/** Type a disease name or code; arrows to move, Enter to add. */
 function Icd10Picker(props: Icd10PickerProps) {
   const t = useTranslations('exam.diagnoses');
   const locale = useLocale();

@@ -18,17 +18,12 @@ import { type ActionResult, useActionMutation } from '@/lib/query';
 type SettingsActiveToggleProps = {
   id: string;
   isActive: boolean;
-  /** Server Action, e.g. setPoliActiveAction. */
   action: (id: string, isActive: boolean) => Promise<ActionResult>;
-  /** Name shown in the confirmation, e.g. the staff member's name. */
   name: string;
-  /** What deactivating means for this record. */
   consequence: string;
-  /** "xs" inside dense cards. */
   size?: 'sm' | 'xs';
 };
 
-/** Activate directly; deactivate after confirmation. Nothing is ever deleted. */
 export function SettingsActiveToggle(props: SettingsActiveToggleProps) {
   const t = useTranslations('settings.toggle');
   const tc = useTranslations('common');

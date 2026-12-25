@@ -29,16 +29,10 @@ type ExamSoapFormProps = {
   visitId: string;
   defaultValues: SoapInput;
   hasPrimaryDiagnosis: boolean;
-  /** Medicines + racikan on the prescription; decides pharmacy or cashier next. */
   prescriptionCount: number;
-  /** "Tidak perlu obat" was chosen (with a reason). */
   noMedicine: boolean;
 };
 
-/**
- * Draft until signed. A floating bar keeps the finish line in view: what is
- * done, save draft (Ctrl/⌘+S), and sign. Signing saves the latest text first.
- */
 export function ExamSoapForm(props: ExamSoapFormProps) {
   const t = useTranslations();
   const message = useMessage();
@@ -94,7 +88,6 @@ export function ExamSoapForm(props: ExamSoapFormProps) {
     });
   });
 
-  // Unsaved notes: warn before the tab closes or reloads. ⌘S / Ctrl+S saves the draft.
   useEffect(() => {
     function onBeforeUnload(event: BeforeUnloadEvent) {
       if (isDirty) event.preventDefault();
@@ -142,7 +135,6 @@ export function ExamSoapForm(props: ExamSoapFormProps) {
         )}
       />
 
-      {/* Floating finish bar, over the bottom of the working panel. */}
       <div className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30">
         <div className="pointer-events-auto mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border bg-card/95 py-2 pr-2 pl-4 shadow-[0_12px_40px_-12px_rgb(15_31_27/0.3),0_0_0_1px_rgb(20_32_29/0.02)] backdrop-blur-md">
           <ol className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem]">
@@ -163,7 +155,6 @@ export function ExamSoapForm(props: ExamSoapFormProps) {
             </li>
             {isDirty && <li className="font-medium text-status-waiting">{t('exam.soapForm.unsaved')}</li>}
           </ol>
-          {/* Phones: the buttons take their own row, full width. */}
           <div className="flex w-full gap-2 sm:w-auto">
             <Button
               type="submit"
@@ -226,7 +217,6 @@ export function ExamSoapForm(props: ExamSoapFormProps) {
 type StepProps = {
   done: boolean;
   href: string;
-  /** The label on phones. */
   short: string;
   children: string;
 };

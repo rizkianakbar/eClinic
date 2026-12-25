@@ -44,7 +44,6 @@ type VisitsTodayListProps = {
   visits: TodayVisit[];
 };
 
-/** Everyone registered today, newest first, filterable by where they are. */
 export function VisitsTodayList(props: VisitsTodayListProps) {
   const t = useTranslations();
   const locale = useLocale();

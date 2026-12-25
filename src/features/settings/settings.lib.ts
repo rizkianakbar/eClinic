@@ -7,7 +7,6 @@ import { AUDIT_VALUE_CODES } from './settings.constants';
 
 const ROLES = Object.keys(ROLE_LABELS) as [Role, ...Role[]];
 
-/** Accepts a form string or an already-parsed null; blank -> null. */
 const optionalText = (max: number, message: string) =>
   z
     .string()
@@ -17,8 +16,6 @@ const optionalText = (max: number, message: string) =>
     .transform((value) => value || null);
 
 const password = z.string().min(8, 'settings.errors.passwordMin').max(72, 'settings.errors.passwordMax');
-
-// Staff ----------------------------------------------------------------------
 
 export const staffSchema = z.object({
   full_name: z.string().trim().min(1, 'settings.errors.nameRequired').max(200, 'settings.errors.nameTooLong'),
@@ -50,12 +47,11 @@ export type StaffCreateInput = z.input<typeof staffCreateSchema>;
 export type StaffCreateValues = z.output<typeof staffCreateSchema>;
 export type StaffPasswordValues = z.output<typeof staffPasswordSchema>;
 
-/** Roles the current user may assign. Only an owner creates or edits owners (mirrors RLS). */
+/** Mirrors RLS: only an owner creates or edits owners. */
 export function assignableRoles(actorRole: Role) {
   return ROLES.filter((role) => role !== 'owner' || actorRole === 'owner');
 }
 
-/** Maps Supabase Auth admin errors on create/update to a message key. */
 export function staffAuthErrorMessage(error: { code?: string }) {
   if (error.code === 'email_exists' || error.code === 'user_already_exists') {
     return 'settings.errors.emailTaken';
@@ -68,16 +64,12 @@ export function staffAuthErrorMessage(error: { code?: string }) {
   return 'settings.errors.staffSaveFailed';
 }
 
-// Polis ----------------------------------------------------------------------
-
-/** The poli form's "+ Tarif baru" choice: create the consultation tariff together with the poli. */
 export const NEW_CONSULTATION = 'new';
 
 export const poliSchema = z
   .object({
     name: z.string().trim().min(1, 'settings.errors.poliNameRequired').max(100, 'settings.errors.poliNameTooLong'),
     bpjs_poli_code: optionalText(10, 'settings.errors.bpjsCodeTooLong'),
-    // Consultation tariff billed automatically for visits to this poli: an existing one, a new one, or none.
     consultation_service_id: z
       .string()
       .nullish()
@@ -86,7 +78,6 @@ export const poliSchema = z
         (value) => value === null || value === NEW_CONSULTATION || z.uuid().safeParse(value).success,
         'settings.errors.pickConsultation',
       ),
-    /** The new tariff's price (only with NEW_CONSULTATION). */
     consultation_price: z
       .union([z.string(), z.number()])
       .nullish()
@@ -111,15 +102,12 @@ export const poliSchema = z
 export type PoliInput = z.input<typeof poliSchema>;
 export type PoliValues = z.output<typeof poliSchema>;
 
-/** Maps a master-data write error to a message key; `duplicateMessage` is the key for a taken name. */
 export function masterDataErrorMessage(error: { code?: string }, duplicateMessage: string) {
   if (error.code === '23505' && duplicateMessage) return duplicateMessage;
   if (error.code === '42501') return 'errors.noAccessMaster';
 
   return 'errors.saveFailed';
 }
-
-// Clinic profile -------------------------------------------------------------------
 
 export const clinicProfileSchema = z.object({
   name: z.string().trim().min(1, 'settings.errors.clinicNameRequired').max(200, 'settings.errors.clinicNameTooLong'),
@@ -145,7 +133,6 @@ export type ClinicProfileValues = z.output<typeof clinicProfileSchema>;
 export const LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
 export const LOGO_MAX_BYTES = 1024 * 1024;
 
-/** Checks an uploaded logo before it reaches Storage (the bucket enforces the same limits). */
 export function logoFileError(file: { type: string; size: number }) {
   if (!LOGO_TYPES.includes(file.type as (typeof LOGO_TYPES)[number])) return 'settings.errors.logoType';
   if (file.size > LOGO_MAX_BYTES) return 'settings.errors.logoSize';
@@ -153,11 +140,8 @@ export function logoFileError(file: { type: string; size: number }) {
   return null;
 }
 
-// ICD-10 import -----------------------------------------------------------------
-
 const ICD10_CODE = /^[A-Z][0-9]{2}(\.[0-9A-Z]{1,4})?$/;
 
-/** "j069" / " J06.9 " / "J06" -> "J06.9" / "J06.9" / "J06"; null when it can't be a code. */
 export function normalizeIcd10Code(input: string) {
   const compact = input.trim().toUpperCase().replace(/\s+/g, '');
   const dotted = /^[A-Z][0-9]{2}[0-9A-Z]{1,4}$/.test(compact) ? `${compact.slice(0, 3)}.${compact.slice(3)}` : compact;
@@ -167,11 +151,6 @@ export function normalizeIcd10Code(input: string) {
 
 export type Icd10Row = { code: string; name: string; name_id: string | null };
 
-/**
- * Rows from the clinic's file: [code, name, name_id?]. A first row that looks
- * like a header ("kode"/"code") is skipped. Invalid rows are reported with
- * their line number; duplicates keep the last occurrence.
- */
 export function parseIcd10Rows(rows: readonly (readonly string[])[]) {
   const byCode = new Map<string, Icd10Row>();
   const skipped: { line: number; reason: string }[] = [];
@@ -200,13 +179,10 @@ export function parseIcd10Rows(rows: readonly (readonly string[])[]) {
   return { rows: [...byCode.values()], skipped };
 }
 
-// Activity log ---------------------------------------------------------------------
-
 const IGNORED_FIELDS = new Set(['updated_at', 'created_at', 'id', 'clinic_id']);
 
 const TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 
-/** A before/after value, classified so the screen can word it in the reader's language. */
 export type AuditValue =
   | { kind: 'empty' }
   | { kind: 'active' | 'yes'; value: boolean }
@@ -236,11 +212,9 @@ export type AuditChange = {
   field: string;
   from: AuditValue;
   to: AuditValue;
-  /** A reference (…_id, …_by): which row, not a readable value. */
   ref: boolean;
 };
 
-/** Fields that changed in an update (timestamps and ids ignored). */
 export function changedFields(before: unknown, after: unknown): AuditChange[] {
   if (!before || !after || typeof before !== 'object' || typeof after !== 'object') return [];
 
@@ -259,7 +233,6 @@ export function changedFields(before: unknown, after: unknown): AuditChange[] {
 
 const SUBJECT_FIELDS = ['name', 'full_name', 'invoice_no', 'mrn', 'batch_no', 'description'] as const;
 
-/** A human name for the audited row ("Paracetamol 500 mg"), or null when the row has none. */
 export function auditSubject(before: unknown, after: unknown) {
   for (const row of [after, before]) {
     if (!row || typeof row !== 'object') continue;
@@ -275,11 +248,6 @@ export function auditSubject(before: unknown, after: unknown) {
 
 type GroupableLog = { actor_id: string | null; action: string; table_name: string; created_at: string };
 
-/**
- * Folds runs of the same person doing the same thing to the same kind of
- * data within two minutes (an import, a package edit) into one entry.
- * Input is newest first; each group keeps that order.
- */
 export function groupAuditLogs<T extends GroupableLog>(logs: readonly T[]): T[][] {
   const groups: T[][] = [];
 

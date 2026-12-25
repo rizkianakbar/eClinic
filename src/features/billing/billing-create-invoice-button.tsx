@@ -10,11 +10,6 @@ type BillingCreateInvoiceButtonProps = {
   visitId: string;
 };
 
-/**
- * Builds the invoice from the visit as soon as the cashier opens it (the
- * database returns the existing one if it is already there). The button is
- * the fallback when that first attempt fails.
- */
 export function BillingCreateInvoiceButton(props: BillingCreateInvoiceButtonProps) {
   const t = useTranslations('billing.create');
   const create = useActionMutation(() => createInvoiceAction(props.visitId));

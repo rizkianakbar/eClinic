@@ -10,7 +10,6 @@ const FACTS = ['date', 'registered', 'poli', 'doctor', 'queueNo', 'payment'] as 
 export default async function Loading() {
   const [session, t] = await Promise.all([getSession(), getTranslations()]);
 
-  // Clinical roles are sent on to the exam page: show its outline instead.
   if (session && (EXAM_VIEWER_ROLES as readonly string[]).includes(session.role)) {
     return (
       <SkeletonPage route label={t('exam.loading')}>

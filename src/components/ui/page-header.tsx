@@ -5,16 +5,12 @@ import { cn } from '@/lib/utils';
 
 type PageHeaderProps = {
   title: ReactNode;
-  /** One plain sentence: what this page is for. */
   description?: ReactNode;
-  /** Primary actions, right-aligned on wide screens. */
   actions?: ReactNode;
-  /** Where "back" goes (detail pages), with its label. */
   back?: { href: string; label: string };
   className?: string;
 };
 
-/** Every page starts the same way: where am I, what is this for, what can I do. */
 export function PageHeader(props: PageHeaderProps) {
   return (
     <header className={cn('flex flex-col gap-2', props.className)}>

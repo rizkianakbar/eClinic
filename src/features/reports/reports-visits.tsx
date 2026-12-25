@@ -7,13 +7,11 @@ import { ReportsKpis } from './reports-kpis';
 
 type ReportsVisitsProps = {
   rows: Awaited<ReturnType<typeof getVisitReport>>;
-  /** Number of days in the period, for the daily average. */
   days: number;
 };
 
 const percent = (part: number, total: number) => (total > 0 ? Math.round((part / total) * 100) : 0);
 
-/** Visits per poli and doctor; "baru" = the patient's first non-cancelled visit ever. */
 export function ReportsVisits(props: ReportsVisitsProps) {
   const t = useTranslations('reports.visits');
   const locale = useLocale();

@@ -5,7 +5,6 @@ type GlobalErrorProps = {
   reset: () => void;
 };
 
-/** Last resort when the root layout itself fails: plain markup, no styles or translations, so both languages. */
 export default function GlobalError(props: GlobalErrorProps) {
   return (
     <html lang="id">

@@ -15,7 +15,6 @@ type InventoryPurchasesProps = Awaited<ReturnType<typeof listPurchases>> & {
   month: Awaited<ReturnType<typeof getPurchaseMonth>>;
 };
 
-/** Every supplier invoice received; each one added batches (with purchase price) to stock. */
 export function InventoryPurchases(props: InventoryPurchasesProps) {
   const t = useTranslations('inventory');
   const locale = useLocale();

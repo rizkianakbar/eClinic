@@ -5,7 +5,6 @@ import { HomeClinicTodaySkeleton, HomeDeskSkeleton } from '@/features/home/home-
 import { getSession } from '@/lib/auth';
 import { todayInJakarta } from '@/lib/dates';
 
-/** Beranda while it loads: the real greeting (it needs only the session), then this role's desk in outline. */
 export default async function Loading() {
   const session = await getSession();
 

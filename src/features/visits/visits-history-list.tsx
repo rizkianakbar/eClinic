@@ -17,23 +17,16 @@ type Visit = History['visits'][number];
 type VisitsHistoryListProps = History & {
   page: number;
   today: string;
-  /** Clinical roles see the primary diagnosis. */
   clinical: boolean;
-  /** Search params to keep in the page links. */
   params: Record<string, string>;
 };
 
-/** The station colour of a visit's status; cancelled visits are grey. */
 function tone(status: Visit['status']) {
   if (status === 'cancelled') return { soft: 'bg-muted', text: 'text-muted-foreground' };
 
   return STATION_COLORS[status === 'registered' ? 'waiting' : status];
 }
 
-/**
- * Who came for treatment, newest first, grouped by day: queue number in the colour of where the visit
- * stands, the patient, poli and doctor, the primary diagnosis (clinical roles) and the status.
- */
 export function VisitsHistoryList(props: VisitsHistoryListProps) {
   const t = useTranslations();
   const locale = useLocale();
@@ -63,7 +56,6 @@ export function VisitsHistoryList(props: VisitsHistoryListProps) {
       </p>
 
       {[...days].map(([day, visits]) => {
-        // Today and yesterday are named; older days are just the date.
         const recent = daysBetween(day, props.today) <= 1;
 
         return (

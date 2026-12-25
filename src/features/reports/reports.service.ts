@@ -54,7 +54,6 @@ export async function getProfitLoss(supabase: SupabaseClient, range: DateRange) 
   return rows[0] ?? { revenue: 0, medicine_cost: 0, expenses: 0, profit: 0 };
 }
 
-/** Today at a glance for the owner. */
 export async function getOwnerDashboard(supabase: SupabaseClient, today: string) {
   const [revenue, visits, alerts] = await Promise.all([
     supabase.rpc('report_revenue_daily', { p_from: today, p_to: today }),
@@ -90,14 +89,11 @@ export async function getTopDiseases(supabase: SupabaseClient, range: DateRange)
   return unwrapRows(await supabase.rpc('report_top_diseases', args(range)), 'report_top_diseases');
 }
 
-// Excel export --------------------------------------------------------------------
-
 type Column = { header: string; key: string; width: number; kind?: 'rupiah' | 'number' | 'text' };
 type Sheet = { name: string; columns: Column[]; rows: Record<string, string | number | null>[] };
 
 const RUPIAH_FORMAT = '"Rp" #,##0';
 
-/** One workbook per report; numbers stay numbers (rupiah formatted) so they can be summed in Excel. */
 export async function buildReportWorkbook(supabase: SupabaseClient, report: ExportReport, range: DateRange) {
   const sheets = await reportSheets(supabase, report, range);
   const workbook = new ExcelJS.Workbook();

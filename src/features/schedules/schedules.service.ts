@@ -17,7 +17,6 @@ export async function listSchedules(supabase: SupabaseClient) {
   return data;
 }
 
-/** Active doctors who can be scheduled. */
 export async function listDoctors(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('profiles')
@@ -31,7 +30,6 @@ export async function listDoctors(supabase: SupabaseClient) {
   return data;
 }
 
-/** One row per selected day, in a single insert: all days are saved or none. */
 export async function createSchedules(
   supabase: SupabaseClient,
   clinicId: string,

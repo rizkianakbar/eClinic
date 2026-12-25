@@ -13,7 +13,6 @@ function cellText(value: ExcelJS.CellValue): string {
   return '';
 }
 
-/** Rows of the first sheet (xlsx) or the CSV (comma or semicolon, as Indonesian Excel saves it), as text. */
 export async function readSpreadsheet(file: File): Promise<string[][]> {
   const buffer = Buffer.from(await file.arrayBuffer());
   const workbook = new ExcelJS.Workbook();

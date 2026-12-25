@@ -7,7 +7,6 @@ import { availableFromBatches, type DispenseValues, pharmacyErrorMessage, type S
 const VISIT_SELECT =
   'id, status, queue_no, payer_type, visit_date, updated_at, patient:patients(full_name, mrn, birth_date, sex), poli:polis(name), doctor:profiles!visits_doctor_id_fkey(full_name)';
 
-/** Visits waiting at the pharmacy, oldest first. */
 export async function listPharmacyQueue(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('visits')
@@ -20,7 +19,6 @@ export async function listPharmacyQueue(supabase: SupabaseClient) {
   return data;
 }
 
-/** Today's dispensed prescriptions, newest first (for reprinting labels). */
 export async function listDispensedToday(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('dispensations')
@@ -44,7 +42,6 @@ export async function getPharmacyVisit(supabase: SupabaseClient, visitId: string
   return data;
 }
 
-/** Usable batches (unexpired, in stock) of these medicines, earliest expiry first. */
 export async function listUsableBatches(supabase: SupabaseClient, medicineIds: string[]): Promise<StockBatch[]> {
   if (medicineIds.length === 0) return [];
 
@@ -61,12 +58,10 @@ export async function listUsableBatches(supabase: SupabaseClient, medicineIds: s
   return data;
 }
 
-/** Usable stock (unexpired batches) per medicine. */
 export async function availableStock(supabase: SupabaseClient, medicineIds: string[]) {
   return availableFromBatches(await listUsableBatches(supabase, medicineIds));
 }
 
-/** What was given (per batch) and not given, keyed by prescription item. */
 export async function getDispensation(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('dispensations')
@@ -87,7 +82,6 @@ export async function getClinicName(supabase: SupabaseClient) {
   return data;
 }
 
-/** Atomic in the database: FEFO stock deduction, dispense records, visit -> cashier. */
 export async function dispense(
   supabase: SupabaseClient,
   visitId: string,

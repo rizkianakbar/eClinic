@@ -14,7 +14,6 @@ type DropdownMenuContentProps = MenuPrimitive.Popup.Props & {
   sideOffset?: number;
 };
 
-/** Grows from its trigger (origin-aware), 150ms ease-out; instant when opened by keyboard is fine. */
 function DropdownMenuContent({
   className,
   align = 'end',

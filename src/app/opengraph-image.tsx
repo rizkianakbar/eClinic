@@ -2,12 +2,10 @@ import { ImageResponse } from 'next/og';
 import { getTranslations } from 'next-intl/server';
 import { JOURNEY } from '@/features/visits/visits.constants';
 
-// Link previews (WhatsApp, Slack, X) of any page. Same look as the login hero; Bahasa, like printouts.
 export const alt = 'eClinic';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// The journey colours of the login hero (--line-* tokens), on the dark green canvas.
 const STATION_DOTS = ['#d4952b', '#3a7bd5', '#7a5bd1', '#22936f', '#8fa29d'];
 
 export default async function OpengraphImage() {

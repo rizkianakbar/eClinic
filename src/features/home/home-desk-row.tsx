@@ -5,18 +5,14 @@ import { cn } from '@/lib/utils';
 type HomeDeskRowProps = {
   href: string;
   number: number;
-  /** Station tone for the number tile, e.g. "bg-status-cashier-soft text-status-cashier". */
   tone: string;
   name: string;
   bpjs?: boolean;
   meta: ReactNode;
-  /** Right side: amount, timer, call to action. */
   aside?: ReactNode;
-  /** The first row is the one to serve now. */
   first?: boolean;
 };
 
-/** One patient waiting for this person: number, who, context, and the way in. */
 export function HomeDeskRow(props: HomeDeskRowProps) {
   return (
     <li className="border-b last:border-0">

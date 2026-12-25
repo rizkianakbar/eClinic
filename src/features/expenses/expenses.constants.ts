@@ -24,7 +24,6 @@ export type ExpenseCategoryKey =
 
 type ExpenseStyle = { key: ExpenseCategoryKey | null; icon: LucideIcon; tone: string; bar: string };
 
-/** One look (and message key) per suggested category; anything else falls back to a neutral receipt. */
 const EXPENSE_CATEGORY_STYLE: Record<string, ExpenseStyle> = {
   Gaji: { key: 'salary', icon: UsersIcon, tone: 'bg-status-exam-soft text-status-exam', bar: 'bg-line-exam' },
   Listrik: {

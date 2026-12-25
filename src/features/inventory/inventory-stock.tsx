@@ -89,7 +89,6 @@ export function InventoryStock(props: InventoryStockProps) {
                     <Link href={`/inventory/medicines/${item.medicineId}`} className="font-medium hover:underline">
                       {item.name}
                     </Link>
-                    {/* Phones: the nearest expiry folds under the name; the stock bar keeps its room. */}
                     <span
                       className={cn(
                         'block text-[0.8125rem] sm:hidden',
@@ -150,7 +149,6 @@ type StockLevelProps = {
   level: ReturnType<typeof stockLevel>;
 };
 
-/** Quantity against the minimum: the bar fills to three times the minimum; the tick marks the minimum. */
 function StockLevel(props: StockLevelProps) {
   const t = useTranslations('inventory');
   const scale = Math.max(props.min * 3, props.qty, 1);
@@ -175,7 +173,6 @@ function StockLevel(props: StockLevelProps) {
           aria-hidden
         />
       </span>
-      {/* "Aman" stays quiet so the rows that need action are the ones that stand out. */}
       <span className="hidden w-18 shrink-0 sm:block">
         <span
           className={cn(

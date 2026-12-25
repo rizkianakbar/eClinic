@@ -12,7 +12,6 @@ import { createClient } from '@/lib/supabase/server';
 
 export const generateMetadata = pageTitle('nav.companyOverview');
 
-/** Two weeks, as the owner's Beranda. */
 const TREND_DAYS = 14;
 
 export default async function CompanyOverviewPage() {

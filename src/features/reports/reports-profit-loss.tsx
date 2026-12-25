@@ -12,7 +12,6 @@ type ReportsProfitLossProps = {
 
 type Line = { label: string; note: string; value: number; kind: 'income' | 'cost' | 'result' };
 
-/** The income statement, top to bottom: what came in, what it cost, what is left. */
 export function ReportsProfitLoss(props: ReportsProfitLossProps) {
   const t = useTranslations('reports.pl');
   const statement = profitLossStatement(props.profitLoss);

@@ -5,7 +5,6 @@ import { getSession } from '@/lib/auth';
 import { todayInJakarta } from '@/lib/dates';
 import { createClient } from '@/lib/supabase/server';
 
-/** GET /api/export/<report>?from=&to= -> .xlsx. Owner only (the report functions check it again). */
 export async function GET(request: NextRequest, context: RouteContext<'/api/export/[report]'>) {
   const session = await getSession();
 

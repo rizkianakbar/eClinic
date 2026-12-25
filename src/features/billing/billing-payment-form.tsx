@@ -22,7 +22,6 @@ type BillingPaymentFormProps = {
 
 const METHOD_ICONS = { cash: BanknoteIcon, qris: QrCodeIcon, transfer: LandmarkIcon } as const;
 
-/** Total, method, money in, change out: the cashier's whole job on one panel. */
 export function BillingPaymentForm(props: BillingPaymentFormProps) {
   const t = useTranslations('billing.pay');
   const tm = useTranslations('paymentMethod');

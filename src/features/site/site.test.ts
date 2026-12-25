@@ -9,7 +9,6 @@ describe('nextBoard (hero queue board)', () => {
     for (let tick = 0; tick < 500; tick += 1) {
       const next = nextBoard(patients, tick);
 
-      // One move per tick, never backwards.
       const moved = next.patients.filter((patient) => {
         const before = patients.find((item) => item.no === patient.no);
 
@@ -21,7 +20,6 @@ describe('nextBoard (hero queue board)', () => {
         expect(patient.station).toBe((patients.find((item) => item.no === patient.no)?.station ?? -1) + 1);
       }
 
-      // One doctor, a short "Pulang" list, unique tickets.
       expect(next.patients.filter((patient) => patient.station === 1).length).toBeLessThanOrEqual(1);
       expect(next.patients.filter((patient) => patient.station === BOARD_DONE).length).toBeLessThanOrEqual(2);
       expect(new Set(next.patients.map((patient) => patient.no)).size).toBe(next.patients.length);
@@ -30,7 +28,6 @@ describe('nextBoard (hero queue board)', () => {
       patients = next.patients;
     }
 
-    // Patients keep flowing: the board never stalls.
     expect(served).toBeGreaterThan(50);
   });
 });
@@ -46,7 +43,6 @@ describe('the visitor on the board', () => {
     }
 
     expect(path.slice(0, 8)).toEqual([1, 1, 2, 2, 3, 3, 4, 4]);
-    // Arrived home, and still on the board.
     expect(path.at(-1)).toBe(BOARD_DONE);
   });
 

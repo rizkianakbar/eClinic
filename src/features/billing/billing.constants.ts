@@ -1,4 +1,3 @@
-/** Bahasa labels for Excel import templates and exports (they stay in Bahasa); screens use messages. */
 export const SERVICE_TYPE_LABELS = {
   consultation: 'Konsultasi',
   procedure: 'Tindakan',
@@ -18,5 +17,4 @@ export const PAYMENT_METHOD_LABELS = {
   transfer: 'Transfer',
 } as const;
 
-/** Cashier pages: cashier plus management. */
 export const CASHIER_ROLES = ['cashier', 'admin', 'owner'] as const;

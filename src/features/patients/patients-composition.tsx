@@ -12,7 +12,6 @@ type PatientsCompositionProps = {
 
 const percent = (part: number, total: number) => (total > 0 ? Math.round((part / total) * 100) : 0);
 
-/** Who the clinic's patients are, whose birthday it is, and who is new. */
 export function PatientsComposition(props: PatientsCompositionProps) {
   const { stats } = props;
   const t = useTranslations();
@@ -125,7 +124,6 @@ type SplitProps = {
   right: Part;
 };
 
-/** Two parts of a whole as one bar, with counts and shares under it. */
 function Split(props: SplitProps) {
   const total = props.left.value + props.right.value;
   const leftShare = percent(props.left.value, total);

@@ -52,7 +52,6 @@ export function InventoryMedicines(props: InventoryMedicinesProps) {
               <TableRow key={medicine.id} className={medicine.is_active ? undefined : 'text-muted-foreground'}>
                 <TableCell>
                   <span className="font-medium">{medicine.name}</span>
-                  {/* Phones and small tablets: the details fold into one line under the name. */}
                   <span className="tabular block text-[0.8125rem] text-muted-foreground md:hidden">
                     {formatRupiah(medicine.price)} / {medicine.unit} ·{' '}
                     {t('medicines.minShort', { min: medicine.min_stock })}

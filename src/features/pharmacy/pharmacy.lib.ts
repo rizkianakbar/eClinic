@@ -31,7 +31,6 @@ export const dispenseSchema = z
 export type DispenseInput = z.input<typeof dispenseSchema>;
 export type DispenseValues = z.output<typeof dispenseSchema>;
 
-/** What the action receives (the form's output), re-validated on the server. */
 export const dispensePayloadSchema = z.object({
   not_given: z.array(
     z.object({
@@ -43,11 +42,7 @@ export const dispensePayloadSchema = z.object({
 
 type PlannedItem = { id: string; medicineId: string; qty: number };
 
-/**
- * Walks the items in prescription order, taking from each medicine's available
- * (unexpired) stock, and returns the ids of items that cannot be covered, the
- * same order the database dispenses in. Used to pre-tick "not given".
- */
+/** Same order the database dispenses in. */
 export function shortItems(items: readonly PlannedItem[], available: ReadonlyMap<string, number>) {
   const left = new Map(available);
   const short = new Set<string>();
@@ -62,10 +57,8 @@ export function shortItems(items: readonly PlannedItem[], available: ReadonlyMap
   return short;
 }
 
-/** Guard keys from dispense_prescription(); the two stock ones name the medicine (`details`). */
 const PHARMACY_ERRORS = new Set(['insufficient_stock', 'not_given_reason_required', 'not_at_pharmacy', 'not_allowed']);
 
-/** Maps a dispensing error to a message key (with the medicine's name when the database gives it). */
 export function pharmacyErrorMessage(error: { code?: string; message?: string; details?: string }) {
   if (error.code === 'P0001' && error.message && PHARMACY_ERRORS.has(error.message)) {
     return error.details
@@ -76,8 +69,6 @@ export function pharmacyErrorMessage(error: { code?: string; message?: string; d
   return 'pharmacy.errors.failed';
 }
 
-/** Label lines for the drug labels: one per regular item, one per racikan. */
-/** `id` is the prescription item (or racikan) the label is for. */
 export type DrugLabel = { id: string; title: string; amount: string; signa: string };
 
 type LabelSource = {
@@ -85,7 +76,6 @@ type LabelSource = {
   compounds: { id: string; form: string; quantity: number; signa: string; ingredients: { id: string }[] }[];
 };
 
-/** Labels for what was actually given: each given regular item, and each racikan with a given ingredient. */
 export function buildDrugLabels(prescription: LabelSource, givenItemIds: ReadonlySet<string>): DrugLabel[] {
   const regular = prescription.items
     .filter((item) => givenItemIds.has(item.id))
@@ -116,7 +106,6 @@ type PrescriptionItem = {
   medicine: { id: string; name: string; unit: string; price?: number } | null;
 };
 
-/** A usable batch (unexpired, in stock). */
 export type StockBatch = {
   id: string;
   medicine_id: string;
@@ -128,11 +117,7 @@ export type StockBatch = {
 
 export type BatchPick = { batchNo: string; expiry: string; qty: number };
 
-/**
- * Which batches each item will be taken from: earliest expiry first, items in
- * the database's dispensing order, ties by batch age: the same walk `dispense_prescription` does.
- * An item the stock cannot cover gets no picks (it is shown as short).
- */
+/** Same walk as `dispense_prescription`: earliest expiry first, ties by batch age. */
 export function planFefo(
   items: readonly { id: string; medicineId: string; qty: number }[],
   batches: readonly StockBatch[],
@@ -180,7 +165,6 @@ export function planFefo(
   return plan;
 }
 
-/** The racikan an ingredient line belongs to: the screen words its title ("Racikan puyer"). */
 export type LineCompound = { id: string; form: string; quantity: number; signa: string };
 
 type PrescriptionForLines = {
@@ -188,11 +172,6 @@ type PrescriptionForLines = {
   compounds: { id: string; form: string; quantity: number; signa: string; ingredients: PrescriptionItem[] }[];
 };
 
-/**
- * Display lines (regular items, then each racikan's ingredients) with stock and a
- * shortage flag. Shortage is computed in the database's dispensing order
- * (created_at, id), so the pre-ticks match what the dispense would do.
- */
 export function toDispenseLines(
   prescription: PrescriptionForLines,
   available: ReadonlyMap<string, number>,
@@ -206,7 +185,6 @@ export function toDispenseLines(
 
   const line = (item: PrescriptionItem, compound: LineCompound | null) => ({
     id: item.id,
-    /** The racikan an ingredient belongs to (its id groups the lines), or null for a regular item. */
     group: compound?.id ?? null,
     compound,
     name: item.medicine?.name ?? '',
@@ -229,7 +207,6 @@ export function toDispenseLines(
   ];
 }
 
-/** Stock per medicine from its usable batches. */
 export function availableFromBatches(batches: readonly StockBatch[]) {
   const available = new Map<string, number>();
 

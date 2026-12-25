@@ -17,10 +17,6 @@ import { DEMO_URL } from './site-chrome';
 import { SiteHeroVisual } from './site-hero-visual';
 import { SiteJourneyBoard } from './site-journey-board';
 
-/**
- * The marketing home page. It sells the product by showing it: a live queue board, then one visit through the
- * five stations with the real screen of each (captured from the demo clinic), then who may see what.
- */
 export function SiteLanding() {
   return (
     <>
@@ -66,13 +62,10 @@ function Ctas() {
   );
 }
 
-// Hero -----------------------------------------------------------------------------------------
-
 function Hero() {
   const t = useTranslations('site.hero');
 
   return (
-    // overflow-x-clip: the product shot bleeds past the right edge without ever widening the page.
     <section className="relative isolate overflow-x-clip px-4 pt-14 pb-20 sm:px-6 sm:pt-16 sm:pb-28">
       <div
         aria-hidden
@@ -104,8 +97,6 @@ function Hero() {
   );
 }
 
-// One visit, five desks ------------------------------------------------------------------------------
-
 const SCREENS: Record<JourneyStatus, StaticImageData> = {
   waiting: queueShot,
   in_exam: examShot,
@@ -136,7 +127,6 @@ type StationProps = {
   last: boolean;
 };
 
-/** One desk of the visit: its place on the journey line, what happens there, and the real screen. */
 function Station(props: StationProps) {
   const t = useTranslations();
   const color = STATION_COLORS[props.status];
@@ -145,7 +135,6 @@ function Station(props: StationProps) {
 
   return (
     <li className="relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-5 pb-16 last:pb-0 sm:gap-x-8 lg:grid-cols-[1.25rem_minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12 lg:pb-24">
-      {/* The journey line: each station's colour runs down to the next station, as on the visit pages. */}
       <span aria-hidden className="relative row-span-2 flex justify-center lg:row-span-1">
         <span className={cn('relative z-10 mt-1 size-3.5 rounded-full ring-4 ring-card', color.line)} />
         {!props.last && (
@@ -167,7 +156,6 @@ function Station(props: StationProps) {
 
       <figure className={cn('col-start-2 lg:col-start-3', phone && 'flex justify-center lg:justify-start')}>
         {phone ? (
-          // A phone: the dark bezel is padding around the screen, so it never covers the screenshot.
           <div className="w-72 rounded-[2.5rem] bg-foreground p-2.5 shadow-[0_24px_48px_-24px_rgb(15_47_40/0.45)]">
             <Image
               src={SCREENS[props.status]}
@@ -189,9 +177,6 @@ function Station(props: StationProps) {
   );
 }
 
-// One company, many branches ------------------------------------------------------------------
-
-/** Sample branches for the diagram (fictional), each with its own queue right now. */
 const SAMPLE_BRANCHES = [
   { name: 'Cabang Depok', counts: { waiting: 4, in_exam: 1, to_pharmacy: 2, to_cashier: 1, done: 18 } },
   { name: 'Cabang Bogor', counts: { waiting: 2, in_exam: 1, to_pharmacy: 0, to_cashier: 1, done: 9 } },
@@ -208,7 +193,6 @@ function Branches() {
       <div className="mx-auto flex max-w-6xl flex-col gap-14">
         <SectionHeading title={t('site.branches.title')} lead={t('site.branches.lead')} />
 
-        {/* The company above its branches, as the owner sees it in the app. */}
         <div aria-hidden className="flex flex-col items-center">
           <div className="flex items-center gap-3 rounded-xl bg-foreground px-5 py-3.5 text-background shadow-[0_16px_32px_-20px_rgb(15_47_40/0.6)]">
             <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-[0.6875rem] font-semibold text-primary-foreground">
@@ -281,8 +265,6 @@ function BranchList(props: { title: string; items: string[] }) {
   );
 }
 
-// Who sees what ------------------------------------------------------------------------------------
-
 function Access() {
   const t = useTranslations();
 
@@ -337,8 +319,6 @@ function Access() {
   );
 }
 
-// Data -----------------------------------------------------------------------------------------
-
 const DATA_ITEMS = ['export', 'backup', 'audit', 'idle', 'integrations', 'browser'] as const;
 
 function Data() {
@@ -360,8 +340,6 @@ function Data() {
     </section>
   );
 }
-
-// FAQ --------------------------------------------------------------------------------------------
 
 const FAQ = ['setup', 'branches', 'migrate', 'offline', 'domain'] as const;
 
@@ -398,8 +376,6 @@ function Question(props: { question: string; children: ReactNode }) {
     </details>
   );
 }
-
-// Close ----------------------------------------------------------------------------------------
 
 function Closing() {
   const t = useTranslations('site.closing');

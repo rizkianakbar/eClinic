@@ -11,7 +11,6 @@ type ReportsBarChartProps = {
 
 const formatters = new Map<AppLocale, { short: Intl.DateTimeFormat; weekday: Intl.DateTimeFormat }>();
 
-/** Axis and tooltip date formats, built once per language. */
 function chartDates(locale: AppLocale) {
   let entry = formatters.get(locale);
 
@@ -27,14 +26,12 @@ function chartDates(locale: AppLocale) {
   return entry;
 }
 
-/** Daily bars over the report period, with gridline values and a tooltip per bar. */
 export function ReportsBarChart(props: ReportsBarChartProps) {
   const locale = useLocale();
   const { short, weekday } = chartDates(locale);
   const peak = Math.max(1, ...props.series.map((entry) => entry.value));
   const format = (value: number) => (props.unit === 'rupiah' ? formatRupiahCompact(value, locale) : String(value));
   const full = (value: number) => (props.unit === 'rupiah' ? formatRupiah(value) : String(value));
-  // Label at most ~10 days along the axis so they never crowd.
   const every = Math.max(1, Math.ceil(props.series.length / 10));
   const dayName = props.series.length <= 7;
 
@@ -91,7 +88,6 @@ export function ReportsBarChart(props: ReportsBarChartProps) {
             key={entry.day}
             className={cn(
               'min-w-0 flex-1 overflow-visible whitespace-nowrap',
-              // Phones: half as many labels.
               index % (every * 2) !== 0 && 'max-sm:invisible',
             )}>
             {index % every === 0

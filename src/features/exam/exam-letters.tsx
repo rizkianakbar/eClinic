@@ -30,7 +30,6 @@ type ExamLettersProps = {
   letters: Awaited<ReturnType<typeof listLetters>>;
   canIssue: boolean;
   today: string;
-  /** Prefill for a referral: S/O from the SOAP note and the prescription. */
   referralDefaults: { clinical_summary: string; therapy: string };
 };
 

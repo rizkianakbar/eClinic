@@ -28,7 +28,6 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        // Transitions (not keyframes): they hold the faded-out state until unmount, so no flash on close.
         'fixed inset-0 isolate z-50 bg-[#0b1714]/30 backdrop-blur-[2px] transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:opacity-0 data-ending-style:opacity-0',
         className,
       )}
@@ -37,11 +36,6 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   );
 }
 
-/*
- * "dialog": centred, for quick confirmations.
- * "drawer": slides in from the right for create/edit forms; the page stays in
- * view, the footer stays pinned while the fields scroll.
- */
 function DialogContent({
   className,
   children,

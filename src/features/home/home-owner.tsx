@@ -17,13 +17,11 @@ type HomeOwnerProps = {
   dashboard: Awaited<ReturnType<typeof getOwnerDashboard>>;
   unpaid: Awaited<ReturnType<typeof listCashierDesk>>;
   lowStock: Awaited<ReturnType<typeof listLowStock>>;
-  /** Last 14 days, oldest first; the last entry is today. */
   revenue: { day: string; value: number }[];
   patients: { day: string; value: number }[];
   now: number;
 };
 
-/** The owner's day: money and patients against the last two weeks, where patients are now, what is stuck. */
 export function HomeOwner(props: HomeOwnerProps) {
   const { dashboard } = props;
   const t = useTranslations();

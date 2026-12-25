@@ -18,7 +18,6 @@ type VisitsRegisterSheetProps = {
   now: string;
 };
 
-/** Register today's visit from the patient's page, in a drawer. */
 export function VisitsRegisterSheet(props: VisitsRegisterSheetProps) {
   const t = useTranslations('visits.register');
   const [open, setOpen] = useState(false);

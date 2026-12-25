@@ -7,7 +7,6 @@ import { parseTextSize, TEXT_SIZE_STORAGE_KEY, TEXT_SIZES, type TextSize } from 
 
 const CHANGE_EVENT = 'eClinic:text-size-change';
 
-// The <html data-text-size> attribute (set before paint) is the source of truth.
 const readTextSize = (): TextSize => parseTextSize(document.documentElement.dataset.textSize);
 
 function subscribe(onChange: () => void) {
@@ -29,7 +28,6 @@ function applyTextSize(size: TextSize) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-/** Per-computer text size (shared PCs: each workstation keeps its own). */
 export function AppShellTextSize() {
   const t = useTranslations('shell.textSize');
   const size = useSyncExternalStore(subscribe, readTextSize, () => 'normal' as const);

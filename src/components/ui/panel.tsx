@@ -5,20 +5,15 @@ import { cn } from '@/lib/utils';
 
 type PanelProps = {
   title: string;
-  /** A count next to the title. */
   count?: number;
-  /** A small colour dot before the title (a journey station). */
   dot?: string;
-  /** "See all" style link on the right. */
   link?: { href: string; label: string };
   action?: ReactNode;
-  /** Draw the body as a framed list ("list") or leave it bare ("bare"). */
   variant?: 'list' | 'bare';
   className?: string;
   children: ReactNode;
 };
 
-/** A titled block. Every section in the app uses this header, so they all read the same. */
 export function Panel(props: PanelProps) {
   return (
     <section className={cn('flex min-w-0 flex-col gap-2.5', props.className)}>
@@ -59,7 +54,6 @@ type PanelEmptyProps = {
   description?: string;
 };
 
-/** Empty body of a list panel: calm, one line of what happens next. */
 export function PanelEmpty(props: PanelEmptyProps) {
   return (
     <div className="flex flex-col items-center gap-1 px-6 py-10 text-center">

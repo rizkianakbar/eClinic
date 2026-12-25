@@ -23,7 +23,6 @@ type ExamProceduresProps = {
   editable: boolean;
 };
 
-/** Procedures done during the visit; billed at the price when added. */
 export function ExamProcedures(props: ExamProceduresProps) {
   const t = useTranslations('exam.procedures');
   const remove = useActionMutation(removeProcedureAction);

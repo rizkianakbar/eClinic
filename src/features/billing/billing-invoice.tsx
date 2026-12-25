@@ -47,7 +47,6 @@ const GROUP_ICONS: Record<string, ReactNode> = {
   other: <ReceiptTextIcon />,
 };
 
-/** Left: the bill, by visit stage. Right: take the payment (draft) or the paid record. */
 export function BillingInvoice(props: BillingInvoiceProps) {
   const t = useTranslations('billing');
   const tc = useTranslations('common');
@@ -187,7 +186,6 @@ type PaidCardProps = {
   canVoid: boolean;
 };
 
-/** The result, unmistakable: paid, how much, how, by whom; then print. */
 function PaidCard(props: PaidCardProps) {
   const t = useTranslations('billing');
   const tm = useTranslations('paymentMethod');
@@ -264,7 +262,6 @@ type AddServiceProps = {
   services: BillingInvoiceProps['services'];
 };
 
-/** Extra services (e.g. administration); the only lines the cashier can remove. */
 function AddService(props: AddServiceProps) {
   const t = useTranslations('billing');
   const tc = useTranslations('common');

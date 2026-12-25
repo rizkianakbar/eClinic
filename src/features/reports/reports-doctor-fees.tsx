@@ -13,7 +13,6 @@ type ReportsDoctorFeesProps = {
   fees: Awaited<ReturnType<typeof getDoctorFees>>;
 };
 
-/** Jasa medis per doctor/nurse from the fee stored on each paid invoice line (umum and BPJS). */
 export function ReportsDoctorFees(props: ReportsDoctorFeesProps) {
   const t = useTranslations();
 

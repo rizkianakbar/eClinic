@@ -13,7 +13,6 @@ type SettingsActivityFiltersProps = {
   staff: { id: string; full_name: string }[];
 };
 
-/** Narrow the log by data, person and action. Applies on change; the date range stays. */
 export function SettingsActivityFilters(props: SettingsActivityFiltersProps) {
   const t = useTranslations();
   const router = useRouter();

@@ -7,7 +7,6 @@ import { LOCALES } from '@/i18n/locales';
 import { useActionMutation } from '@/lib/query';
 import { setSiteLocaleAction } from './site.actions';
 
-/** ID / EN for visitors. The chosen option fills at once; the page re-renders in that language when saved. */
 export function SiteLocaleSwitch() {
   const t = useTranslations('site');
   const locale = useLocale();

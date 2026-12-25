@@ -2,7 +2,6 @@ import 'server-only';
 import type { SupabaseClient } from '@/lib/supabase/server';
 import type { BranchFacts, CompanyFacts } from './onboarding.lib';
 
-/** The shared catalogue (company-wide reads: works on the company pages too). */
 export async function getCompanyFacts(supabase: SupabaseClient): Promise<CompanyFacts> {
   const [polis, medicines] = await Promise.all([
     supabase
@@ -20,7 +19,6 @@ export async function getCompanyFacts(supabase: SupabaseClient): Promise<Company
   return { pricedPolis: polis.count ?? 0, medicines: medicines.count ?? 0 };
 }
 
-/** The branch I am working at (profiles and schedules are branch-scoped by RLS). Counts only, in parallel. */
 export async function getBranchFacts(supabase: SupabaseClient, clinicId: string): Promise<BranchFacts> {
   const [clinic, staff, schedules] = await Promise.all([
     supabase.from('clinics').select('address, phone').eq('id', clinicId).maybeSingle(),

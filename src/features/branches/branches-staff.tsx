@@ -12,20 +12,13 @@ type StaffRow = { id: string; full_name: string; role: Role; clinic_ids: string[
 
 type BranchesStaffProps = {
   staff: StaffRow[];
-  /** Columns: the branches I can see (owner: all; admin: their own). */
   branches: Branch[];
-  /** Admin: only their own branch's column can change. Owner: every column. */
   editableIds: string[];
 };
 
-/**
- * Who works where: staff down, branches across, a checkbox per cell. Owners work everywhere (fixed). A staff
- * member always keeps at least one branch (the database refuses the last one).
- */
 export function BranchesStaff(props: BranchesStaffProps) {
   const t = useTranslations();
   const save = useActionMutation(setBranchAssignmentAction);
-  // The tick moves at once; it springs back if the database refuses.
   const [pending, setPending] = useState<Record<string, boolean>>({});
 
   return (

@@ -33,7 +33,6 @@ type PrescriptionsCompoundDialogProps = {
   visitId: string;
 };
 
-/** Racikan: ingredients with total amounts, divided into N puyer/kapsul. */
 export function PrescriptionsCompoundDialog(props: PrescriptionsCompoundDialogProps) {
   const [open, setOpen] = useState(false);
   const t = useTranslations();

@@ -19,10 +19,6 @@ import {
 const JADE = 'FF17735C';
 const DATA_SHEET = 'Data';
 
-/**
- * Every saved row of the kind (RLS keeps it to the clinic), paged past the 1000-row cap. Only the columns
- * the import compares and writes back (plus id; services also need type, to leave packages out).
- */
 async function listExisting(supabase: SupabaseClient, kind: ImportKind) {
   const columns = ['id', ...IMPORT_CONFIG[kind].columns.map((column) => column.key)].join(', ');
 
@@ -33,12 +29,6 @@ async function listExisting(supabase: SupabaseClient, kind: ImportKind) {
   return rows as unknown as Record<string, unknown>[];
 }
 
-/**
- * The template: a "Data" sheet with the headers (required ones marked "*",
- * dropdowns for fixed choices) and a "Petunjuk" sheet explaining each column
- * with an example. With `filled`, the Data sheet holds the clinic's current
- * rows, so prices can be edited in bulk and imported back.
- */
 export async function buildImportTemplate(supabase: SupabaseClient, kind: ImportKind, filled: boolean) {
   const config = IMPORT_CONFIG[kind];
   const workbook = new ExcelJS.Workbook();
@@ -74,7 +64,6 @@ export async function buildImportTemplate(supabase: SupabaseClient, kind: Import
     for (const row of existing) data.addRow(config.toCells(row));
   }
 
-  // Dropdowns and number checks on the filled rows plus 500 empty ones.
   const lastRow = data.rowCount + 500;
 
   config.columns.forEach((column, index) => {
@@ -177,7 +166,6 @@ function status(row: ParsedImportRow, existing: Map<string, Record<string, unkno
   return sameAsSaved(row.values, saved) ? 'same' : 'update';
 }
 
-/** Reads the file and labels every row as new, an update of an existing name, or invalid (with reasons). */
 export async function previewImport(
   supabase: SupabaseClient,
   kind: ImportKind,
@@ -204,11 +192,7 @@ export async function previewImport(
 
 const CHUNK = 500;
 
-/**
- * Saves the valid rows of the file (parsed again here, never trusted from the
- * browser). New names are inserted; existing names are updated by id when
- * `updateExisting`, otherwise left alone. Nothing is deleted or deactivated.
- */
+/** The file is parsed again here: rows are never trusted from the browser. */
 export async function commitImport(
   supabase: SupabaseClient,
   kind: ImportKind,

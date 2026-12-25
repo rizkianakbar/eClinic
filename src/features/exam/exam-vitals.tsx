@@ -7,11 +7,9 @@ import type { listVitals } from './exam.service';
 
 type ExamVitalsProps = {
   vitals: Awaited<ReturnType<typeof listVitals>>;
-  /** "rail": two columns for the side panel. */
   layout?: 'row' | 'rail';
 };
 
-/** The latest reading as a row of figures, out-of-range ones marked; earlier readings as text. */
 export function ExamVitals(props: ExamVitalsProps) {
   const t = useTranslations('exam.vitals');
   const locale = useLocale();

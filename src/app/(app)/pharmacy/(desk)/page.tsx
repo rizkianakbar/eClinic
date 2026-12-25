@@ -40,7 +40,6 @@ export default async function PharmacyPage() {
           </span>
         }
       />
-      {/* Date.now() here is the server render time for the wait timers (first paint; they tick on the client). */}
       <HomePharmacy waiting={waiting} lowStock={lowStock} dispensed={dispensed} alerts={alerts} now={Date.now()} />
     </>
   );

@@ -11,7 +11,6 @@ const fail = (error: { code?: string; message?: string }): ActionResult<never> =
   error: examErrorMessage(error),
 });
 
-/** Regular items and racikan of a visit's prescription (empty when none yet). */
 export async function getPrescription(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('prescriptions')
@@ -34,7 +33,6 @@ export async function getPrescription(supabase: SupabaseClient, visitId: string)
   };
 }
 
-/** The visit's prescription id, created on first use. */
 async function ensurePrescription(supabase: SupabaseClient, visitId: string) {
   const { data: existing, error } = await supabase
     .from('prescriptions')
@@ -64,7 +62,6 @@ export async function addPrescriptionItem(supabase: SupabaseClient, visitId: str
   return error ? fail(error) : ok;
 }
 
-/** Creates the racikan, then its ingredients; removes the racikan again if an ingredient is refused. */
 export async function addCompound(supabase: SupabaseClient, visitId: string, values: CompoundValues) {
   const prescription = await ensurePrescription(supabase, visitId);
 
@@ -107,10 +104,6 @@ export async function removeCompound(supabase: SupabaseClient, compoundId: strin
   return error ? fail(error) : ok;
 }
 
-/**
- * Records (or with null, withdraws) the doctor's decision that this visit needs no medicine. The database
- * allows it only for the visit's own doctor during the exam, and signing requires it when nothing is prescribed.
- */
 export async function setNoMedicine(supabase: SupabaseClient, visitId: string, reason: string | null) {
   const { data, error } = await supabase
     .from('visits')

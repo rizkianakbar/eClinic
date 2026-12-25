@@ -2,8 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import { JOURNEY } from '@/features/visits/visits.constants';
 import { clinicUrl, DEMO_SLUG, siteUrl } from '@/lib/tenant';
 
-// /llms.txt (llmstxt.org): a plain summary of the product for AI assistants and answer engines. Built from the same
-// messages as the landing, so it never claims more than the page does.
 export const dynamic = 'force-static';
 
 export async function GET() {

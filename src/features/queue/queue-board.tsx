@@ -45,7 +45,6 @@ type QueueBoardProps = {
 
 type Scope = 'mine' | 'all';
 
-/** Today's queue as the walk through the clinic: waiting room, then each station. */
 export function QueueBoard(props: QueueBoardProps) {
   const { actor, visitDate } = props;
   const t = useTranslations();
@@ -152,11 +151,9 @@ type DoctorRoomProps = {
   visits: QueueVisit[];
   actor: Actor;
   visitDate: string;
-  /** Latest vitals per visit, shown under the patient in the room (the doctor's desk passes them). */
   vitals?: Map<string, VitalsReading>;
 };
 
-/** The doctor's one next move, big: continue, start, or call the next number. */
 export function DoctorRoom(props: DoctorRoomProps) {
   const t = useTranslations('queue');
   const tj = useTranslations('journey');
@@ -333,7 +330,6 @@ function Lane(props: LaneProps) {
           {props.count}
         </span>
       </h2>
-      {/* Each column scrolls on its own, so a long list never pushes the others off screen. */}
       <div className="flex max-h-[calc(100dvh-15rem)] min-h-24 flex-col gap-2 overflow-y-auto overscroll-contain p-2">
         {props.children}
       </div>
@@ -345,7 +341,6 @@ type LaneEmptyProps = {
   children: ReactNode;
 };
 
-/** A quiet placeholder that keeps the lane's shape, so an empty station still reads as a place. */
 function LaneEmpty(props: LaneEmptyProps) {
   return (
     <p className="flex min-h-20 items-center justify-center rounded-lg border border-dashed border-black/10 px-4 py-5 text-center text-[0.8125rem] text-muted-foreground">

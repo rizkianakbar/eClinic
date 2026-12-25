@@ -6,14 +6,12 @@ import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { PatientSearch } from '@/features/patients/patients-search';
 
-/** True when the key press is meant for a text field, not a shortcut. */
 function isTyping(target: EventTarget | null) {
   const element = target as HTMLElement | null;
 
   return Boolean(element?.closest('input, textarea, select, [contenteditable=true]'));
 }
 
-/** "Cari pasien" from anywhere: ⌘K / Ctrl+K, or "/" when not typing. */
 export function AppShellSearch() {
   const t = useTranslations('shell.search');
   const [open, setOpen] = useState(false);

@@ -2,12 +2,10 @@ import type { ReactNode } from 'react';
 
 type ReportsSectionProps = {
   title: string;
-  /** Short context on the right of the heading. */
   aside?: ReactNode;
   children: ReactNode;
 };
 
-/** A titled card inside a report. */
 export function ReportsSection(props: ReportsSectionProps) {
   return (
     <section className="flex min-w-0 flex-col gap-2.5">

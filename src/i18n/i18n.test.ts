@@ -2,14 +2,12 @@ import { describe, expect, it } from 'vitest';
 import en from '../../messages/en.json';
 import id from '../../messages/id.json';
 
-/** Every leaf key ("a.b.c") of a messages object. */
 function keys(messages: object, prefix = ''): string[] {
   return Object.entries(messages).flatMap(([key, value]) =>
     typeof value === 'object' && value !== null ? keys(value, `${prefix}${key}.`) : [`${prefix}${key}`],
   );
 }
 
-/** The arguments and tags of a message: "{name}", "{count, plural, …}", "<b>" (plural branch text is not one). */
 function slots(message: string) {
   return [...message.matchAll(/\{(\w+)(?=[,}])|<(\w+)>/g)].map((match) => match[1] ?? `<${match[2]}>`).sort();
 }

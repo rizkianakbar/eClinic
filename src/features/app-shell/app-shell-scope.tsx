@@ -19,25 +19,17 @@ import { cn } from '@/lib/utils';
 
 type AppShellScopeProps = {
   organizationName: string;
-  /** The branch being worked at; null on the company pages (no branch in scope). */
   current: Branch | null;
   branches: Branch[];
   isOwner: boolean;
-  /** The organization has several open branches: the branch is always named. */
   multiBranch: boolean;
 };
 
-/**
- * Vercel's scope breadcrumb: `Company / Branch ⇅`. The company leads to its overview (owner); the branch opens a
- * switcher with every branch I work at, and for the owner the company overview and "open a branch". A one-branch
- * staff member just sees their clinic's name, as before.
- */
 export function AppShellScope(props: AppShellScopeProps) {
   const t = useTranslations('shell.scope');
   const choose = useSwitchBranch();
   const switchable = props.branches.length > 1 || props.isOwner;
 
-  // One branch, no company to manage: the clinic's name, nothing to pick.
   if (!switchable && !props.multiBranch) {
     return (
       <span className="max-w-44 truncate text-sm font-semibold" title={props.current?.name}>
@@ -138,7 +130,6 @@ export function AppShellScope(props: AppShellScopeProps) {
   );
 }
 
-/** A branch's initials on a small tile (Vercel's project avatar); jade for the branch I am in. */
 function BranchBadge(props: { name: string; active: boolean; small?: boolean }) {
   const letters = props.name
     .replace(/^(klinik|cabang)\s+/i, '')
@@ -161,7 +152,6 @@ function BranchBadge(props: { name: string; active: boolean; small?: boolean }) 
   );
 }
 
-/** The thin diagonal separator from Vercel's breadcrumb. */
 export function Slash() {
   return (
     <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-input" aria-hidden fill="none" stroke="currentColor">

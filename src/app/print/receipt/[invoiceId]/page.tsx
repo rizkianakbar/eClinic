@@ -12,7 +12,6 @@ import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = { title: 'Kuitansi' };
 
-/** 58 mm thermal receipt for a paid invoice. */
 export default async function ReceiptPage(props: PageProps<'/print/receipt/[invoiceId]'>) {
   await requireRole(...CASHIER_ROLES);
 

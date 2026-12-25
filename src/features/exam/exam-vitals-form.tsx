@@ -11,7 +11,6 @@ import { useActionMutation } from '@/lib/query';
 import { addVitalsAction } from './exam.actions';
 import { type VitalsInput, type VitalsValues, vitalsSchema } from './exam.lib';
 
-/** Fields (labels: exam.vitals.field.<name>); 'perMinute' is worded per language. */
 const FIELDS = [
   { name: 'systolic', unit: 'mmHg' },
   { name: 'diastolic', unit: 'mmHg' },

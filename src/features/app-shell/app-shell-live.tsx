@@ -13,9 +13,7 @@ import { myStationVisits, newArrivals, ROLE_STATION } from './app-shell.lib';
 type Live = {
   role: Role;
   counts: ReturnType<typeof journeyCounts>;
-  /** Patients waiting at the signed-in user's own station, oldest first. */
   mine: QueueVisit[];
-  /** Where each of `mine` is opened. */
   hrefFor: (visit: QueueVisit) => string;
 };
 
@@ -36,11 +34,6 @@ type AppShellLiveProviderProps = {
   children: ReactNode;
 };
 
-/**
- * Today's visits, live (one Realtime subscription for the whole shell).
- * Tells the user the moment someone arrives at their station: a toast with a
- * way in, and a count in the browser tab title for when the window is behind.
- */
 export function AppShellLiveProvider(props: AppShellLiveProviderProps) {
   const t = useTranslations('shell');
   const router = useRouter();
@@ -91,7 +84,6 @@ export function AppShellLiveProvider(props: AppShellLiveProviderProps) {
   );
 }
 
-/** The live queue when inside a branch; null in the company scope (no branch, no queue). */
 export function useAppShellLiveOptional() {
   return use(LiveContext);
 }

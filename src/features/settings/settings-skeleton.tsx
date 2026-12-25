@@ -9,18 +9,14 @@ import { weekdayKey } from '@/features/schedules/schedules.constants';
 import { cn } from '@/lib/utils';
 
 type MasterListSkeletonProps = {
-  /** Left of the actions: the page's one-line explanation, or its search box. */
   intro: ReactNode;
-  /** "Tambah …" label of the create button. */
   create: string;
-  /** Master data that can be imported from Excel shows "Impor Excel" first. */
   importable?: boolean;
   columns: Parameters<typeof TableSkeleton>[0]['columns'];
   rows?: number;
   lines?: 1 | 2;
 };
 
-/** A master-data list (polis, services, medicines, suppliers): intro, actions, and the table. */
 export function SettingsMasterListSkeleton(props: MasterListSkeletonProps) {
   const t = useTranslations('settings');
 
@@ -42,7 +38,6 @@ export function SettingsMasterListSkeleton(props: MasterListSkeletonProps) {
   );
 }
 
-/** Staf: heading, the count line, the button, and the people. */
 export function SettingsStaffSkeleton() {
   const t = useTranslations('settings');
 
@@ -70,11 +65,9 @@ export function SettingsStaffSkeleton() {
 }
 
 type SettingsSchedulesSkeletonProps = {
-  /** ISO weekday of today (1 = Monday), highlighted as in the real board. */
   today: number;
 };
 
-/** Jadwal dokter: heading, summary, filter and the week board with every day's column. */
 export function SettingsSchedulesSkeleton(props: SettingsSchedulesSkeletonProps) {
   const t = useTranslations('schedules');
 
@@ -103,8 +96,7 @@ export function SettingsSchedulesSkeleton(props: SettingsSchedulesSkeletonProps)
             return (
               <li
                 key={day}
-                // The real board scrolls today's column to the middle (centerDay); start the outline there too:
-                // seven 16.5rem columns with 0.75rem gaps, clamped to the scrollable range.
+                // Seven 16.5rem columns with 0.75rem gaps, centred like the real board.
                 style={
                   day === 1
                     ? {
@@ -181,7 +173,6 @@ function SectionSkeleton(props: SectionSkeletonProps) {
   );
 }
 
-/** Profil klinik: the three sections with their real titles and fields, and the letterhead preview. */
 export function SettingsClinicSkeleton() {
   const t = useTranslations('settings.clinic');
   const tc = useTranslations('common');
@@ -224,7 +215,6 @@ export function SettingsClinicSkeleton() {
   );
 }
 
-/** Log aktivitas: heading, the period and filters, then a day of entries. */
 export function SettingsActivitySkeleton() {
   const t = useTranslations('settings.activity');
 

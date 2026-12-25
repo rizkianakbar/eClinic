@@ -4,7 +4,6 @@ import { queryKeys } from '@/lib/query-keys';
 import { checkSlugAction, signUpAction, siteSignInAction } from './tenants.actions';
 import type { SignupValues, SiteLoginValues } from './tenants.lib';
 
-/** Availability of the subdomain being typed, checked once typing pauses. */
 export function useSlugAvailability(slug: string) {
   const debounced = useDebouncedValue(slug.trim().toLowerCase(), 350);
 
@@ -19,10 +18,6 @@ export function useSlugAvailability(slug: string) {
   return { ...query, settled: debounced === slug.trim().toLowerCase() };
 }
 
-/**
- * Signup and root-domain sign-in end on another host (the clinic's subdomain), so success is a full page
- * navigation to the handoff link, not a router push. The button stays busy until the new page loads.
- */
 function useHandoffMutation<TValues>(action: (values: TValues) => Promise<ActionResult<{ url: string }>>) {
   return useMutation({
     mutationFn: async (values: TValues) => unwrap(await action(values)),
@@ -30,7 +25,6 @@ function useHandoffMutation<TValues>(action: (values: TValues) => Promise<Action
   });
 }
 
-/** `trap`: the honeypot and when the form appeared (see looksAutomated). */
 export function useSignUp(trap: () => { website: string; startedAt: number }) {
   return useHandoffMutation<SignupValues>((values) => signUpAction(values, trap()));
 }

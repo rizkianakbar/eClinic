@@ -11,11 +11,9 @@ import { ExpensesVoidDialog } from './expenses-void-dialog';
 
 type ExpensesProps = {
   expenses: Awaited<ReturnType<typeof listExpenses>>;
-  /** Print view: no actions. */
   readOnly?: boolean;
 };
 
-/** Entries grouped by day, each day with its subtotal; cancelled entries stay visible, struck through. */
 export function Expenses(props: ExpensesProps) {
   const t = useTranslations('expenses');
   const locale = useLocale();
@@ -80,7 +78,6 @@ export function Expenses(props: ExpensesProps) {
                       )}
                     </span>
                   </span>
-                  {/* Phones: the amount sits over its action, so the description keeps the width. */}
                   <span className="flex shrink-0 flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-3">
                     <span
                       className={cn(

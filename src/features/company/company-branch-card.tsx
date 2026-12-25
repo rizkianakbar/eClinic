@@ -15,14 +15,9 @@ type CompanyBranchCardProps = {
   counts: Record<JourneyStatus, number>;
   revenue: number;
   bpjs: number;
-  /** Last days of revenue, oldest first; today last. */
   series: { day: string; revenue: number; patients: number }[];
 };
 
-/**
- * One branch at a glance (Vercel's project card): where its patients are now on the journey line, today's money
- * and patients, two weeks of revenue. The whole card opens the branch.
- */
 export function CompanyBranchCard(props: CompanyBranchCardProps) {
   const t = useTranslations();
   const open = useSwitchBranch();
@@ -57,7 +52,6 @@ export function CompanyBranchCard(props: CompanyBranchCardProps) {
         )}
       </div>
 
-      {/* The journey line of this branch now: each station's share of today's patients, in its colour. */}
       <div className="flex flex-col gap-2 px-4">
         <div className="flex h-2 overflow-hidden rounded-full bg-muted">
           {JOURNEY.map((station) => (

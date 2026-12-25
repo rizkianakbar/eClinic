@@ -6,7 +6,6 @@ import { Skeleton, SkeletonButton, SkeletonLine } from '@/components/ui/skeleton
 import { ReportsSection } from './reports-section';
 import { REPORTS } from './reports-tabs';
 
-/** The period filter (ReportsRangeFilter): presets and dates drawn as they will be, the current period unknown. */
 export function ReportsRangeFilterSkeleton() {
   const t = useTranslations('reports.range');
 
@@ -27,7 +26,6 @@ export function ReportsRangeFilterSkeleton() {
   );
 }
 
-/** The report menu: every report with its real label and question; which one is open comes with the page. */
 export function ReportsTabsSkeleton() {
   const t = useTranslations('reports.tabs');
 
@@ -56,11 +54,9 @@ export function ReportsTabsSkeleton() {
 }
 
 type ReportsKpisSkeletonProps = {
-  /** The real labels of the headline numbers. */
   labels: string[];
 };
 
-/** ReportsKpis' strip: real labels, numbers loading. */
 export function ReportsKpisSkeleton(props: ReportsKpisSkeletonProps) {
   return (
     <div className="grid grid-cols-1 divide-y rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)] sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] sm:divide-x sm:divide-y-0">
@@ -84,7 +80,6 @@ export function ReportsKpisSkeleton(props: ReportsKpisSkeletonProps) {
   );
 }
 
-/** A daily bar chart section (ReportsBarChart) while it loads: the frame and the axis, bars in grey. */
 export function ReportsChartSkeleton(props: { title: string }) {
   return (
     <ReportsSection title={props.title}>
@@ -106,7 +101,6 @@ export function ReportsChartSkeleton(props: { title: string }) {
   );
 }
 
-/** A report's body while it loads (the revenue report's shape: numbers, chart, two breakdowns). */
 export function ReportBodySkeleton() {
   const t = useTranslations('reports');
 

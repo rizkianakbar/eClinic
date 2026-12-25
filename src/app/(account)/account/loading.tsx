@@ -2,7 +2,6 @@ import { AuthAccount } from '@/features/auth/auth-account';
 import { COMPANY_IDLE_MINUTES } from '@/features/company/company-shell';
 import { getSessionState } from '@/lib/auth';
 
-/** Akun saya is mostly the session: the real page, with only the profile details still loading. */
 export default async function Loading() {
   const state = await getSessionState();
 

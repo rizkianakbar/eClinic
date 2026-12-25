@@ -41,7 +41,6 @@ const GROUPS = [
   },
 ] as const;
 
-/** Side menu on wide screens, a scrolling strip on phones. */
 export function SettingsTabs() {
   const t = useTranslations('settings.tabs');
   const pathname = usePathname();

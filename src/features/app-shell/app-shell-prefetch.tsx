@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
-/** How long the pointer must rest on a link before it counts as intent (the instant.page heuristic). */
 const HOVER_DELAY_MS = 65;
 /** Matches `staleTimes.static` in next.config: a warmed page is reused for this long. */
 const FRESH_MS = 30_000;
@@ -24,12 +23,7 @@ function internalHref(target: EventTarget | null) {
   return href;
 }
 
-/**
- * SPA-speed navigation: when the user shows intent on any in-app link (pointer
- * rests on it, keyboard focus, or touch), the whole page, data included, is
- * fetched ahead, so the click renders from memory. Links in the viewport are
- * not prefetched in full: that would render every tab on every page load.
- */
+/** Links in the viewport are not prefetched in full: that would render every tab on every page load. */
 export function AppShellPrefetch() {
   const router = useRouter();
 

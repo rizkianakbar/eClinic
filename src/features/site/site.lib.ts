@@ -1,17 +1,13 @@
 import { JOURNEY } from '@/features/visits/visits.constants';
 
-// Hero queue board (SiteJourneyBoard): a pure simulation, so it is testable and renders the same on the server.
-
 export type BoardPatient = {
   no: number;
   name: string;
   station: number;
   bpjs: boolean;
-  /** The visitor, after "Coba: daftarkan pasien": they move every other tick so each caption can be read. */
   you?: boolean;
 };
 
-/** Sample patients (fictional). The board starts mid-morning so every station has someone. */
 const NAMES = [
   'Siti R.',
   'Budi S.',
@@ -38,11 +34,9 @@ export const BOARD_START: BoardPatient[] = [
 ];
 
 export const BOARD_DONE = JOURNEY.length - 1;
-/** How many patients stay visible under "Pulang" before they leave the board. */
 const DONE_SHOWN = 2;
 export const BOARD_TICK_MS = 1900;
 
-/** The visitor joins the queue as a patient of their own ("Anda"), replacing an earlier visit of theirs. */
 export function addVisitor(patients: BoardPatient[], name: string): BoardPatient[] {
   const others = patients.filter((patient) => !patient.you);
   const no = Math.max(0, ...others.map((patient) => patient.no)) + 1;
@@ -50,10 +44,6 @@ export function addVisitor(patients: BoardPatient[], name: string): BoardPatient
   return [...others, { no, name, station: 0, bpjs: false, you: true }];
 }
 
-/**
- * One step of a calm clinic morning: one patient moves to the next station; now and then someone new arrives. While
- * the visitor is on their way, they take every other step, so the board shows their visit at reading pace.
- */
 export function nextBoard(patients: BoardPatient[], tick: number) {
   const board = patients.map((patient) => ({ ...patient }));
   const visitor = board.find((patient) => patient.you && patient.station < BOARD_DONE);
@@ -63,12 +53,10 @@ export function nextBoard(patients: BoardPatient[], tick: number) {
     visitor.station += 1;
     if (visitor.station === BOARD_DONE) served = 1;
   } else {
-    // One move per tick; the station tried first rotates (cashier, pharmacy, exam, waiting room) so the flow is even.
     const order = [0, 1, 2, 3].map((offset) => 3 - ((tick + offset) % 4));
 
     for (const station of order) {
       const next = station + 1;
-      // One doctor: the exam room holds one patient at a time.
       if (next === 1 && board.some((patient) => patient.station === 1)) continue;
 
       const mover = board
@@ -89,14 +77,13 @@ export function nextBoard(patients: BoardPatient[], tick: number) {
     board.push({ no, name: NAMES[no % NAMES.length], station: 0, bpjs: no % 3 === 0 });
   }
 
-  // "Pulang" keeps the latest few; the visitor stays until they register again.
   const done = board.filter((patient) => patient.station === BOARD_DONE && !patient.you).sort((a, b) => b.no - a.no);
   const leaving = new Set(done.slice(DONE_SHOWN).map((patient) => patient.no));
 
   return { patients: board.filter((patient) => !leaving.has(patient.no)), served };
 }
 
-// "Who sees what" table. Mirrors the RLS policies and requireRole() checks; keep the two in step.
+// Mirrors the RLS policies and requireRole() checks; keep them in step.
 
 export const ACCESS_ROLES = ['front_desk', 'nurse', 'doctor', 'pharmacist', 'cashier', 'admin', 'owner'] as const;
 

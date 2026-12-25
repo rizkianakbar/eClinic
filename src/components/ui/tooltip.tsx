@@ -4,10 +4,6 @@ import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Wrap a group of tooltips: the first one waits a moment (no flicker while the pointer passes by), the next ones
- * in the group open at once and without animation while one is still showing.
- */
 function TooltipProvider(props: { children: ReactNode }) {
   return (
     <TooltipPrimitive.Provider delay={0} closeDelay={0}>
@@ -17,14 +13,12 @@ function TooltipProvider(props: { children: ReactNode }) {
 }
 
 type TooltipProps = {
-  /** The element that shows the tooltip (rendered as is, so a span stays a span inside a link). */
   trigger: TooltipPrimitive.Trigger.Props['render'];
   content: ReactNode;
   side?: TooltipPrimitive.Positioner.Props['side'];
   className?: string;
 };
 
-/** A small dark label that grows from its trigger: 125ms ease-out, instant for the next one in a group. */
 function Tooltip(props: TooltipProps) {
   return (
     <TooltipPrimitive.Root>

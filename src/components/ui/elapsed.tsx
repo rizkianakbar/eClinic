@@ -6,9 +6,7 @@ import { useSyncExternalStore } from 'react';
 import { cn } from '@/lib/utils';
 
 type ElapsedProps = {
-  /** When the wait started (ISO). */
   since: string;
-  /** Server render time, so the first paint matches. */
   now: number;
   className?: string;
 };
@@ -21,7 +19,6 @@ function subscribe(onChange: () => void) {
 
 const minutesBetween = (from: string, to: number) => Math.max(0, Math.floor((to - new Date(from).getTime()) / 60_000));
 
-/** "12 mnt" (en: "12 min"), ticking; amber from 10 minutes, red from 20. */
 export function Elapsed(props: ElapsedProps) {
   const now = useSyncExternalStore(
     subscribe,

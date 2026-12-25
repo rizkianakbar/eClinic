@@ -28,11 +28,9 @@ const EMPTY: PatientInput = {
 };
 
 type PatientFormProps = ({ mode: 'create' } | { mode: 'edit'; patientId: string; defaultValues: PatientInput }) & {
-  /** Called after a successful save (the drawer closes itself). */
   onSaved?: () => void;
 };
 
-/** Fields and footer; lives inside a drawer (`PatientsSheet`). */
 export function PatientForm(props: PatientFormProps) {
   const t = useTranslations();
   const message = useMessage();

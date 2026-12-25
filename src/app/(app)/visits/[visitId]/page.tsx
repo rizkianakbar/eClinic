@@ -16,10 +16,6 @@ import { createClient } from '@/lib/supabase/server';
 
 export const generateMetadata = pageTitle('visits.page.title');
 
-/**
- * A past or current visit. Doctors, nurses and the owner get the full medical
- * record (the exam page, read-only once signed); others see the visit's facts.
- */
 export default async function VisitPage(props: PageProps<'/visits/[visitId]'>) {
   const session = await requireRole(...PATIENT_VIEWER_ROLES);
   const { visitId } = await props.params;

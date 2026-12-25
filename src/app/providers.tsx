@@ -15,7 +15,6 @@ export function Providers(props: ProvidersProps) {
   const errorText = useRef<ErrorText>(message);
   const [queryClient] = useState(() => makeQueryClient(errorText));
 
-  // The toast reads the current language's text (it changes when someone switches language).
   useLayoutEffect(() => {
     errorText.current = message;
   });

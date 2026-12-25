@@ -8,17 +8,10 @@ import type { SetupStep } from './onboarding.lib';
 type OnboardingChecklistProps = {
   companyName: string;
   branchName: string;
-  /** Done once for the company (shared by every branch). */
   company: readonly SetupStep[];
-  /** Done at this branch. */
   branch: readonly SetupStep[];
 };
 
-/**
- * A branch's first job on Beranda: what to set up before its first patient. The company's part (the shared
- * catalogue) is done once, so a second branch finds it ticked; the branch's part is its own. One obvious next
- * action (the first open step); every step stays reachable. Renders nothing once all are done.
- */
 export function OnboardingChecklist(props: OnboardingChecklistProps) {
   const t = useTranslations('onboarding');
   const steps = [...props.company, ...props.branch];
@@ -86,7 +79,6 @@ type StepGroupProps = {
   hint?: string;
   steps: readonly SetupStep[];
   next: SetupStep;
-  /** Numbering continues across groups. */
   offset: number;
 };
 

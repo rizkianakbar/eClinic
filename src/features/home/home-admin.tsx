@@ -10,7 +10,6 @@ type HomeAdminProps = {
   activity: Awaited<ReturnType<typeof listAuditLogs>>['logs'];
 };
 
-/** Settings shortcuts; `key` names the label and hint under home.admin. */
 const SHORTCUTS = [
   { href: '/settings/staff', key: 'staff', icon: UsersIcon },
   { href: '/settings/schedules', key: 'schedules', icon: CalendarClockIcon },
@@ -20,7 +19,6 @@ const SHORTCUTS = [
   { href: '/settings/clinic', key: 'clinic', icon: SettingsIcon },
 ] as const;
 
-/** The admin's desk: what changed recently, and the settings they touch most. */
 export function HomeAdmin(props: HomeAdminProps) {
   const t = useTranslations();
   const locale = useLocale();
@@ -60,7 +58,6 @@ export function HomeAdmin(props: HomeAdminProps) {
   );
 }
 
-/** Admin's way into the master data: fixed links, so the loading screen shows them for real too. */
 export function HomeAdminShortcuts() {
   const t = useTranslations('home.admin');
 

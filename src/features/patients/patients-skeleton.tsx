@@ -7,7 +7,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { InventorySearchSkeleton } from '@/features/inventory/inventory-search';
 import { AGE_GROUPS } from './patients.lib';
 
-/** The three totals beside the Pasien title. */
 export function PatientsTotalsSkeleton() {
   const t = useTranslations('patients.totals');
 
@@ -23,7 +22,6 @@ export function PatientsTotalsSkeleton() {
   );
 }
 
-/** The patient table (PatientsList): filter, search, and rows of the real height. */
 export function PatientsListSkeleton() {
   const t = useTranslations();
 
@@ -82,7 +80,6 @@ export function PatientsListSkeleton() {
   );
 }
 
-/** The side panel (PatientsComposition): real section titles and labels, the figures loading. */
 export function PatientsCompositionSkeleton() {
   const t = useTranslations();
 
@@ -143,7 +140,6 @@ export function PatientsCompositionSkeleton() {
   );
 }
 
-/** Riwayat kunjungan's list (VisitsHistoryList): a day group of visit rows. */
 export function VisitHistorySkeleton() {
   return (
     <div className="flex flex-col gap-4">
@@ -174,7 +170,6 @@ export function VisitHistorySkeleton() {
   );
 }
 
-/** One patient's page: header, the profile card (real labels), and the visit timeline. */
 export function PatientDetailSkeleton() {
   const t = useTranslations('patients');
 

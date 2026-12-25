@@ -20,10 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/**
- * Sign-in on the marketing site (owners and staff who don't know their clinic's address): the landing's light
- * canvas and a centred card. A clinic's own login page is the staff one, with the dark journey panel.
- */
 export default async function SiteLoginPage() {
   const t = await getTranslations('tenants.login');
 

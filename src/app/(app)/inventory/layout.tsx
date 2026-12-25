@@ -24,7 +24,6 @@ export default async function InventoryLayout(props: LayoutProps<'/inventory'>) 
           <h1 className="text-[1.5rem] leading-tight font-semibold tracking-tight">{t('nav.inventory')}</h1>
           <p className="text-sm text-muted-foreground">{t('inventory.intro')}</p>
         </div>
-        {/* The summary reads every batch: it streams in beside the list instead of holding the page. */}
         <Suspense fallback={<InventorySummarySkeleton />}>
           <StockSummary />
         </Suspense>

@@ -17,12 +17,10 @@ import {
 
 type AdminClient = ReturnType<typeof createAdminClient>;
 
-/** Effectively permanent; lifted on reactivation. Kills refresh of existing sessions. */
+/** Effectively permanent; lifted on reactivation. */
 const DEACTIVATED_BAN = '876000h';
 
 const NOT_ALLOWED = 'settings.errors.cannotEdit';
-
-// Staff ----------------------------------------------------------------------
 
 export async function listStaff(supabase: SupabaseClient) {
   const { data, error } = await supabase
@@ -36,11 +34,7 @@ export async function listStaff(supabase: SupabaseClient) {
   return data;
 }
 
-/**
- * Creates the login with the admin API, then the profile with the user's client
- * so RLS decides whether this actor may add this role. Rolls back the login if
- * the profile is refused.
- */
+/** The profile goes through the user's client, so RLS decides whether this actor may add this role. */
 export async function createStaff(
   supabase: SupabaseClient,
   admin: AdminClient,
@@ -93,7 +87,6 @@ export async function updateStaff(
   return { ok: true, data: undefined };
 }
 
-/** Deactivation revokes access immediately (RLS helpers return null) and blocks session refresh. */
 export async function setStaffActive(
   supabase: SupabaseClient,
   admin: AdminClient,
@@ -136,7 +129,6 @@ export async function resetStaffPassword(
   staffId: string,
   password: string,
 ): Promise<ActionResult> {
-  // RLS limits this read to the actor's clinic.
   const { data: target } = await supabase.from('profiles').select('role').eq('id', staffId).maybeSingle();
 
   if (!target || (target.role === 'owner' && session.role !== 'owner')) return { ok: false, error: NOT_ALLOWED };
@@ -147,8 +139,6 @@ export async function resetStaffPassword(
 
   return { ok: true, data: undefined };
 }
-
-// Polis ----------------------------------------------------------------------
 
 const DUPLICATE_POLI = 'errors.duplicate.poli';
 
@@ -166,10 +156,6 @@ export async function listPolis(supabase: SupabaseClient, options: { activeOnly?
   return data;
 }
 
-/**
- * The consultation tariff a poli form asks for: an existing tariff, none, or a new one created right here
- * ("Konsultasi <poli>"), so a new owner sets up a poli and its fee in one step.
- */
 async function resolveConsultation(
   supabase: SupabaseClient,
   clinicId: string,
@@ -226,7 +212,6 @@ export async function updatePoli(
   return setPoli(supabase, poliId, poliRow(values, consultation.data));
 }
 
-/** A partial poli change (also the active toggle). */
 export async function setPoli(
   supabase: SupabaseClient,
   poliId: string,
@@ -245,7 +230,6 @@ export async function setPoli(
   return { ok: true, data: undefined };
 }
 
-/** Active consultation tariffs, for the poli's consultation fee. */
 export async function listConsultationServices(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('services')
@@ -259,11 +243,8 @@ export async function listConsultationServices(supabase: SupabaseClient) {
   return data;
 }
 
-// Clinic profile -------------------------------------------------------------------
-
 const LOGO_BUCKET = 'clinic-assets';
 
-/** The clinic's profile with a short-lived signed URL for the logo (private bucket). */
 export async function getClinicProfile(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('clinics')
@@ -296,7 +277,6 @@ export async function updateClinicProfile(
   return data ? { ok: true, data: undefined } : { ok: false, error: 'settings.errors.noProfileAccess' };
 }
 
-/** Replaces the logo at "<clinic_id>/logo" and stores its path. */
 export async function uploadClinicLogo(supabase: SupabaseClient, clinicId: string, file: File): Promise<ActionResult> {
   const path = `${clinicId}/logo`;
 
@@ -328,12 +308,6 @@ async function updateLogoPath(supabase: SupabaseClient, clinicId: string, path: 
   return { ok: true, data: undefined };
 }
 
-// Activity log -------------------------------------------------------------------
-
-/**
- * One page of the audit log (newest first) with actor names. Jakarta dates.
- * The date range keeps the count and offset on the (clinic_id, created_at) index.
- */
 export async function listAuditLogs(
   supabase: SupabaseClient,
   options: { range: DateRange; table: string | null; actor?: string | null; action?: string | null; page: number },
@@ -369,7 +343,6 @@ export async function listAuditLogs(
 
   return {
     total: count ?? 0,
-    // null: the system (no actor) or a person no longer listed; the screen words it.
     logs: data.map((row) => ({ ...row, actorName: row.actor_id ? (names.get(row.actor_id) ?? null) : null })),
   };
 }

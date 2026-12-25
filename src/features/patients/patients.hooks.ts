@@ -7,10 +7,7 @@ import { escapeLike, type PatientValues, parsePatientSearch } from './patients.l
 
 const SEARCH_LIMIT = 20;
 
-/**
- * Search-as-you-type, straight from the browser client (RLS limits rows to the
- * user's clinic). Server Actions run one at a time, too slow for keystrokes.
- */
+/** Browser client on purpose: Server Actions run one at a time, too slow for keystrokes. */
 export type SearchPatient = NonNullable<ReturnType<typeof usePatientSearch>['data']>[number];
 
 export function usePatientSearch(input: string) {

@@ -47,7 +47,6 @@ export default async function PatientPage(props: PageProps<'/patients/[patientId
     timeZone: 'UTC',
   });
 
-  // Visits at every branch; the primary diagnosis comes only for roles that may read it (the function decides).
   const [patient, sessions, visits] = await Promise.all([
     getPatient(supabase, patientId),
     canEdit ? listTodaySessions(supabase) : Promise.resolve([]),
@@ -57,7 +56,6 @@ export default async function PatientPage(props: PageProps<'/patients/[patientId
   if (!patient) notFound();
 
   const counted = visits.filter((visit) => visit.status !== 'cancelled');
-  // Today's visit at this branch (a visit today at another branch is that branch's queue).
   const todayVisit = counted.find((visit) => visit.visit_date === today && visit.here);
   const first = counted.at(-1);
 
@@ -134,7 +132,6 @@ export default async function PatientPage(props: PageProps<'/patients/[patientId
       </header>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)]">
-        {/* One profile card: the numbers first, then who the patient is. */}
         <aside className="flex flex-col gap-2.5 lg:sticky lg:top-20">
           <h2 className="text-sm font-semibold">{t('patients.detail.profile')}</h2>
           <div className="overflow-hidden rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)]">

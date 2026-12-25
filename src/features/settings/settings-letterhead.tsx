@@ -11,7 +11,6 @@ type SettingsLetterheadProps = {
   };
 };
 
-/** Clinic letterhead (kop surat) for printed letters and reports. */
 export function SettingsLetterhead(props: SettingsLetterheadProps) {
   const { clinic } = props;
   const contact = [clinic.phone && `Telp. ${clinic.phone}`, clinic.email].filter(Boolean).join(' · ');

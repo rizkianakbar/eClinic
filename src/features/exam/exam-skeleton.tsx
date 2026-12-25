@@ -20,7 +20,6 @@ import { ExamSection } from './exam-section';
 
 const VITALS = ['bp', 'pulse', 'temp', 'rr', 'spo2', 'weight', 'height', 'bmi'] as const;
 
-/** The checklist items (exam.check.<key>) and whether each is required. */
 const CHECKLIST = [
   ['soap', true],
   ['diagnosis', true],
@@ -30,7 +29,6 @@ const CHECKLIST = [
   ['sign', true],
 ] as const;
 
-/** The exam page while it loads: patient card, the five sections with their real titles, and the side rail. */
 export function ExamSkeleton() {
   const t = useTranslations();
 
@@ -164,7 +162,6 @@ export function ExamSkeleton() {
   );
 }
 
-/** The previous-visits timeline in the rail (ExamHistory), while it streams in. */
 export function ExamHistorySkeleton() {
   return (
     <ol className="relative flex flex-col gap-5 border-l pl-5">

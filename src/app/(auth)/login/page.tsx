@@ -26,11 +26,9 @@ export default async function LoginPage(props: PageProps<'/login'>) {
   const admin = createAdminClient();
   const clinic = tenant.kind === 'clinic' ? await getOrganizationBySlug(admin, tenant.slug) : null;
 
-  // A subdomain no organization has claimed.
   if (!clinic) notFound();
 
   const testAccounts = await listTestAccounts(admin, clinic.id, clinic.slug);
-  // The demo clinic with its one-click accounts: the page invites a visitor to try a desk first.
   const demo = testAccounts.length > 0;
 
   const t = await getTranslations();
@@ -47,7 +45,6 @@ export default async function LoginPage(props: PageProps<'/login'>) {
 
         <div className="flex max-w-md flex-col gap-10">
           <p className="text-[2rem] leading-[1.15] font-semibold tracking-tight">{t('auth.login.tagline')}</p>
-          {/* The patient journey, the idea the whole app is built around. */}
           <ol className="grid grid-cols-5" aria-hidden>
             {JOURNEY.map((station, index) => (
               <li key={station.status} className="relative flex flex-col items-center gap-2.5 text-center">
@@ -102,7 +99,6 @@ export default async function LoginPage(props: PageProps<'/login'>) {
           {demo ? (
             <>
               <AuthDemoPicker accounts={testAccounts} />
-              {/* Staff of the demo still sign in with email; for a visitor it is the second choice. */}
               <details className="disclose group rounded-xl border bg-card">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
                   {t('auth.demo.withEmail')}

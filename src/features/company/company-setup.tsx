@@ -10,17 +10,10 @@ import { cn } from '@/lib/utils';
 
 type CompanySetupProps = {
   companyName: string;
-  /** The company's own steps (shared catalogue). */
   company: readonly SetupStep[];
-  /** Each open branch and its steps. */
   branches: { id: string; name: string; steps: readonly SetupStep[] }[];
 };
 
-/**
- * The company's setup at a glance: its own steps once, then every branch that is not ready yet. The catalogue is
- * edited inside a branch, so a company step opens the first branch at that settings page; a branch row opens the
- * branch, whose Beranda lists its own steps. Renders nothing once everything is ready.
- */
 export function CompanySetup(props: CompanySetupProps) {
   const t = useTranslations('onboarding');
   const all = [...props.company, ...props.branches.flatMap((branch) => branch.steps)];
@@ -131,7 +124,6 @@ export function CompanySetup(props: CompanySetupProps) {
   );
 }
 
-/** Enters a branch and opens `next` there (a full reload: the branch's live data starts fresh). */
 function OpenInBranch(props: { clinicId: string; next: string; label: string; primary: boolean }) {
   const open = useSwitchBranch(props.next);
   const busy = open.isPending || open.isSuccess;

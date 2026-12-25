@@ -3,19 +3,11 @@
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
-/** A route's loading.tsx (SkeletonPage with `route`): the page is not there yet while one is on screen. */
 const SKELETON = '[data-route-loading]';
 /** A click that never lands (cancelled, offline) must not leave the bar hanging. */
 const GIVE_UP_MS = 15_000;
 
-/**
- * Instant feedback for every in-app link: a thin jade bar runs along the top
- * the moment a link is clicked, and completes when the new page's content is
- * on screen (URL changed and the loading skeleton gone), not merely when the
- * URL changes.
- */
 export function AppShellNavProgress() {
-  // One run per click (keys the bar so it restarts), and whether its page has arrived.
   const [run, setRun] = useState<{ id: number; done: boolean } | null>(null);
 
   useEffect(() => {
@@ -54,7 +46,6 @@ export function AppShellNavProgress() {
         if (moved && !document.querySelector(SKELETON)) finish();
       };
 
-      // Watch the page only while a navigation is in flight.
       const observer = new MutationObserver(check);
 
       observer.observe(document.body, { childList: true, subtree: true });

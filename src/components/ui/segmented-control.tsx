@@ -12,7 +12,6 @@ type SegmentedControlProps<T extends string> = {
   className?: string;
 };
 
-/** A small set of mutually exclusive views (filters, modes): native radios, so arrow keys move between them. */
 export function SegmentedControl<T extends string>(props: SegmentedControlProps<T>) {
   const name = useId();
 

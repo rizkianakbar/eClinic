@@ -9,7 +9,6 @@ type Admin = ReturnType<typeof createAdminClient>;
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
-/** The organization a subdomain serves (public facts only: the login page shows its name). */
 export async function getOrganizationBySlug(admin: Admin, slug: string) {
   if (slugProblem(slug) === 'format') return null;
 
@@ -20,7 +19,7 @@ export async function getOrganizationBySlug(admin: Admin, slug: string) {
   return data;
 }
 
-/** Whether a subdomain can be claimed now (the unique index still decides a race at signup). */
+/** The unique index still decides a race at signup. */
 export async function checkSlug(admin: Admin, slug: string): Promise<SlugAvailability> {
   const problem = slugProblem(slug);
 
@@ -29,10 +28,7 @@ export async function checkSlug(admin: Admin, slug: string): Promise<SlugAvailab
   return (await getOrganizationBySlug(admin, slug)) ? { status: 'taken' } : { status: 'available' };
 }
 
-/**
- * A one-time link that signs the person in on their clinic's subdomain (see app/auth/handoff). Nothing is
- * emailed: `generateLink` only mints the token.
- */
+/** Nothing is emailed: `generateLink` only mints the token. */
 export async function createHandoffUrl(admin: Admin, email: string, slug: string) {
   const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email });
 
@@ -43,11 +39,7 @@ export async function createHandoffUrl(admin: Admin, email: string, slug: string
   return clinicUrl(slug, `/auth/handoff?${params}`);
 }
 
-/**
- * A clinic signs itself up: the owner's auth account, then the clinic and owner profile in one transaction
- * (create_clinic_tenant: organization, first branch, owner). If the second step fails the account is removed, so the email can be used again.
- * Returns the link that lands the owner on their new clinic, signed in.
- */
+/** If the clinic cannot be created the account is removed, so the email can be used again. */
 export async function signUpClinic(admin: Admin, values: SignupValues): Promise<Result<{ url: string }>> {
   if (slugProblem(values.slug)) return { ok: false, error: 'tenants.errors.slug.format' };
 
@@ -83,10 +75,6 @@ export async function signUpClinic(admin: Admin, values: SignupValues): Promise<
   return { ok: true, data: { url: await createHandoffUrl(admin, values.email, values.slug) } };
 }
 
-/**
- * Sign-in on the marketing domain: checks the password without keeping a session here, finds the person's
- * clinic, and returns the link that signs them in on its subdomain.
- */
 export async function signInToClinic(admin: Admin, values: SiteLoginValues): Promise<Result<{ url: string }>> {
   const auth = createClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

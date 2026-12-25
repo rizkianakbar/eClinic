@@ -9,7 +9,6 @@ type ExpensesCategoriesProps = {
   summary: ReturnType<typeof expenseSummary>;
 };
 
-/** Where the money went: categories ranked, with their share of the period's total. */
 export function ExpensesCategories(props: ExpensesCategoriesProps) {
   const t = useTranslations('expenses');
   const categoryLabel = useExpenseCategoryLabel();

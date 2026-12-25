@@ -7,7 +7,6 @@ import { type ChangePasswordValues, changePasswordErrorMessage } from './auth.li
 
 type Result = { ok: true; data: undefined } | { ok: false; error: string };
 
-/** Confirms the current password, then sets the new one for the signed-in user. */
 export async function changeOwnPassword(supabase: SupabaseClient, values: ChangePasswordValues): Promise<Result> {
   const { data: user } = await supabase.auth.getUser();
   const email = user.user?.email;
@@ -40,7 +39,6 @@ export async function changeOwnPassword(supabase: SupabaseClient, values: Change
   return { ok: true, data: undefined };
 }
 
-/** The signed-in user's own profile, for Akun saya. */
 export async function getOwnProfile(supabase: SupabaseClient, userId: string) {
   const { data, error } = await supabase
     .from('profiles')
@@ -53,16 +51,9 @@ export async function getOwnProfile(supabase: SupabaseClient, userId: string) {
   return data;
 }
 
-// Quick login for test accounts: the demo clinic only (demo.<root domain>) ---------------
-
-/** Test staff of the demo clinic, created by scripts/seed-test-data.ts. Never real accounts. */
 export const TEST_ACCOUNT_SUFFIX = '.uji@klinik.test';
 const TEST_ACCOUNT_PASSWORD = 'UjiKlinik#2026';
 
-/**
- * One-click test logins, only on the demo clinic's address: always in `next dev`; in a production build only
- * when `DEMO_LOGIN=true`.
- */
 export function devLoginEnabled(slug: string) {
   return slug === DEMO_SLUG && (process.env.NODE_ENV === 'development' || process.env.DEMO_LOGIN === 'true');
 }
@@ -74,7 +65,6 @@ export function demoLoginsLocked(slug: string) {
 
 const ROLE_ORDER: Role[] = ['owner', 'admin', 'front_desk', 'nurse', 'doctor', 'pharmacist', 'cashier'];
 
-/** Active test staff for the login page's quick buttons (no passwords leave the server). */
 export async function listTestAccounts(
   admin: ReturnType<typeof createAdminClient>,
   organizationId: string,
@@ -96,7 +86,6 @@ export async function listTestAccounts(
     .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || a.fullName.localeCompare(b.fullName));
 }
 
-/** The sign-in values for a test account, or null when quick login is off or for any other email. */
 export function testAccountCredentials(email: string, slug: string) {
   if (!devLoginEnabled(slug) || !email.endsWith(TEST_ACCOUNT_SUFFIX)) return null;
 

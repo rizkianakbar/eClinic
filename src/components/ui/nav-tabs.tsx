@@ -7,7 +7,6 @@ type NavTabsProps = {
   className?: string;
 };
 
-/** Sub-pages of one section, as links (each tab has its own URL). */
 export function NavTabs(props: NavTabsProps) {
   return (
     <nav aria-label={props.label} className={cn('flex gap-1 overflow-x-auto border-b scrollbar-none', props.className)}>

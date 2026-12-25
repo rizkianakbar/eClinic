@@ -64,7 +64,6 @@ export async function removeCompoundAction(compoundId: string): Promise<ActionRe
   return removeCompound(await createClient(), compoundId);
 }
 
-/** "Tidak perlu obat" with a reason, or null to withdraw it (the doctor decides to prescribe after all). */
 export async function setNoMedicineAction(visitId: string, input: NoMedicineInput | null): Promise<ActionResult> {
   await requireRole('doctor');
   if (!isId(visitId)) return NOT_FOUND;

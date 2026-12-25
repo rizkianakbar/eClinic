@@ -16,7 +16,6 @@ type PharmacyDispensedProps = {
   patientName: string;
 };
 
-/** After dispensing: who handed it over, the labels to print (previewed), and what came from which batch. */
 export function PharmacyDispensed(props: PharmacyDispensedProps) {
   const { dispensation } = props;
   const t = useTranslations();

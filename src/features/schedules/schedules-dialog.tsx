@@ -31,7 +31,7 @@ type Schedule = {
 
 type SchedulesDialogProps = { doctors: Option[]; polis: Option[] } & (
   | {
-      mode: 'create' /** Preselects this weekday; the trigger becomes a slim "add" row in that day's column. */;
+      mode: 'create';
       day?: number;
     }
   | { mode: 'edit'; schedule: Schedule }

@@ -2,7 +2,6 @@ import { z } from 'zod';
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-/** "08:00:00" (Postgres time) -> "08:00". */
 export function toHourMinute(time: string) {
   return time.slice(0, 5);
 }
@@ -13,10 +12,6 @@ const day = z.coerce
   .min(1, 'schedules.errors.pickDay')
   .max(7, 'schedules.errors.pickDay');
 
-/**
- * One form for create and edit. `days` creates one schedule row per day (a doctor
- * working Monday to Wednesday ticks three days); editing changes a single row.
- */
 export const scheduleSchema = z
   .object({
     doctor_id: z.uuid('schedules.errors.pickDoctor'),
@@ -47,14 +42,12 @@ export const scheduleSchema = z
 export type ScheduleInput = z.input<typeof scheduleSchema>;
 export type ScheduleValues = z.output<typeof scheduleSchema>;
 
-/** One doctor_schedules row per selected day. */
 export function toScheduleRows(values: ScheduleValues) {
   const { days, ...session } = values;
 
   return days.map((day_of_week) => ({ ...session, day_of_week }));
 }
 
-/** Maps a Postgres error on schedule writes to a message key. */
 export function scheduleErrorMessage(error: { code?: string }) {
   if (error.code === '23P01') {
     return 'schedules.errors.overlap';

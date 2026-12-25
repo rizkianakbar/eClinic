@@ -7,7 +7,6 @@ import type { SupabaseClient } from '@/lib/supabase/server';
 import type { VisitStatus } from './visits.constants';
 import { type CreateVisitValues, type PracticeSession, VISIT_HISTORY_PAGE_SIZE, visitErrorMessage } from './visits.lib';
 
-/** Queue number, date, poli, doctor and quota are decided by the database (visits_before_insert). */
 export async function createVisit(
   supabase: SupabaseClient,
   values: CreateVisitValues,
@@ -23,10 +22,6 @@ export async function createVisit(
   return { ok: true, data: { id: data.id, queueNo: data.queue_no } };
 }
 
-/**
- * Today's open practice sessions with how many places are taken. One round trip:
- * the non-cancelled visits of today are counted inside the same query.
- */
 export async function listTodaySessions(supabase: SupabaseClient): Promise<PracticeSession[]> {
   const today = todayInJakarta();
 
@@ -57,7 +52,6 @@ export async function listTodaySessions(supabase: SupabaseClient): Promise<Pract
     }));
 }
 
-/** A patient's visit at any branch of the organization (patient_visit_history). */
 export type PatientVisit = {
   id: string;
   visit_date: string;
@@ -67,19 +61,13 @@ export type PatientVisit = {
   created_at: string;
   cancel_reason: string | null;
   clinic: { id: string; name: string };
-  /** At the branch I am working at: only these open (the others' pages belong to their branch). */
   here: boolean;
   poli: { name: string } | null;
   doctor: { full_name: string } | null;
-  /** The primary diagnosis; null for roles that may not read diagnoses (front desk, cashier). */
   diagnosis: { code: string; name: string } | null;
 };
 
-/**
- * Riwayat kunjungan of one patient across every branch, newest first, with the primary diagnosis where the role
- * may read it. Through a checked function: the visit tables themselves stay per branch, so queues and worklists
- * never show another branch's patients.
- */
+/** Through a checked function: the visit tables themselves stay per branch. */
 export async function listPatientVisits(supabase: SupabaseClient, patientId: string) {
   const { data, error } = await supabase.rpc('patient_visit_history', { p_patient_id: patientId });
 
@@ -88,7 +76,6 @@ export async function listPatientVisits(supabase: SupabaseClient, patientId: str
   return (data ?? []) as unknown as PatientVisit[];
 }
 
-/** One visit with who, where and its timeline stamps (no clinical content). */
 export async function getVisit(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('visits')
@@ -103,11 +90,6 @@ export async function getVisit(supabase: SupabaseClient, visitId: string) {
   return data;
 }
 
-/**
- * Riwayat kunjungan: every visit in the period, newest first, with who, where, the primary diagnosis
- * (empty for roles that may not read diagnoses: RLS) and where the visit stands. One round trip; the date
- * range runs on (clinic_id, visit_date). Search matches the patient by name, MRN, NIK or BPJS number.
- */
 export async function listVisitHistory(
   supabase: SupabaseClient,
   options: { range: DateRange; query: string; page: number },

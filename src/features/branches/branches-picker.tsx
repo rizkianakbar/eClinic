@@ -8,11 +8,9 @@ import { useSwitchBranch } from './branches.hooks';
 
 type BranchesPickerProps = {
   branches: Branch[];
-  /** The branch already active (when switching), if any. */
   currentId: string | null;
 };
 
-/** One large choice per branch: the whole row is the button, the address tells look-alike names apart. */
 export function BranchesPicker(props: BranchesPickerProps) {
   const t = useTranslations('branches.picker');
   const choose = useSwitchBranch();

@@ -7,10 +7,7 @@ const rupiahFormatter = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
 });
 
-/**
- * Formats integer rupiah, e.g. 150000 -> "Rp 150.000". The space after "Rp" is non-breaking, so an
- * amount never splits across two lines in a narrow column (phones).
- */
+/** The space after "Rp" is non-breaking, so an amount never splits across lines. */
 export function formatRupiah(amount: number) {
   if (!Number.isSafeInteger(amount)) {
     throw new RangeError(`Rupiah amount must be a safe integer, got ${amount}`);
@@ -19,7 +16,6 @@ export function formatRupiah(amount: number) {
   return rupiahFormatter.format(amount).replace(/\s/g, '\u00a0');
 }
 
-/** Parses user input like "Rp 150.000" or "150000" into integer rupiah. Returns null when empty or invalid. */
 export function parseRupiah(input: string) {
   const digits = input.replace(/[^\d-]/g, '');
 
@@ -30,10 +26,6 @@ export function parseRupiah(input: string) {
   return Number.isSafeInteger(amount) ? amount : null;
 }
 
-/**
- * Zod field for a rupiah input: accepts "Rp 15.000", "15000" or an already-parsed
- * number (so actions can re-validate parsed form values); outputs integer rupiah.
- */
 export function rupiahField(options: { max?: number } = {}) {
   const max = options.max ?? 1_000_000_000;
 
@@ -48,7 +40,6 @@ export function rupiahField(options: { max?: number } = {}) {
 
 const compactFormatters = new Map<AppLocale, Intl.NumberFormat>();
 
-/** Short rupiah for chart axes: 650000 -> "Rp 650 rb", 1250000 -> "Rp 1,3 jt" (en: "Rp 650K", "Rp 1.3M"). */
 export function formatRupiahCompact(amount: number, locale: AppLocale = 'id') {
   let formatter = compactFormatters.get(locale);
 

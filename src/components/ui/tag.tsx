@@ -6,7 +6,6 @@ type TagProps = {
   children: ReactNode;
 };
 
-/** A quiet bordered label for facts next to a title (age, RM, poli). */
 export function Tag(props: TagProps) {
   return (
     <span

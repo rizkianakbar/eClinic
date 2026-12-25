@@ -24,7 +24,6 @@ type ExamAmendmentsProps = {
 
 const EMPTY: SoapInput = { subjective: '', objective: '', assessment: '', plan: '' };
 
-/** Signed corrections, shown in order; the original note never changes. */
 export function ExamAmendments(props: ExamAmendmentsProps) {
   const t = useTranslations();
   const locale = useLocale();

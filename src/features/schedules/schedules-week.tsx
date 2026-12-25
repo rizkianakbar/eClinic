@@ -18,23 +18,19 @@ type Option = { id: string; name: string };
 
 type SchedulesWeekProps = {
   schedules: Awaited<ReturnType<typeof listSchedules>>;
-  /** ISO weekday of today in Jakarta (1 = Monday). */
   today: number;
   doctors: Option[];
   polis: Option[];
 };
 
-/** One accent per doctor so a doctor's sessions are easy to follow across the week. */
 const DOCTOR_ACCENTS = ['#4f6bed', '#c2417a', '#b7791f', '#2b8ab8', '#7c5cc4', '#3d8b5e', '#c25b2f', '#5a6b7d'];
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
 
-/** Whether the week is scrolled to its start or end (disables the arrow buttons). */
 function edgesOf(el: HTMLElement) {
   return { start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 4 };
 }
 
-/** Scrolls the week so the given day's column sits in the middle. */
 function centerDay(el: HTMLElement, day: number, behavior: ScrollBehavior) {
   const column = el.querySelector<HTMLElement>(`[data-day="${day}"]`);
 
@@ -42,10 +38,6 @@ function centerDay(el: HTMLElement, day: number, behavior: ScrollBehavior) {
     el.scrollTo({ left: column.offsetLeft - el.offsetLeft - (el.clientWidth - column.offsetWidth) / 2, behavior });
 }
 
-/**
- * The week as fixed-width day columns that scroll sideways. Opens on today,
- * which carries the only filled header, and can be narrowed to one doctor.
- */
 export function SchedulesWeek(props: SchedulesWeekProps) {
   const t = useTranslations('schedules');
   const { doctors, polis } = props;
@@ -74,7 +66,6 @@ export function SchedulesWeek(props: SchedulesWeekProps) {
     if (scroller.current) setEdges(edgesOf(scroller.current));
   }
 
-  // Open on today: a scroll position is a real side effect of mounting.
   useEffect(() => {
     const el = scroller.current;
 

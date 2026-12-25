@@ -7,11 +7,9 @@ type ReportsStatProps = {
   hint?: string;
   tone?: 'default' | 'negative';
   href?: string;
-  /** % change vs the previous period; null hides it. */
   delta?: { value: number | null; label: string };
 };
 
-/** One figure: label, big number, a line of context. */
 export function ReportsStat(props: ReportsStatProps) {
   const body = (
     <>

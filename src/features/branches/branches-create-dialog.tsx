@@ -15,14 +15,9 @@ import { createBranchAction } from './branches.actions';
 import { type BranchCreateInput, type BranchCreateValues, branchCreateSchema } from './branches.lib';
 
 type BranchesCreateDialogProps = {
-  /** Open on first render (the switcher's "Buka cabang baru" lands here with ?new=1). */
   defaultOpen?: boolean;
 };
 
-/**
- * The owner opens a branch: its name and where it is. The company's polis, tariffs, medicines and suppliers are
- * there at once; stock starts empty.
- */
 export function BranchesCreateDialog(props: BranchesCreateDialogProps) {
   const t = useTranslations('branches.create');
   const tc = useTranslations('common');

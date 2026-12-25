@@ -65,7 +65,6 @@ export function BillingServices(props: BillingServicesProps) {
                         : t('services.noContents')}
                     </p>
                   )}
-                  {/* Phones and small tablets: the details fold into one line under the name. */}
                   <p className="tabular text-[0.8125rem] text-muted-foreground md:hidden">
                     <span className="sm:hidden">{formatRupiah(service.price)} · </span>
                     {t(`serviceType.${service.type as ServiceType}`)}

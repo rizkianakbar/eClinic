@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// The root domain is the marketing site; a subdomain is a clinic (lib/tenant).
 const SITE = 'http://localhost:3100';
 
 test('the root domain shows the landing page and the signup form', async ({ page }) => {
@@ -10,7 +9,6 @@ test('the root domain shows the landing page and the signup form', async ({ page
   await page.getByRole('link', { name: 'Daftarkan klinik', exact: true }).first().click();
   await expect(page).toHaveURL(`${SITE}/signup`);
 
-  // The subdomain follows the company name (generic words dropped), and the demo's address is not available.
   await page.getByLabel('Nama instansi').fill('Sentosa Medika Group');
   await expect(page.getByLabel('Alamat web')).toHaveValue('sentosa-medika');
   await expect(page.getByLabel('Nama cabang pertama')).toHaveValue('Cabang Utama');
@@ -47,7 +45,6 @@ test('signup refuses an instant (bot-speed) submit', async ({ page }) => {
   await page.getByLabel('Nama lengkap').fill('Bot');
   await page.getByLabel('Email').fill('bot@spam.test');
   await page.getByLabel('Kata sandi', { exact: true }).fill('bot-password-1');
-  // The honeypot is filled, as bots do.
   await page.locator('input[name="website"]').fill('http://spam.test', { force: true });
   await page.getByRole('button', { name: 'Buat klinik' }).click();
 

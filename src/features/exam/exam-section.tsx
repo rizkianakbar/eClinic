@@ -6,18 +6,14 @@ type ExamSectionProps = {
   id: string;
   title: string;
   icon: LucideIcon;
-  /** One line under the title: what belongs here, or whether it is required. */
   description?: string;
-  /** Short status on the right, e.g. "2 obat". */
   meta?: ReactNode;
   action?: ReactNode;
-  /** Body without padding, for content that draws its own rows edge to edge (the SOAP sheet). */
   flush?: boolean;
   className?: string;
   children: ReactNode;
 };
 
-/** One part of the exam record as a card, anchored so the checklist and finish bar can jump to it. */
 export function ExamSection(props: ExamSectionProps) {
   const Icon = props.icon;
 

@@ -28,7 +28,6 @@ type PrescriptionsEditorProps = {
   visitId: string;
   prescription: Prescription;
   editable: boolean;
-  /** "Tidak perlu obat" reason recorded on the visit (null: not decided). */
   noMedicineReason: string | null;
 };
 
@@ -140,7 +139,6 @@ function ItemForm(props: ItemFormProps) {
   const hasInput = Boolean(medicine) || Boolean(qty?.toString().trim()) || Boolean(signa?.trim());
   const draftLabel = medicine?.name ?? t('rx.editor.medicine');
 
-  // Saves the row as if "Tambah" were pressed; false (with the errors shown) when it is incomplete.
   const commit = useRef<() => Promise<boolean>>(async () => true);
 
   useLayoutEffect(() => {
@@ -161,7 +159,6 @@ function ItemForm(props: ItemFormProps) {
       });
   });
 
-  // A filled-in row counts as a pending medicine: signing adds it instead of leaving it out.
   useEffect(() => {
     drafts.register('prescription-item', hasInput ? { label: draftLabel, commit: () => commit.current() } : null);
 

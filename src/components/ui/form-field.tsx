@@ -6,14 +6,12 @@ import { cn } from '@/lib/utils';
 type FormFieldProps = {
   label: string;
   htmlFor: string;
-  /** A message key (Zod message) or text. */
   error?: string;
   hint?: string;
   className?: string;
   children: ReactNode;
 };
 
-/** Label, control, then either the error or a short hint underneath. */
 export function FormField(props: FormFieldProps) {
   const message = useMessage();
 

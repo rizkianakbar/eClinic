@@ -26,10 +26,6 @@ function writeLastActivity(time: number) {
   }
 }
 
-/**
- * Signs out after the clinic's idle timeout (shared PCs). Activity in any tab
- * counts (shared timestamp in localStorage), so an open second tab doesn't log out a busy user.
- */
 export function AuthIdleLogout(props: AuthIdleLogoutProps) {
   useEffect(() => {
     const limit = props.minutes * 60_000;

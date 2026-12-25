@@ -20,15 +20,10 @@ import {
 
 type PrescriptionsNoMedicineProps = {
   visitId: string;
-  /** The recorded decision, or null when the doctor has not decided yet. */
   reason: string | null;
   editable: boolean;
 };
 
-/**
- * The other way to complete the Resep step: the doctor states that this visit needs no medicine, and why.
- * Signing requires either a medicine or this decision.
- */
 export function PrescriptionsNoMedicine(props: PrescriptionsNoMedicineProps) {
   const t = useTranslations('rx.noMedicine');
   const tc = useTranslations('common');
@@ -48,7 +43,6 @@ export function PrescriptionsNoMedicine(props: PrescriptionsNoMedicineProps) {
       <div
         className={cn(
           'flex flex-wrap items-center gap-3 rounded-lg border border-primary/25 bg-secondary/50 px-3 py-2.5 text-sm',
-          // Fades in when the doctor just decided; a decision loaded with the page stays still.
           save.isSuccess && 'reveal',
         )}>
         <span className="flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground">

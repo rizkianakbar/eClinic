@@ -23,7 +23,6 @@ type InventoryOpnameFormProps = {
   today: string;
 };
 
-/** Type the physical count for the batches you checked; blank rows are not part of the opname. */
 export function InventoryOpnameForm(props: InventoryOpnameFormProps) {
   const t = useTranslations('inventory');
   const tc = useTranslations('common');

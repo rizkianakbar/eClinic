@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { keyed } from '@/i18n/keyed';
 
-/** Common signa, offered as suggestions; any text is allowed. Indonesian on purpose: it prints on the drug label. */
+/** Indonesian on purpose: it prints on the drug label. */
 export const SIGNA_SUGGESTIONS = [
   '3 x 1 sesudah makan',
   '2 x 1 sesudah makan',
@@ -13,7 +13,6 @@ export const SIGNA_SUGGESTIONS = [
   'Oles tipis 2 x sehari',
 ] as const;
 
-/** Compound forms; screens name them with messages compoundForm.<form>, labels print these. */
 export const COMPOUND_FORM_LABELS = { puyer: 'Puyer', kapsul: 'Kapsul' } as const;
 
 const signa = z.string().trim().min(1, 'rx.errors.signaRequired').max(200, 'rx.errors.signaTooLong');
@@ -49,9 +48,6 @@ export type PrescriptionItemValues = z.output<typeof prescriptionItemSchema>;
 export type CompoundInput = z.input<typeof compoundSchema>;
 export type CompoundValues = z.output<typeof compoundSchema>;
 
-// Form schemas: the picker keeps the whole medicine (to show its name); the
-// output is exactly what the server schemas above accept.
-
 const pickedMedicine = z
   .object({ id: z.uuid(), name: z.string(), unit: z.string() })
   .nullable()
@@ -83,10 +79,8 @@ export const compoundFormSchema = z
 export type PrescriptionItemFormInput = z.input<typeof prescriptionItemFormSchema>;
 export type CompoundFormInput = z.input<typeof compoundFormSchema>;
 
-/** Quick reasons for a visit without medicine (rx.noMedicine.reasons.<key>); the doctor can also type their own. */
 export const NO_MEDICINE_REASONS = ['education', 'followUp', 'ownMedicine', 'procedureOnly'] as const;
 
-/** "Tidak perlu obat": why the doctor prescribed nothing (stored on the visit, checked when signing). */
 export const noMedicineSchema = z.object({
   reason: z.string().trim().min(3, 'rx.errors.reasonMin').max(200, 'rx.errors.reasonMax'),
 });

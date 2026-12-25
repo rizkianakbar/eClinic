@@ -23,13 +23,11 @@ import { type DiscountInput, type DiscountValues, discountSchema } from './billi
 type BillingDiscountDialogProps = {
   label: string;
   title: string;
-  /** Largest allowed discount, integer rupiah. */
   max: number;
   current: { amount: number; reason: string | null };
   action: (values: DiscountValues) => Promise<ActionResult>;
 };
 
-/** Discount in rupiah with a mandatory reason; 0 removes it. */
 export function BillingDiscountDialog(props: BillingDiscountDialogProps) {
   const t = useTranslations('billing.discount');
   const tc = useTranslations('common');

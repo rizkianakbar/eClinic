@@ -7,15 +7,11 @@ import type { PatientVisit } from './visits.service';
 import { VisitsStatusBadge } from './visits-status-badge';
 
 type VisitsHistoryProps = {
-  /** Every branch's visits; the primary diagnosis is null for roles that may not read it. */
   visits: PatientVisit[];
-  /** Clinical roles open the full record; others the visit summary. */
   hrefFor: (visitId: string) => string;
-  /** The organization has several branches: name the branch of each visit. */
   showBranch: boolean;
 };
 
-/** Visits as a timeline, newest first: when, where, with whom, why, and how it ended. */
 export function VisitsHistory(props: VisitsHistoryProps) {
   const t = useTranslations('visits.history');
   const locale = INTL_LOCALE[useLocale()];
@@ -38,14 +34,12 @@ export function VisitsHistory(props: VisitsHistoryProps) {
       {props.visits.map((visit, index) => {
         const date = new Date(visit.visit_date);
         const diagnosis = visit.diagnosis;
-        // A visit at another branch is shown but does not open: its record belongs to that branch's screens.
         const Card = visit.here ? Link : 'div';
         const last = index === props.visits.length - 1;
         const newYear = index === 0 || props.visits[index - 1].visit_date.slice(0, 4) !== visit.visit_date.slice(0, 4);
 
         return (
           <li key={visit.id} className="relative grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4">
-            {/* The timeline rail */}
             {!last && <span aria-hidden className="absolute top-14 bottom-0 left-7 w-px -translate-x-1/2 bg-border" />}
             <div className="flex flex-col items-center pt-1">
               <span className="flex size-12 flex-col items-center justify-center rounded-xl border bg-card leading-none shadow-[0_1px_2px_rgb(20_32_29/0.04)]">

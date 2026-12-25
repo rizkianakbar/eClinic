@@ -10,10 +10,6 @@ type VisitUpdate = {
   cancel_reason?: string;
 };
 
-/**
- * All queue actions are plain updates; private.visits_before_update() checks the
- * status, the actor's role and stamps call/skip times with the database clock.
- */
 async function updateVisit(supabase: SupabaseClient, visitId: string, values: VisitUpdate): Promise<ActionResult> {
   const { data, error } = await supabase.from('visits').update(values).eq('id', visitId).select('id').maybeSingle();
 

@@ -4,11 +4,9 @@ type ReportsKpisProps = {
   items: { label: string; value: string; hint?: string; tone?: 'default' | 'positive' | 'negative' }[];
 };
 
-/** A report's headline numbers in one strip: read left to right, no card-per-number. */
 export function ReportsKpis(props: ReportsKpisProps) {
   return (
     <dl className="grid grid-cols-1 divide-y rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)] sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] sm:divide-x sm:divide-y-0">
-      {/* Phones: one row per number, label left and value right, so a long rupiah amount is never cut. */}
       {props.items.map((item) => (
         <div
           key={item.label}

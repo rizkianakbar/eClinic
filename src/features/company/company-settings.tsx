@@ -13,14 +13,9 @@ import { useActionMutation } from '@/lib/query';
 
 type CompanySettingsProps = {
   name: string;
-  /** `<slug>.<root domain>`: fixed after signup. */
   address: string;
 };
 
-/**
- * The company itself: its name (shown above the branches) and its web address. Billing and a custom domain will be
- * sections of this page.
- */
 export function CompanySettings(props: CompanySettingsProps) {
   const t = useTranslations('company.settings');
   const tc = useTranslations('common');

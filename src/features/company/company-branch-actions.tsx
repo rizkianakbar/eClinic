@@ -30,11 +30,9 @@ type CompanyBranchActionsProps = {
   id: string;
   name: string;
   isActive: boolean;
-  /** The owner works here: open is pointless. */
   isCurrent: boolean;
 };
 
-/** An open branch: open it, or delete (archive) it. An archived one: restore. */
 export function CompanyBranchActions(props: CompanyBranchActionsProps) {
   const t = useTranslations('company.branches');
   const open = useSwitchBranch();
@@ -91,7 +89,6 @@ type ArchiveDialogProps = CompanyBranchActionsProps & {
   onOpenChange: (open: boolean) => void;
 };
 
-/** A short, centred confirmation: what happens, what stays, and the branch's name typed to be sure. */
 function ArchiveDialog(props: ArchiveDialogProps) {
   const t = useTranslations('company.branches');
   const tc = useTranslations('common');

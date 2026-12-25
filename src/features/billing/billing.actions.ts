@@ -64,8 +64,6 @@ export async function setServiceActiveAction(serviceId: string, isActive: boolea
   return updateService(await createClient(), serviceId, { is_active: isActive === true });
 }
 
-// Invoices ------------------------------------------------------------------------
-
 export async function createInvoiceAction(visitId: string): Promise<ActionResult> {
   await requireRole(...CASHIER_ROLES);
   if (!isId(visitId)) return { ok: false, error: 'billing.errors.visitNotFound' };

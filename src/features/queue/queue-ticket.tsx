@@ -12,16 +12,12 @@ import type { QueueVisit } from './queue.lib';
 type QueueTicketProps = {
   visit: QueueVisit;
   station: JourneyStatus;
-  /** Compact tickets sit in the narrow lanes (exam, pharmacy, cashier). */
   size?: 'full' | 'compact';
-  /** Opens the visit when the whole ticket is a link. */
   href?: string;
-  /** Show which poli the number belongs to (numbers restart per poli). */
   showPoli?: boolean;
   actions?: ReactNode;
 };
 
-/** One patient in the queue: the number in the station's colour, then who they are. */
 export function QueueTicket(props: QueueTicketProps) {
   const { visit } = props;
   const t = useTranslations();

@@ -4,7 +4,6 @@ import { queryKeys } from '@/lib/query-keys';
 import { createClient } from '@/lib/supabase/browser';
 import { parseIcd10Search } from './exam.lib';
 
-/** ICD-10 search by code prefix or disease name (English or Indonesian). */
 export function useIcd10Search(input: string) {
   const query = useDebouncedValue(input.trim(), 200);
   const search = parseIcd10Search(query);

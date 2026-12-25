@@ -47,12 +47,9 @@ export async function updateService(
   return data ? { ok: true, data: undefined } : { ok: false, error: 'billing.errors.serviceNotFound' };
 }
 
-// Invoices ------------------------------------------------------------------------
-
 const VISIT_SELECT =
   'id, status, queue_no, payer_type, updated_at, patient:patients(id, full_name, mrn, sex, birth_date), poli:polis(name), doctor:profiles!visits_doctor_id_fkey(full_name)';
 
-/** Visits waiting at the cashier, oldest first. */
 export async function listCashierQueue(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('visits')
@@ -65,7 +62,6 @@ export async function listCashierQueue(supabase: SupabaseClient) {
   return data;
 }
 
-/** Invoices paid today, newest first. */
 export async function listPaidToday(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('invoices')
@@ -91,7 +87,6 @@ export async function getCashierVisit(supabase: SupabaseClient, visitId: string)
 const INVOICE_SELECT =
   'id, invoice_no, payer_type, status, subtotal, item_discount, discount, discount_reason, total, paid_at, created_at, cashier:profiles!invoices_paid_by_fkey(full_name), items:invoice_items(id, item_type, description, qty, unit_price, discount, discount_reason, amount, created_at), payments(id, method, amount, cash_received, change, reference, created_at)';
 
-/** The visit's live (not voided) invoice. */
 export async function getVisitInvoice(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('invoices')
@@ -121,7 +116,6 @@ export async function getInvoice(supabase: SupabaseClient, invoiceId: string) {
   return data;
 }
 
-/** Active services the cashier may add (consultation, procedures, other). */
 export async function listBillableServices(supabase: SupabaseClient) {
   const { data, error } = await supabase.from('services').select('id, name, price').eq('is_active', true).order('name');
 
@@ -175,7 +169,6 @@ export async function setInvoiceDiscount(supabase: SupabaseClient, invoiceId: st
   return billingResult(error);
 }
 
-/** Pays (umum) or closes (BPJS, no payment); the visit becomes done and integration jobs are queued. */
 export async function payInvoice(supabase: SupabaseClient, invoiceId: string, values: PaymentValues | null) {
   const { error } = await supabase.rpc('pay_invoice', {
     p_invoice_id: invoiceId,
@@ -193,7 +186,6 @@ export async function setPackageItems(supabase: SupabaseClient, packageId: strin
   return billingResult(error);
 }
 
-/** Owner/admin: the visit returns to the cashier for a corrected invoice. */
 export async function voidInvoice(supabase: SupabaseClient, invoiceId: string, values: VoidValues) {
   const { error } = await supabase.rpc('void_invoice', { p_invoice_id: invoiceId, p_reason: values.reason });
 

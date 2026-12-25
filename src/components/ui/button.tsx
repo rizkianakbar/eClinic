@@ -2,10 +2,6 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 
-/*
- * Press feedback on pointer-down (scale 0.97); hover only where a real
- * pointer exists (Tailwind v4 gates hover: by capability).
- */
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:ring-3 focus-visible:ring-ring/20 active:not-aria-[haspopup]:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
@@ -22,7 +18,6 @@ const buttonVariants = cva(
         link: 'h-auto px-0 text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary',
       },
       size: {
-        // pointer-coarse: one notch bigger on touchscreens, so fingers hit what the mouse layout keeps compact.
         default: 'h-9 px-3.5 pointer-coarse:h-10',
         sm: 'h-8 gap-1.5 px-3 text-[0.8125rem] pointer-coarse:h-9',
         lg: 'h-11 px-5 text-[0.9375rem]',

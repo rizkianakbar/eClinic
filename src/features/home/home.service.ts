@@ -7,7 +7,6 @@ import type { SupabaseClient } from '@/lib/supabase/server';
 const VISIT_SELECT =
   'id, patient_id, status, queue_no, doctor_id, payer_type, called_at, skipped_at, created_at, updated_at, patient:patients(full_name, mrn), poli:polis(name), doctor:profiles!visits_doctor_id_fkey(full_name)';
 
-/** Today's visits (RLS: the user's clinic), in queue order. */
 export async function listTodayVisits(supabase: SupabaseClient, today: string) {
   const { data, error } = await supabase.from('visits').select(VISIT_SELECT).eq('visit_date', today).order('queue_no');
 
@@ -19,7 +18,6 @@ export async function listTodayVisits(supabase: SupabaseClient, today: string) {
 const DESK_SELECT =
   'id, status, queue_no, doctor_id, payer_type, updated_at, patient:patients(full_name, mrn), poli:polis(name), doctor:profiles!visits_doctor_id_fkey(full_name)';
 
-/** Patients waiting to pay, oldest first, with their bill total when it exists. */
 export async function listCashierDesk(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('visits')
@@ -36,7 +34,6 @@ export async function listCashierDesk(supabase: SupabaseClient) {
   }));
 }
 
-/** Today's paid invoices with how they were paid (Jakarta day). */
 export async function listPaidTodayDetail(supabase: SupabaseClient, today: string) {
   // The day's totals per payment method are summed from this list: every paid invoice of the day.
   return fetchAll('listPaidTodayDetail', (from, to) =>
@@ -53,7 +50,6 @@ export async function listPaidTodayDetail(supabase: SupabaseClient, today: strin
   );
 }
 
-/** Prescriptions waiting at the pharmacy, oldest first, with their size. */
 export async function listPharmacyDesk(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('visits')
@@ -82,7 +78,6 @@ export async function listPharmacyDesk(supabase: SupabaseClient) {
     return { visit, items, compounds };
   });
 
-  // One stock read for every waiting prescription: which ones will hit a shortage.
   const available = await availableStock(
     supabase,
     visits.flatMap((entry) => entry.items.flatMap((item) => (item.medicine ? [item.medicine.id] : []))),
@@ -100,7 +95,6 @@ export async function listPharmacyDesk(supabase: SupabaseClient) {
       ...visit,
       itemCount: items.length,
       compoundCount: compounds.length,
-      /** Regular medicines by name, then each racikan once. */
       medicines: [
         ...items
           .filter((item) => !item.compound_id)
@@ -112,7 +106,6 @@ export async function listPharmacyDesk(supabase: SupabaseClient) {
             unit: item.medicine?.unit ?? '',
             short: short.has(item.id),
           })),
-        // Racikan: the screen words it ("Racikan puyer", "3 bahan") in the reader's language.
         ...compounds.map((compound) => ({
           id: compound.id,
           kind: 'compound' as const,
@@ -127,7 +120,6 @@ export async function listPharmacyDesk(supabase: SupabaseClient) {
   });
 }
 
-/** Medicines at or under their minimum, emptiest first. */
 export async function listLowStock(supabase: SupabaseClient) {
   const { data, error } = await supabase
     .from('medicine_stock')
@@ -142,7 +134,6 @@ export async function listLowStock(supabase: SupabaseClient) {
   return data;
 }
 
-/** Which of today's visits already have vitals, and when the latest was taken. */
 export async function listTodayVitals(supabase: SupabaseClient, visitIds: string[]) {
   if (visitIds.length === 0) return new Map<string, string>();
 
@@ -161,7 +152,6 @@ export async function listTodayVitals(supabase: SupabaseClient, visitIds: string
   return latest;
 }
 
-/** Revenue and patient visits per day for the trend (owner only: report functions check the role). */
 export async function getOwnerTrend(supabase: SupabaseClient, today: string, days: string[]) {
   const [revenue, visits] = await Promise.all([
     supabase.rpc('report_revenue_daily', { p_from: days[0], p_to: today }),

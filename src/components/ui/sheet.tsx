@@ -7,16 +7,11 @@ import type { ComponentProps } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-/*
- * Right-side drawer for create/edit forms: the page stays in view behind it.
- * Slides on the iOS drawer curve; enters and exits along the same path.
- */
 const Sheet = DialogPrimitive.Root;
 const SheetTrigger = DialogPrimitive.Trigger;
 const SheetClose = DialogPrimitive.Close;
 
 type SheetContentProps = DialogPrimitive.Popup.Props & {
-  /** "md" for most forms, "lg" for wide ones (prescriptions, purchases). */
   size?: 'md' | 'lg';
 };
 
@@ -56,7 +51,6 @@ function SheetDescription({ className, ...props }: DialogPrimitive.Description.P
   return <DialogPrimitive.Description className={cn('text-sm text-muted-foreground', className)} {...props} />;
 }
 
-/** Scrolls on its own; header and footer stay put. */
 function SheetBody({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div

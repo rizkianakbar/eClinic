@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { JOURNEY, type JourneyStatus } from './visits.constants';
 
-/** Each station's colour on the line, the same colours as the status badges. */
 export const STATION_COLORS: Record<JourneyStatus, { line: string; text: string; soft: string; ring: string }> = {
   waiting: {
     line: 'bg-line-waiting',
@@ -31,10 +30,6 @@ type VisitsJourneyCountsProps = {
   counts: Record<JourneyStatus, number>;
 };
 
-/**
- * The clinic as a route map: one line, five stations, how many patients are
- * at each right now. Reads left to right like the walk through the building.
- */
 export function VisitsJourneyCounts(props: VisitsJourneyCountsProps) {
   const t = useTranslations('journey');
 
@@ -47,7 +42,6 @@ export function VisitsJourneyCounts(props: VisitsJourneyCountsProps) {
 
         return (
           <li key={station.status} className="relative flex flex-col items-center gap-3 px-1 text-center">
-            {/* The track: a segment to the next station, in this station's colour. */}
             {index < JOURNEY.length - 1 && (
               <span
                 aria-hidden
@@ -82,12 +76,10 @@ export function VisitsJourneyCounts(props: VisitsJourneyCountsProps) {
 }
 
 type VisitsJourneyPositionProps = {
-  /** null while the visit is loading: the stations without a position. */
   status: JourneyStatus | 'registered' | 'cancelled' | null;
   className?: string;
 };
 
-/** Where this one patient is now: passed stations ticked, the current one marked "di sini". */
 export function VisitsJourneyPosition(props: VisitsJourneyPositionProps) {
   const t = useTranslations();
 
@@ -103,7 +95,6 @@ export function VisitsJourneyPosition(props: VisitsJourneyPositionProps) {
     );
   }
 
-  // null: still loading; every station is drawn, none marked.
   const current =
     props.status === null
       ? -1

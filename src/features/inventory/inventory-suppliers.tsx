@@ -43,7 +43,6 @@ export function InventorySuppliers(props: InventorySuppliersProps) {
               <TableRow key={supplier.id} className={supplier.is_active ? undefined : 'text-muted-foreground'}>
                 <TableCell className="max-w-0 md:max-w-none">
                   <span className="block truncate font-medium">{supplier.name}</span>
-                  {/* Phones and small tablets: contact and status fold under the name. */}
                   <span className="block truncate text-[0.8125rem] text-muted-foreground md:hidden">
                     {[
                       supplier.phone && formatPhone(supplier.phone),

@@ -30,12 +30,9 @@ type AppShellUserMenuProps = {
   initials: string;
   roleLabel: string;
   clinicName: string;
-  /** The owner also reaches the company pages (overview, branches, staff). */
   isOwner: boolean;
-  /** Owner and admin also get shortcuts into clinic settings. */
   canManageClinic: boolean;
   idleLogoutMinutes: number;
-  /** Roles with patient search see its shortcut next to "Pintasan keyboard". */
   hasSearch: boolean;
 };
 
@@ -47,7 +44,6 @@ function Kbd(props: { children: string }) {
   );
 }
 
-/** Everything about "me": who is signed in, my account, the clinic (for managers), and sign out kept apart. */
 export function AppShellUserMenu(props: AppShellUserMenuProps) {
   const t = useTranslations('shell.menu');
   const signOut = useSignOut();

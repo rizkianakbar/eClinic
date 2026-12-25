@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { AppShellTextSize } from './app-shell-text-size';
 
-/** Text size choice with a sample of how a queue row will read. */
 export function AppShellTextSizePreview() {
   const t = useTranslations('shell.textSize');
 

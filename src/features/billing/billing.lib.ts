@@ -8,7 +8,6 @@ export const serviceSchema = z
     type: z.enum(['consultation', 'procedure', 'other', 'package'], { error: 'billing.errors.pickType' }),
     price: rupiahField(),
     doctor_fee_type: z.enum(['none', 'fixed', 'percent'], { error: 'billing.errors.pickFeeType' }),
-    // Rupiah for "fixed", whole percent for "percent", ignored for "none".
     doctor_fee_value: z
       .union([z.string(), z.number()])
       .nullish()
@@ -30,15 +29,12 @@ export type ServiceValues = z.output<typeof serviceSchema>;
 
 type FeeRule = { price: number; doctor_fee_type: string; doctor_fee_value: number };
 
-/** Doctor fee (integer rupiah) for one unit of a service at its price. Percent rounds down. */
 export function doctorFeeAmount(rule: FeeRule) {
   if (rule.doctor_fee_type === 'fixed') return rule.doctor_fee_value;
   if (rule.doctor_fee_type === 'percent') return Math.floor((rule.price * rule.doctor_fee_value) / 100);
 
   return 0;
 }
-
-// Invoices -----------------------------------------------------------------------
 
 export const discountSchema = z
   .object({
@@ -73,7 +69,6 @@ export type InvoiceServiceValues = z.output<typeof invoiceServiceSchema>;
 
 export const PAYMENT_METHODS = ['cash', 'qris', 'transfer'] as const;
 
-/** Payment form for an invoice total; cash must cover it. */
 export function paymentSchema(total: number) {
   return z
     .object({
@@ -97,10 +92,6 @@ export function paymentSchema(total: number) {
     .transform((value) => ({ ...value, cash_received: value.method === 'cash' ? value.cash_received : null }));
 }
 
-/**
- * Likely cash amounts for a bill: exact, then rounded up to common notes
- * (5k, 10k, 50k, 100k). Up to four, ascending, no duplicates.
- */
 export function cashSuggestions(total: number) {
   if (total <= 0) return [];
 
@@ -132,7 +123,6 @@ export const voidSchema = z.object({
 
 export type VoidValues = z.output<typeof voidSchema>;
 
-/** Database error code -> message key. */
 const BILLING_ERRORS: Record<string, string> = {
   not_allowed: 'billing.errors.notAllowed',
   visit_not_found: 'billing.errors.visitNotFound',
@@ -152,7 +142,6 @@ const BILLING_ERRORS: Record<string, string> = {
   void_reason_required: 'billing.errors.voidReasonRequired',
 };
 
-/** Maps a billing write error to a message key. */
 export function billingErrorMessage(error: { code?: string; message?: string }) {
   if (error.code === 'P0001' && error.message && BILLING_ERRORS[error.message]) return BILLING_ERRORS[error.message];
   if (error.code === '23514') return BILLING_ERRORS.discount_invalid;
@@ -160,14 +149,12 @@ export function billingErrorMessage(error: { code?: string; message?: string }) 
   return 'billing.errors.saveFailed';
 }
 
-/** Bill sections, in the order the patient went through the visit. */
 export const INVOICE_GROUPS = [
   { key: 'exam', types: ['consultation', 'procedure'] },
   { key: 'medicine', types: ['medicine', 'consumable'] },
   { key: 'service', types: ['service', 'package'] },
 ] as const;
 
-/** Splits invoice lines into the sections above (unknown types go last), skipping empty sections. */
 export type InvoiceGroupKey = (typeof INVOICE_GROUPS)[number]['key'] | 'other';
 export type InvoiceItemType = (typeof INVOICE_GROUPS)[number]['types'][number];
 

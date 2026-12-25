@@ -12,11 +12,8 @@ export type QueueVisit = {
   poli_id: string;
   called_at: string | null;
   skipped_at: string | null;
-  /** Last status change: when the patient arrived at their current station. */
   updated_at: string;
-  /** Registration time: how long the patient has been at the clinic. */
   created_at?: string;
-  /** When triage vitals were first recorded; required before the patient is called or examined. */
   vitals_recorded_at: string | null;
   payer_type: string;
   patient: { full_name: string; mrn: string; sex: string; birth_date: string } | null;
@@ -26,7 +23,6 @@ export type QueueVisit = {
 
 export type Actor = { role: Role; userId: string };
 
-/** Roles that see the queue board. Cashier and pharmacy get their own worklists. */
 export const QUEUE_VIEWER_ROLES = [
   'front_desk',
   'nurse',
@@ -38,7 +34,6 @@ export const QUEUE_VIEWER_ROLES = [
 // Mirrors private.visits_before_update(); the database is the real guard.
 const isOwnDoctor = (actor: Actor, visit: QueueVisit) => actor.role === 'doctor' && visit.doctor_id === actor.userId;
 
-/** Triage done: vitals recorded. Without it nobody calls the patient in or starts the exam (clinic decision). */
 export const hasVitals = (visit: QueueVisit) => visit.vitals_recorded_at !== null;
 
 export const canCall = (actor: Actor, visit: QueueVisit) =>
@@ -46,7 +41,6 @@ export const canCall = (actor: Actor, visit: QueueVisit) =>
   hasVitals(visit) &&
   (isOwnDoctor(actor, visit) || ['nurse', 'admin', 'owner'].includes(actor.role));
 
-/** Would be allowed to call, if only the vitals were recorded: show "waiting for vitals" instead of hiding it. */
 export const blockedByVitals = (actor: Actor, visit: QueueVisit) =>
   visit.status === 'waiting' &&
   !hasVitals(visit) &&
@@ -60,7 +54,6 @@ export const canSkip = (actor: Actor, visit: QueueVisit) =>
 export const canStartExam = (actor: Actor, visit: QueueVisit) =>
   visit.status === 'waiting' && hasVitals(visit) && isOwnDoctor(actor, visit);
 
-/** Nurse triage, or the visit's own doctor, while the patient waits. */
 export const canRecordVitals = (actor: Actor, visit: QueueVisit) =>
   visit.status === 'waiting' && (actor.role === 'nurse' || isOwnDoctor(actor, visit));
 
@@ -74,7 +67,6 @@ export const canCancel = (actor: Actor, visit: QueueVisit) =>
 const byQueueNo = (a: QueueVisit, b: QueueVisit) => a.queue_no - b.queue_no;
 
 export type QueueLanes = {
-  /** Called and not yet in the room, latest call first. */
   called: QueueVisit[];
   waiting: QueueVisit[];
   skipped: QueueVisit[];
@@ -85,7 +77,6 @@ export type QueueLanes = {
   cancelled: QueueVisit[];
 };
 
-/** Sorts today's visits into the stations of the journey, each in queue order. */
 export function buildLanes(visits: readonly QueueVisit[]): QueueLanes {
   const lanes: QueueLanes = {
     called: [],
@@ -115,7 +106,6 @@ export function buildLanes(visits: readonly QueueVisit[]): QueueLanes {
   return lanes;
 }
 
-/** Polis present today, for the filter chips. */
 export function polisOf(visits: readonly QueueVisit[]) {
   const polis = new Map<string, string>();
 
@@ -124,11 +114,6 @@ export function polisOf(visits: readonly QueueVisit[]) {
   return [...polis].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name, 'id'));
 }
 
-/**
- * A doctor's room right now, in the order they act on it: the patient being
- * examined, else the one already called, else the next number to call. Patients
- * still waiting for triage are listed apart: they cannot be called yet.
- */
 export function doctorRoom(visits: readonly QueueVisit[], doctorId: string) {
   const mine = visits.filter((visit) => visit.doctor_id === doctorId);
   const lanes = buildLanes(mine);
@@ -142,7 +127,6 @@ export function doctorRoom(visits: readonly QueueVisit[], doctorId: string) {
   };
 }
 
-/** A doctor's patients still waiting, not yet called or skipped, in queue order. */
 function uncalled(visits: readonly QueueVisit[], doctorId: string) {
   return [...visits]
     .filter(
@@ -151,7 +135,6 @@ function uncalled(visits: readonly QueueVisit[], doctorId: string) {
     .sort(byQueueNo);
 }
 
-/** The next patient for a doctor: the lowest number that is waiting, uncalled, and has had triage. */
 export function nextToCall(visits: readonly QueueVisit[], doctorId: string) {
   return uncalled(visits, doctorId).find(hasVitals);
 }
@@ -162,7 +145,6 @@ export const cancelVisitSchema = z.object({
 
 export type CancelVisitValues = z.output<typeof cancelVisitSchema>;
 
-/** Guard keys raised by private.visits_before_update(); each has a message under queue.errors. */
 const QUEUE_ERRORS = new Set([
   'not_allowed',
   'not_your_patient',
@@ -172,7 +154,6 @@ const QUEUE_ERRORS = new Set([
   'vitals_required',
 ]);
 
-/** Maps a guard error from private.visits_before_update() to a message key. */
 export function queueErrorMessage(error: { code?: string; message?: string }) {
   if (error.code === 'P0001' && error.message && QUEUE_ERRORS.has(error.message)) {
     return `queue.errors.${error.message}`;

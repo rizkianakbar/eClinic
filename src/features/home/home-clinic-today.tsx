@@ -9,13 +9,10 @@ import { clinicHours } from './home.lib';
 
 type HomeClinicTodayProps = {
   sessions: PracticeSession[];
-  /** Jakarta time "HH:MM" at render. */
   now: string;
-  /** Link to the schedules, for roles that may edit them. */
   href?: string;
 };
 
-/** Is the clinic open, until when, and who is practising today. */
 export function HomeClinicToday(props: HomeClinicTodayProps) {
   const t = useTranslations('home.clinic');
   const hours = clinicHours(props.sessions, props.now);
@@ -26,7 +23,6 @@ export function HomeClinicToday(props: HomeClinicTodayProps) {
   const avatar =
     'flex size-8 items-center justify-center rounded-full text-[0.6875rem] font-semibold ring-2 ring-card outline-none focus-visible:ring-primary';
 
-  // Who it is and where they practise today: one line per session, with how full it is.
   const doctorTip = (name: string) => (
     <span className="flex flex-col gap-1">
       <span className="font-semibold">{name}</span>
@@ -62,7 +58,6 @@ export function HomeClinicToday(props: HomeClinicTodayProps) {
       </div>
       {doctors.length > 0 && (
         <div className="flex min-w-0 items-center gap-3 px-4 py-2.5">
-          {/* Phones keep the counts; the faces need the room. */}
           <TooltipProvider>
             <span className="hidden -space-x-1.5 sm:flex">
               {shown.map((name) => (

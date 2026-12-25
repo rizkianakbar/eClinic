@@ -24,11 +24,6 @@ type AppShellProps = {
 
 const has = (roles: readonly string[], role: string) => roles.includes(role);
 
-/**
- * Vercel-style: a header (clinic / role, search, new patient, my station's
- * bell, account) above a sticky row of tabs with live counts. No sidebar;
- * the page uses the full width.
- */
 export function AppShell(props: AppShellProps) {
   const { session } = props;
   const t = useTranslations();
@@ -42,7 +37,6 @@ export function AppShell(props: AppShellProps) {
       <div className="flex min-h-dvh flex-col">
         {/* box-content: the notch padding adds to the 4rem instead of squeezing it (--shell-dock-distance counts on it). */}
         <header className="box-content flex h-16 items-center gap-3 bg-card px-4 pt-[env(safe-area-inset-top)] sm:px-6 lg:px-8">
-          {/* The logo's starting spot: the logo itself lives in the tab row (AppShellTabs) and docks there on scroll. */}
           <span className="size-8 shrink-0" aria-hidden />
           <Slash />
           <AppShellScope

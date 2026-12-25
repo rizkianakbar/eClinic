@@ -23,7 +23,6 @@ type HomeCashierProps = {
   now: number;
 };
 
-/** Payment methods in the order the cashier sees them (names: paymentMethod.<key>). */
 export const METHODS = [
   { key: 'cash', icon: BanknoteIcon, tone: 'bg-primary' },
   { key: 'qris', icon: QrCodeIcon, tone: 'bg-[#7a5bd1]' },
@@ -32,10 +31,6 @@ export const METHODS = [
 
 const METHOD_BY_KEY = Object.fromEntries(METHODS.map((method) => [method.key, method]));
 
-/**
- * The cashier's desk: who still has to pay (big, oldest first), every
- * transaction of the day, and how the money came in.
- */
 export function HomeCashier(props: HomeCashierProps) {
   const t = useTranslations();
   const locale = useLocale();

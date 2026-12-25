@@ -5,7 +5,6 @@ import { getSession } from '@/lib/auth';
 import { todayInJakarta } from '@/lib/dates';
 import { createClient } from '@/lib/supabase/server';
 
-/** GET /api/import-template/<kind>[?filled=1] -> .xlsx template, optionally with the clinic's current rows. */
 export async function GET(request: NextRequest, context: RouteContext<'/api/import-template/[kind]'>) {
   const session = await getSession();
 

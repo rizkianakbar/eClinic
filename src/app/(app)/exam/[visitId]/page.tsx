@@ -75,7 +75,6 @@ export default async function ExamPage(props: PageProps<'/exam/[visitId]'>) {
 
   if (!visit?.patient) notFound();
 
-  // Needs the patient id, so it is a second round trip: it streams into the side panel instead of holding the record.
   const history = listPreviousVisits(supabase, visit.patient.id, visit.id);
 
   const isOwnDoctor = session.role === 'doctor' && visit.doctor_id === session.userId;
@@ -130,7 +129,6 @@ export default async function ExamPage(props: PageProps<'/exam/[visitId]'>) {
         {t('nav.queue')}
       </Link>
 
-      {/* Who is in the room, and where they are in today's visit. */}
       <header className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-2xl border bg-card px-5 py-4 shadow-[0_1px_2px_rgb(20_32_29/0.04)]">
         <div className="flex min-w-0 items-center gap-4">
           <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#1d6b57,#0f3d33)] text-lg font-semibold text-white">
@@ -372,7 +370,6 @@ type RailCardProps = {
   children: React.ReactNode;
 };
 
-/** A side-panel card: what the doctor glances at while writing. */
 function RailCard(props: RailCardProps) {
   const Icon = props.icon;
 

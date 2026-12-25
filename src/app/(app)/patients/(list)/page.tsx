@@ -43,7 +43,6 @@ export default async function PatientsPage(props: PageProps<'/patients'>) {
   const today = todayInJakarta();
   const t = await getTranslations('patients');
   const supabase = await createClient();
-  // Started now, awaited by the two panels that need it: they stream in after the list instead of holding it up.
   const stats = getPatientStats(supabase, today);
 
   return (
@@ -104,7 +103,6 @@ type VisitHistoryProps = {
   clinical: boolean;
 };
 
-/** Riwayat kunjungan: the period and search stay in place while the list for them streams in below. */
 async function VisitHistory(props: VisitHistoryProps) {
   const t = await getTranslations('patients');
   const range = parseRange(props.searchParams, props.today);

@@ -32,7 +32,6 @@ import {
 
 export type DispenseLine = {
   id: string;
-  /** The racikan's id for its ingredients (lines are grouped by it), else null. */
   group: string | null;
   compound: LineCompound | null;
   name: string;
@@ -41,9 +40,7 @@ export type DispenseLine = {
   signa: string | null;
   available: number;
   short: boolean;
-  /** Sale price per unit (what the cashier will charge). */
   price: number;
-  /** Batches this line will be taken from (earliest expiry first). */
   picks: BatchPick[];
 };
 
@@ -51,18 +48,11 @@ type PharmacyDispenseFormProps = {
   visitId: string;
   lines: DispenseLine[];
   bpjs: boolean;
-  /** Batches expiring on or before this date are flagged. */
   nearExpiryCutoff: string;
 };
 
-/** Quick reasons (pharmacy.reasons.<key>); the pharmacist can also type their own. */
 const QUICK_REASONS = ['outOfStock', 'refused', 'boughtElsewhere', 'hasAtHome'] as const;
 
-/**
- * The dispensing bench: every medicine with the batch it will come from,
- * short items pre-marked "not given" (the pharmacist confirms), and a running
- * summary of what is handed over and charged.
- */
 export function PharmacyDispenseForm(props: PharmacyDispenseFormProps) {
   const t = useTranslations();
   const locale = useLocale();
@@ -175,7 +165,6 @@ export function PharmacyDispenseForm(props: PharmacyDispenseFormProps) {
             {notGiven ? t('pharmacy.form.notGivenUndo') : t('pharmacy.form.markNotGiven')}
           </label>
           {notGiven && (
-            // One wrapper fades in, so the input's own transitions are left alone.
             <div className="reveal flex min-w-0 flex-1 flex-wrap items-center gap-2">
               <Input
                 className="h-8 max-w-xs flex-1"

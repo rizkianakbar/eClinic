@@ -8,7 +8,6 @@ type InventoryOpnameProps = {
   opname: NonNullable<Awaited<ReturnType<typeof getStockOpname>>>;
 };
 
-/** A posted stock opname (read-only). */
 export function InventoryOpname(props: InventoryOpnameProps) {
   const t = useTranslations('inventory');
   const locale = useLocale();

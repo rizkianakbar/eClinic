@@ -41,14 +41,12 @@ type Staff = {
 type SettingsStaffDialogProps = { actorRole: Role } & (
   | {
       mode: 'create';
-      /** Opened from a link (the setup checklist): start open, with the role already chosen. */
       defaultOpen?: boolean;
       defaultRole?: Role;
     }
   | {
       mode: 'edit';
       staff: Staff;
-      /** Account access controls (password reset, deactivate) shown under the form. */
       access?: ReactNode;
     }
 );
@@ -93,7 +91,6 @@ function StaffForm(props: StaffFormProps) {
 
   const pending = create.isPending || update.isPending;
 
-  // One form type for both modes; edit mode simply has no email/password fields.
   const form = useForm<StaffCreateInput, unknown, StaffCreateValues>({
     resolver: zodResolver(isCreate ? staffCreateSchema : (staffSchema as unknown as typeof staffCreateSchema)),
     defaultValues:

@@ -24,10 +24,6 @@ type AuthDemoPickerProps = {
 
 type DemoRole = 'owner' | 'front_desk' | 'nurse' | 'doctor' | 'pharmacist' | 'cashier';
 
-/**
- * Each role's desk, in the order of a visit; the owner leads (the person who decides to buy). Station roles wear
- * their journey station's colour, as everywhere in the app.
- */
 const ROLES: { role: DemoRole; icon: ComponentType<{ className?: string }>; tone: string }[] = [
   { role: 'front_desk', icon: ClipboardListIcon, tone: 'bg-status-waiting-soft text-status-waiting' },
   { role: 'nurse', icon: ActivityIcon, tone: 'bg-status-waiting-soft text-status-waiting' },
@@ -36,17 +32,12 @@ const ROLES: { role: DemoRole; icon: ComponentType<{ className?: string }>; tone
   { role: 'cashier', icon: ReceiptIcon, tone: 'bg-status-cashier-soft text-status-cashier' },
 ];
 
-/** One account per role; for doctors the general practitioner (the busiest demo queue). */
 function accountFor(accounts: DemoAccount[], role: DemoRole) {
   const matches = accounts.filter((account) => account.role === role);
 
   return matches.find((account) => account.email.includes('umum')) ?? matches[0];
 }
 
-/**
- * The demo clinic's way in: "try it from any desk". A prospect picks a role, not a person, and sees in one line what
- * that desk shows; one click signs in.
- */
 export function AuthDemoPicker(props: AuthDemoPickerProps) {
   const t = useTranslations('auth.demo');
   const signIn = useTestAccountSignIn();

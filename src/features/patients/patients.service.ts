@@ -11,7 +11,6 @@ import {
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
-/** MRN is assigned by the database (column default). */
 export async function createPatient(
   supabase: SupabaseClient,
   clinicId: string,
@@ -57,10 +56,6 @@ export const PATIENTS_PAGE_SIZE = 25;
 
 export type PatientPayerFilter = 'all' | 'bpjs' | 'umum';
 
-/**
- * One page of patients, newest first, filtered like the search box and by
- * BPJS membership, with each patient's visit count and last visit date.
- */
 export async function listPatients(
   supabase: SupabaseClient,
   options: { query: string; page: number; payer?: PatientPayerFilter },
@@ -69,7 +64,6 @@ export async function listPatients(
 
   let request = supabase
     .from('patients')
-    // Visit dates come embedded (one round trip): count and last visit are worked out below.
     .select('id, mrn, full_name, nik, bpjs_number, birth_date, sex, phone, is_active, created_at, visits(visit_date)', {
       count: 'exact',
     })
@@ -108,7 +102,6 @@ export async function listPatients(
   };
 }
 
-/** The composition panel's figures, computed in the database over all active patients (one round trip). */
 export async function getPatientStats(supabase: SupabaseClient, today: string): Promise<PatientStats> {
   const { data, error } = await supabase.rpc('patient_demographics', {
     p_today: today,

@@ -2,7 +2,6 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import type { VisitStatus } from './visits.constants';
 
-/** Patient-journey colours: the same status looks the same everywhere. */
 const STATUS_STYLES: Record<VisitStatus, string> = {
   registered: 'bg-status-waiting-soft text-status-waiting',
   waiting: 'bg-status-waiting-soft text-status-waiting',

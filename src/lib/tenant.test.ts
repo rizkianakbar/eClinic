@@ -25,7 +25,6 @@ describe('tenantFromHost', () => {
 
   it('does not take a look-alike domain for a subdomain', () => {
     expect(tenantFromHost('evilclinic.rzknkbr.xyz', root)).toEqual({ kind: 'clinic', slug: DEMO_SLUG });
-    // Your other apps on the parent domain are not clinics.
     expect(tenantFromHost('noorish.rzknkbr.xyz', root)).toEqual({ kind: 'clinic', slug: DEMO_SLUG });
   });
 });

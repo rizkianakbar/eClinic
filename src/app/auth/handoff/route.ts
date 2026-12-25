@@ -4,11 +4,6 @@ import { getHostTenant } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { urlOnRequestHost } from '@/lib/tenant';
 
-/**
- * Lands a person on their clinic's subdomain signed in. Sessions are per host, so signup and the root login
- * (on the marketing domain) end here with a single-use, short-lived token from `admin.generateLink`; verifying
- * it sets this host's session cookie. A token for another clinic's account is refused.
- */
 export async function GET(request: NextRequest) {
   const tokenHash = request.nextUrl.searchParams.get('token_hash');
   const supabase = await createClient();

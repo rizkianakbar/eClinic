@@ -4,10 +4,7 @@ export type VisitStatus = Database['public']['Enums']['visit_status'];
 
 export type PayerType = 'umum' | 'bpjs';
 
-/**
- * The five stations of a visit, in order (registered counts as waiting). Names: messages
- * `journey.<status>.label | short | hint`. Kept free of Zod so the landing page can draw the journey cheaply.
- */
+/** Kept free of Zod: the landing page imports this file. */
 export const JOURNEY = [
   { status: 'waiting' },
   { status: 'in_exam' },

@@ -27,7 +27,6 @@ function visit(overrides: Partial<QueueVisit>): QueueVisit {
     called_at: null,
     skipped_at: null,
     updated_at: '2026-11-12T01:00:00Z',
-    // Triage done unless a test says otherwise.
     vitals_recorded_at: '2026-11-12T00:55:00Z',
     payer_type: 'umum',
     patient: { full_name: 'Pasien', mrn: '000001', sex: 'female', birth_date: '1990-01-01' },

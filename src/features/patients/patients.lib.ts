@@ -1,13 +1,11 @@
 import { z } from 'zod';
 import { todayInJakarta } from '@/lib/dates';
 
-/** Accepts the form's string or an already-parsed null, so the action can re-validate parsed values. */
 const optionalString = z
   .string()
   .nullish()
   .transform((value) => value ?? '');
 
-/** Blank -> null, otherwise must match the pattern. */
 function optionalDigits(pattern: RegExp, message: string) {
   return optionalString
     .transform((value) => value.trim())
@@ -15,7 +13,6 @@ function optionalDigits(pattern: RegExp, message: string) {
     .transform((value) => value || null);
 }
 
-/** "+62 812-3456-7890", "62812...", "0812 3456 7890" -> "081234567890". */
 export function normalizePhone(input: string) {
   const digits = input.replace(/\D/g, '');
 
@@ -47,10 +44,6 @@ export type PatientValues = z.output<typeof patientSchema>;
 
 export type PatientSearch = { kind: 'number'; digits: string; phone: string } | { kind: 'name'; text: string };
 
-/**
- * Interprets the search box. Digits (MRN typed or scanned, NIK, BPJS number, phone)
- * match by number; anything else matches the name. Returns null when too short to search.
- */
 export function parsePatientSearch(input: string): PatientSearch | null {
   const text = input.trim();
 
@@ -65,22 +58,18 @@ export function parsePatientSearch(input: string): PatientSearch | null {
   return { kind: 'name', text };
 }
 
-/** Mobile "081234567890" -> "0812-3456-7890" for reading aloud; landlines and other shapes stay as stored. */
 export function formatPhone(phone: string) {
   return /^08\d{8,12}$/.test(phone) ? `${phone.slice(0, 4)}-${phone.slice(4, 8)}-${phone.slice(8)}` : phone;
 }
 
-/** Long ID numbers (NIK 16, BPJS 13 digits) in groups of four: "3276 0101 0101 0001". */
 export function formatIdNumber(value: string) {
   return /^\d{10,}$/.test(value) ? value.replace(/(\d{4})(?=\d)/g, '$1 ') : value;
 }
 
-/** Escapes LIKE wildcards so user input matches literally. */
 export function escapeLike(value: string) {
   return value.replace(/[\\%_]/g, (char) => `\\${char}`);
 }
 
-/** Age in whole years on a given Jakarta date ("YYYY-MM-DD"). */
 export function ageInYears(birthDate: string, today: string = todayInJakarta()) {
   const [by, bm, bd] = birthDate.split('-').map(Number);
   const [ty, tm, td] = today.split('-').map(Number);
@@ -89,7 +78,6 @@ export function ageInYears(birthDate: string, today: string = todayInJakarta()) 
   return ty - by - (hadBirthday ? 0 : 1);
 }
 
-/** Maps a Postgres error on patient insert/update to a message the front desk can act on. */
 export function patientWriteErrorMessage(error: { code?: string; message?: string }) {
   if (error.code === '23505') {
     if (error.message?.includes('patients_organization_nik_key')) {
@@ -108,7 +96,6 @@ export function patientWriteErrorMessage(error: { code?: string; message?: strin
   return 'patients.errors.failed';
 }
 
-/** Two letters for an avatar: "dr. Budi Santoso (Uji)" -> "BS". Skips titles like "dr." and "Apt.". */
 export function initials(name: string) {
   return name
     .replace(/\(.*?\)/g, '')
@@ -119,8 +106,6 @@ export function initials(name: string) {
     .join('');
 }
 
-/** Kemenkes life-stage groups, youngest first. */
-/** Life stages (names: messages patients.ageGroups.<key>). */
 export const AGE_GROUPS = [
   { key: 'balita', range: '0–5', max: 5 },
   { key: 'anak', range: '6–17', max: 17 },
@@ -129,11 +114,6 @@ export const AGE_GROUPS = [
   { key: 'lansia', range: '60+', max: Infinity },
 ] as const;
 
-/**
- * Who the clinic's active patients are, as `patient_demographics()` computes it in the database:
- * sex, life stage (AGE_GROUPS), payer, new this month, whose birthday is today, who joined in the last
- * 7 days (Jakarta dates).
- */
 export type PatientStats = {
   total: number;
   male: number;

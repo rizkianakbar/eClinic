@@ -13,7 +13,6 @@ type CompanyBranchesProps = {
   currentId: string | null;
 };
 
-/** Every branch: the open ones, then the archived ones that can be restored. */
 export function CompanyBranches(props: CompanyBranchesProps) {
   const t = useTranslations('company.branches');
   const open = props.branches.filter((branch) => branch.is_active);

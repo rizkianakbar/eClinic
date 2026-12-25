@@ -4,7 +4,6 @@ import { useDebouncedValue } from '@/lib/query';
 import { queryKeys } from '@/lib/query-keys';
 import { createClient } from '@/lib/supabase/browser';
 
-/** Active medicines by name, for prescribing. */
 export function useMedicineSearch(input: string) {
   const query = useDebouncedValue(input.trim(), 200);
 

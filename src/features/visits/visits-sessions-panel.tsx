@@ -10,7 +10,6 @@ type VisitsSessionsPanelProps = {
   now: string;
 };
 
-/** Before a patient is chosen: which doctors are practising today and how many places are left. */
 export function VisitsSessionsPanel(props: VisitsSessionsPanelProps) {
   const t = useTranslations('visits.sessions');
   const left = props.sessions.reduce((sum, session) => sum + Math.max(0, session.quota - session.taken), 0);

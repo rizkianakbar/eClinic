@@ -26,7 +26,6 @@ import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = { title: 'Cetak laporan' };
 
-/** A4 print view of a report; the browser's "Save as PDF" makes the PDF. */
 export default async function PrintReportPage(props: PageProps<'/print/report/[report]'>) {
   await requireRole('owner');
 

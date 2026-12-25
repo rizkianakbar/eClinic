@@ -55,7 +55,6 @@ export default async function ReportsPage(props: PageProps<'/reports'>) {
           <ReportsTabs active={tab} range={range} />
         </div>
         <div className="min-w-0">
-          {/* Keyed by report and period: switching either shows a placeholder here only; menu and filter stay. */}
           <Suspense key={`${tab}:${range.from}:${range.to}`} fallback={<ReportBodySkeleton />}>
             <ReportBody tab={tab} range={range} days={days} />
           </Suspense>

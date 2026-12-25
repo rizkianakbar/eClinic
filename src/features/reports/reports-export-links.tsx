@@ -7,7 +7,6 @@ type ReportsExportLinksProps = {
   range: DateRange;
 };
 
-/** Excel download, and a print-friendly page for "Save as PDF". */
 export function ReportsExportLinks(props: ReportsExportLinksProps) {
   const query = new URLSearchParams(props.range).toString();
 

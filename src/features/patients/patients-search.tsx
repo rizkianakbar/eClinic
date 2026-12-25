@@ -12,19 +12,13 @@ import { PatientsSheet } from './patients-sheet';
 
 type PatientSearchProps = {
   autoFocus?: boolean;
-  /** "page" sits on a page; "palette" fills the ⌘K dialog. */
   variant?: 'page' | 'palette';
-  /** Called when a patient (or "new patient") is opened. */
   onNavigate?: () => void;
-  /** Select mode: choosing a patient calls this instead of opening their page. */
   onSelect?: (patient: SearchPatient) => void;
-  /** The patient currently chosen in select mode. */
   selectedId?: string;
-  /** Short notes per patient id, e.g. "Terdaftar hari ini · No. 7". */
   notes?: Record<string, string>;
 };
 
-/** Keyboard-first: type or scan (MRN), arrows to move, Enter to open. */
 export function PatientSearch(props: PatientSearchProps) {
   const t = useTranslations();
   const router = useRouter();

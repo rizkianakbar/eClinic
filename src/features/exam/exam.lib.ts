@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { keyed } from '@/i18n/keyed';
 import type { AppLocale } from '@/i18n/locales';
 
-/** Blank -> null, otherwise a number in range (comma accepted as decimal separator). */
 function measurement(min: number, max: number, options: { decimals?: boolean } = {}) {
   return z
     .union([z.string(), z.number()])
@@ -80,7 +79,6 @@ export const consumableSchema = z.object({
     .max(1000, keyed('exam.errors.qtyMax', { max: 1000 })),
 });
 
-/** Form version: the picker keeps the medicine object to show its name. */
 export const consumableFormSchema = z
   .object({
     medicine: z
@@ -94,8 +92,6 @@ export const consumableFormSchema = z
 export type ConsumableFormInput = z.input<typeof consumableFormSchema>;
 export type ConsumableValues = z.output<typeof consumableSchema>;
 export type ProcedureValues = z.output<typeof procedureSchema>;
-
-// Letters ---------------------------------------------------------------------------
 
 const letterText = (max: number) =>
   z
@@ -143,7 +139,6 @@ export const referralLetterSchema = z.object({
 export type ReferralLetterInput = z.input<typeof referralLetterSchema>;
 export type ReferralLetterValues = z.output<typeof referralLetterSchema>;
 
-/** Last day of sick leave: rest_from + days - 1 (Jakarta calendar dates). */
 export function restUntil(restFrom: string, restDays: number) {
   const date = new Date(`${restFrom}T00:00:00Z`);
 
@@ -152,7 +147,6 @@ export function restUntil(restFrom: string, restDays: number) {
   return date.toISOString().slice(0, 10);
 }
 
-/** Body mass index rounded to 1 decimal, or null without both measurements. */
 export function bodyMassIndex(weightKg: number | null, heightCm: number | null) {
   if (!weightKg || !heightCm) return null;
 
@@ -174,20 +168,16 @@ export type VitalsReading = {
 
 export type VitalFlag = 'low' | 'high' | null;
 
-/** Vital-sign keys: names under messages exam.vitals.<key> (short form: exam.vitals.short.<key>). */
 export type VitalKey = 'bp' | 'pulse' | 'temp' | 'rr' | 'spo2' | 'weight' | 'height' | 'bmi';
 
 export type VitalItem = {
   key: VitalKey;
   value: string;
-  /** A unit, or 'perMinute' (worded per language: "x/mnt", "/min"). */
   unit: string;
   flag: VitalFlag;
-  /** A more specific word for the flag (exam.vitals.flag.fever). */
   flagLabel?: 'fever';
 };
 
-/** Above/below a range; null inside it or when either bound is absent. */
 function outside(value: number, low: number | null, high: number | null): VitalFlag {
   if (low !== null && value < low) return 'low';
   if (high !== null && value > high) return 'high';
@@ -195,10 +185,6 @@ function outside(value: number, low: number | null, high: number | null): VitalF
   return null;
 }
 
-/**
- * A reading as display items, each flagged against common adult reference
- * ranges (a visual hint for the doctor, not a diagnosis).
- */
 export function vitalItems(reading: VitalsReading, locale: AppLocale = 'id'): VitalItem[] {
   const items: VitalItem[] = [];
   const decimal = (value: number) => (locale === 'id' ? String(value).replace('.', ',') : String(value));
@@ -275,7 +261,6 @@ export function vitalItems(reading: VitalsReading, locale: AppLocale = 'id'): Vi
   return items;
 }
 
-/** Search box -> code prefix search ("j06", "J06.9") or name search. Null when too short. */
 export function parseIcd10Search(input: string) {
   const text = input.trim();
 
@@ -288,7 +273,6 @@ export function parseIcd10Search(input: string) {
   return words.length < 2 ? null : { kind: 'name' as const, text: words };
 }
 
-/** Guard keys raised by the exam triggers and sign_visit(); each has a message under exam.errors. */
 const EXAM_ERRORS = new Set([
   'not_your_patient',
   'not_in_exam',
@@ -308,7 +292,6 @@ const EXAM_ERRORS = new Set([
   'performer_invalid',
 ]);
 
-/** Maps guard errors from the exam triggers and sign_visit() to message keys (short stock names the item). */
 export function examErrorMessage(error: { code?: string; message?: string; details?: string }) {
   if (error.code === 'P0001' && error.message === 'insufficient_stock') {
     return keyed('exam.errors.insufficient_stock', { item: error.details ?? '' });
@@ -323,7 +306,6 @@ export function examErrorMessage(error: { code?: string; message?: string; detai
 
 type Icd10Names = { name: string; name_id: string | null } | null | undefined;
 
-/** The diagnosis name in the reader's language: the Indonesian name when there is one, else the WHO English name. */
 export function icd10Name(icd10: Icd10Names, locale: AppLocale) {
   if (!icd10) return '';
 

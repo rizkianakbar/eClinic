@@ -15,7 +15,6 @@ import { cn } from '@/lib/utils';
 import { ROLE_STATION } from './app-shell.lib';
 import { useAppShellLive } from './app-shell-live';
 
-/** Who is waiting at my station, from any page: count on the bell, names and wait times inside. */
 export function AppShellBell() {
   const t = useTranslations('shell');
   const live = useAppShellLive();

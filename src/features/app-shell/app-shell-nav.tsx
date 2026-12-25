@@ -12,28 +12,20 @@ import { useAppShellLiveOptional } from './app-shell-live';
 
 type AppShellTabsProps = {
   items: readonly NavItem[];
-  /** Where the docked logo leads: the branch's Beranda, or the company overview. */
   homeHref?: string;
 };
 
 type Highlight = { left: number; width: number } | null;
 
-/**
- * Every destination as a tab under the header (Vercel's dashboard pattern):
- * a soft highlight follows the pointer, the current page is underlined, and
- * the station tabs carry live counts. Sticks on scroll; the logo slides in.
- */
 export function AppShellTabs(props: AppShellTabsProps) {
   const t = useTranslations();
   const pathname = usePathname();
-  // Live counts exist inside a branch only.
   const live = useAppShellLiveOptional();
   const [highlight, setHighlight] = useState<Highlight>(null);
   const [stuck, setStuck] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
-  // The clicked tab turns active at once: the underline moves on click, not when the server answers.
   const [pending, setPending] = useState<string | null>(null);
   const [seenPath, setSeenPath] = useState(pathname);
 
@@ -70,7 +62,6 @@ export function AppShellTabs(props: AppShellTabsProps) {
 
     place();
 
-    // Phones: bring the active tab into view when it sits off the scrolled row.
     const active = container.querySelector<HTMLElement>('[aria-current="page"]');
 
     if (active) revealInRow(container, active);
@@ -79,7 +70,6 @@ export function AppShellTabs(props: AppShellTabsProps) {
 
     const enable = requestAnimationFrame(() => line.setAttribute('data-ready', ''));
 
-    // Tabs change width when a live count appears, so watch them, not just the row.
     const observer = new ResizeObserver(() => {
       place();
       markScrollEdges(container);
@@ -94,8 +84,6 @@ export function AppShellTabs(props: AppShellTabsProps) {
     };
   }, [activeHref]);
 
-  // The tab row is sticky; once the header above has scrolled away it gets its shadow (and, in browsers without
-  // scroll-driven animations, the docked logo: see .shell-dock-* in globals.css).
   useEffect(() => {
     const element = sentinel.current;
 
@@ -128,15 +116,12 @@ export function AppShellTabs(props: AppShellTabsProps) {
   return (
     <>
       <div ref={sentinel} aria-hidden className="h-px" />
-      {/* overflow-x-clip: the tabs slide right to make room for the logo; their far end is clipped, not scrolled. */}
       <div
         data-stuck={stuck ? '' : undefined}
         className={cn(
           'sticky top-0 z-40 overflow-x-clip border-b bg-card/90 backdrop-blur-md transition-shadow duration-200',
           stuck && 'shadow-[0_6px_16px_-12px_rgb(15_31_27/0.35)]',
         )}>
-        {/* The logo: in the header's spot at the top of the page, docked in this row once it sticks. It travels with
-            the scroll, so it is one object moving down, not a second logo appearing. */}
         <Link
           href={props.homeHref ?? '/dashboard'}
           aria-label={t('nav.dashboard')}
@@ -151,7 +136,6 @@ export function AppShellTabs(props: AppShellTabsProps) {
             aria-label={t('nav.main')}
             className={cn(
               'relative -mb-px flex min-w-0 flex-1 items-stretch overflow-x-auto scrollbar-none',
-              // Docked, the row sits 3.25rem further right: the same room at the end keeps the last tab reachable.
               stuck && 'pr-13',
               SCROLL_EDGE_FADE,
             )}

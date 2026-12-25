@@ -1,11 +1,7 @@
 import { z } from 'zod';
 import type { Role } from '@/lib/auth';
 
-/**
- * Where a person goes right after signing in. One branch: they work there. Several: staff choose every time, even
- * if they worked at one yesterday, so a shared computer at another branch never opens the wrong queue; the owner
- * starts at the company overview (Vercel: the team before its projects) and opens a branch from there.
- */
+/** Several branches: staff choose every time, so a shared computer never opens the wrong queue. */
 export function branchAfterSignIn(
   branchIds: readonly string[],
   role: Role,
@@ -15,7 +11,6 @@ export function branchAfterSignIn(
   return { clinicId: null, next: role === 'owner' ? '/company' : '/branch' };
 }
 
-/** Accepts a form string or null; blank -> null. */
 const optionalText = (max: number, message: string) =>
   z
     .string()
@@ -40,7 +35,6 @@ export type OrganizationValues = z.output<typeof organizationSchema>;
 export type BranchCreateInput = z.input<typeof branchCreateSchema>;
 export type BranchCreateValues = z.output<typeof branchCreateSchema>;
 
-/** Database errors raised by the branch functions, as message keys. */
 export function branchErrorMessage(error: { message?: string }) {
   const message = error.message ?? '';
 

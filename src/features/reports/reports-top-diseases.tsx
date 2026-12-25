@@ -7,7 +7,6 @@ type ReportsTopDiseasesProps = {
   rows: Awaited<ReturnType<typeof getTopDiseases>>;
 };
 
-/** Primary diagnoses of non-cancelled visits, most frequent first. */
 export function ReportsTopDiseases(props: ReportsTopDiseasesProps) {
   const t = useTranslations('reports.top');
 

@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { rupiahField } from '@/lib/money';
 
-/** Suggestions only; any short category is allowed. Stored as written (Bahasa), shown translated when known. */
 export const EXPENSE_CATEGORIES = [
   'Gaji',
   'Listrik',
@@ -41,7 +40,6 @@ export const voidExpenseSchema = z.object({
 
 export type VoidExpenseValues = z.output<typeof voidExpenseSchema>;
 
-/** Maps an expense write error to a message key. */
 export function expenseErrorMessage(error: { code?: string; message?: string }) {
   if (error.message === 'void_reason_required') return 'expenses.errors.voidReasonRequired';
   if (error.message === 'expense_locked') return 'expenses.errors.locked';
@@ -52,11 +50,6 @@ export function expenseErrorMessage(error: { code?: string; message?: string }) 
 
 type ExpenseRow = { expense_date: string; category: string; amount: number; status: string };
 
-/**
- * A period's expenses: active total and count, totals per category (largest
- * first) and the entries grouped per day (newest first, with each day's
- * active subtotal). Voided entries stay listed but never count.
- */
 export function expenseSummary<T extends ExpenseRow>(expenses: readonly T[]) {
   const active = expenses.filter((item) => item.status === 'active');
   const categories = new Map<string, { category: string; total: number; count: number }>();

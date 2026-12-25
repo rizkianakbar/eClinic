@@ -78,7 +78,6 @@ export default async function DispensePage(props: PageProps<'/pharmacy/[visitId]
                 )}>
                 {t(`payer.${bpjs ? 'bpjs' : 'umum'}`)}
               </span>
-              {/* Date.now() here is the server render time for the wait timer (first paint; they tick on the client). */}
               {waiting && <Elapsed since={visit.updated_at} now={Date.now()} />}
             </div>
             <p className="mt-0.5 text-sm text-muted-foreground">

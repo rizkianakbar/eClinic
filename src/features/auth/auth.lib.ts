@@ -25,7 +25,6 @@ export const changePasswordSchema = z
 
 export type ChangePasswordValues = z.output<typeof changePasswordSchema>;
 
-/** Maps a Supabase Auth error on password change to an actionable message (key). */
 export function changePasswordErrorMessage(error: { code?: string }) {
   if (error.code === 'invalid_credentials') return 'auth.errors.currentWrong';
   if (error.code === 'weak_password') return 'auth.errors.weak';

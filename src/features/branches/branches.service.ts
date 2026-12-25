@@ -10,17 +10,12 @@ import {
 
 const ok = { ok: true, data: undefined } as const;
 
-/** Work at this branch from now on (a member only; the database checks). */
 export async function switchBranch(supabase: SupabaseClient, clinicId: string | null): Promise<ActionResult> {
   const { error } = await supabase.rpc('switch_clinic', { p_clinic_id: clinicId as string });
 
   return error ? { ok: false, error: branchErrorMessage(error) } : ok;
 }
 
-/**
- * Right after a successful sign-in: start at the only branch, or clear the choice so the picker (staff) or the
- * company overview (owner) comes next. Returns where to go.
- */
 export async function startBranchSession(supabase: SupabaseClient, userId: string) {
   const [branches, profile] = await Promise.all([
     supabase.rpc('my_clinics'),
@@ -40,9 +35,6 @@ export async function startBranchSession(supabase: SupabaseClient, userId: strin
   return start.next;
 }
 
-// Company scope (owner) ---------------------------------------------------------------------------------------
-
-/** Every branch, archived ones too, with its staff count. */
 export async function listOrganizationBranches(supabase: SupabaseClient) {
   const { data, error } = await supabase.rpc('organization_branches');
 
@@ -53,7 +45,6 @@ export async function listOrganizationBranches(supabase: SupabaseClient) {
 
 export type BranchDay = { day: string; revenue: number; patients: number };
 
-/** Each open branch today (where patients are, revenue) and its last `days` days. */
 export async function getOrganizationOverview(supabase: SupabaseClient, today: string, days: number) {
   const { data, error } = await supabase.rpc('organization_overview', { p_today: today, p_days: days });
 
@@ -77,7 +68,6 @@ export async function createBranch(
   return { ok: true, data: { id: data } };
 }
 
-/** "Hapus cabang" archives (records stay); restoring opens it again. */
 export async function setBranchActive(
   supabase: SupabaseClient,
   clinicId: string,
@@ -94,7 +84,6 @@ export async function renameOrganization(supabase: SupabaseClient, values: Organ
   return error ? { ok: false, error: branchErrorMessage(error) } : ok;
 }
 
-/** Everyone in the organization with the open branches they work at. */
 export async function listOrganizationStaff(supabase: SupabaseClient) {
   const { data, error } = await supabase.rpc('list_organization_staff');
 

@@ -3,16 +3,10 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { PRINT_HEADER } from '@/i18n/locales';
 import { tenantFromHost, urlOnRequestHost } from '@/lib/tenant';
 
-/** The marketing site's pages live under this folder; only the root domain reaches them (by rewrite). */
 const SITE_PREFIX = '/site';
 
 const PUBLIC_PATHS = ['/login', '/auth'];
 
-/**
- * Routes by host, then by sign-in state. Root domain → the marketing site (rewritten into /site, no session).
- * A clinic's subdomain → the clinic app: refreshes the Supabase session cookie and redirects optimistically;
- * pages still check the session belongs to this clinic (lib/auth).
- */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const tenant = tenantFromHost(request.headers.get('x-forwarded-host') ?? request.headers.get('host'));
@@ -29,7 +23,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(url, { request });
   }
 
-  // The marketing pages are not part of a clinic's address space.
   if (isSitePath) return NextResponse.rewrite(new URL('/not-found', request.url));
 
   if (pathname.startsWith('/print/')) request.headers.set(PRINT_HEADER, '1');
@@ -81,7 +74,6 @@ function redirectKeepingCookies(request: NextRequest, response: NextResponse, pa
 
 export const config = {
   matcher: [
-    // Everything except static assets, crawler/link-preview files and /api (Route Handlers authenticate themselves).
     '/((?!_next/static|_next/image|favicon.ico|robots.txt|opengraph-image|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };

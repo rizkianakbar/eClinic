@@ -18,7 +18,6 @@ type InventoryStockCardProps = Awaited<ReturnType<typeof listStockCard>> & {
 
 type CardText = ReturnType<typeof useTranslations<'inventory.card'>>;
 
-/** "in 12 days", "in 3 months", or "expired". */
 function untilExpiry(expiry: string, today: string, t: CardText) {
   const days = daysBetween(today, expiry);
 
@@ -30,7 +29,6 @@ function untilExpiry(expiry: string, today: string, t: CardText) {
 
 type MovementType = 'purchase' | 'dispense' | 'consumable' | 'opname';
 
-/** One medicine: how much is left against the minimum, which batches, and every movement (kartu stok). */
 export function InventoryStockCard(props: InventoryStockCardProps) {
   const t = useTranslations('inventory.card');
   const ti = useTranslations('inventory');

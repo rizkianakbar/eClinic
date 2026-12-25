@@ -10,7 +10,6 @@ import { Input } from '@/components/ui/input';
 import { useSiteSignIn } from './tenants.hooks';
 import { type SiteLoginInput, type SiteLoginValues, siteLoginSchema } from './tenants.lib';
 
-/** Sign-in on the root domain for people who do not remember their clinic's address. */
 export function TenantsSiteLoginForm() {
   const t = useTranslations('tenants.login');
   const signIn = useSiteSignIn();
@@ -49,7 +48,6 @@ export function TenantsSiteLoginForm() {
           {...form.register('password')}
         />
       </FormField>
-      {/* Busy until the clinic's page loads: success navigates to the clinic's own address. */}
       <Button type="submit" size="lg" disabled={busy}>
         {busy && <LoaderCircleIcon className="animate-spin" aria-hidden />}
         {busy ? t('checking') : t('submit')}

@@ -17,7 +17,6 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: isLocale(locale) ? locale : 'id',
       imageAlt: t('ogAlt'),
     }),
-    // The home title stands alone (no "· eClinic" suffix twice).
     title: { absolute: t('title') },
   };
 }
@@ -28,8 +27,6 @@ export default async function SiteHomePage() {
   const home = SITE_ORIGIN.toString();
   const id = (fragment: string) => `${home}#${fragment}`;
 
-  // One graph, linked by @id: who makes it, the site, the product, and this page. No Offer (no public pricing yet)
-  // and no FAQPage (Google retired FAQ rich results): only what the page states and can stand behind.
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -57,7 +54,6 @@ export default async function SiteHomePage() {
         operatingSystem: 'Web browser',
         inLanguage: ['id-ID', 'en'],
         description: t('site.meta.description'),
-        // The five desks of a visit, as the page describes them.
         featureList: JOURNEY.map((station) => t(`site.journey.stations.${station.status}.title`)),
         publisher: { '@id': id('organization') },
       },

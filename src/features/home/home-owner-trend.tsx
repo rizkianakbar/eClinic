@@ -9,12 +9,9 @@ import { cn } from '@/lib/utils';
 type Metric = {
   key: string;
   label: string;
-  /** Today's value, already formatted. */
   value: string;
-  /** % vs yesterday; null when there is nothing to compare. */
   delta: number | null;
   hint: string;
-  /** Last 14 days, oldest first; the last entry is today. */
   series: { day: string; value: number }[];
   unit: 'rupiah' | 'count';
 };
@@ -23,10 +20,6 @@ type HomeOwnerTrendProps = {
   metrics: Metric[];
 };
 
-/**
- * The headline numbers are the chart's tabs (Vercel/Stripe analytics):
- * pick a metric, the 14-day chart below follows. Today's bar is solid.
- */
 export function HomeOwnerTrend(props: HomeOwnerTrendProps) {
   const t = useTranslations('home.trend');
   const locale = useLocale();
@@ -101,7 +94,6 @@ export function HomeOwnerTrend(props: HomeOwnerTrendProps) {
 
       <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
         <div className="relative flex-1 pl-16" style={{ minHeight: '11rem' }}>
-          {/* Grid lines with their values, so the bars can be read without hovering. */}
           {[1, 0.5, 0].map((fraction) => (
             <div
               key={fraction}
@@ -154,7 +146,6 @@ export function HomeOwnerTrend(props: HomeOwnerTrendProps) {
               className={cn(
                 'min-w-0 flex-1 whitespace-nowrap',
                 index === metric.series.length - 1 && 'font-semibold text-foreground max-sm:text-right',
-                // Phones: every third day, counted back from today, so the labels never crowd.
                 (metric.series.length - 1 - index) % 3 !== 0 && 'max-sm:invisible',
               )}>
               {index === metric.series.length - 1 ? t('today') : weekday.format(new Date(entry.day))}

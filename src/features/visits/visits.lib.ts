@@ -13,7 +13,6 @@ export const createVisitSchema = z.object({
 export type CreateVisitInput = z.input<typeof createVisitSchema>;
 export type CreateVisitValues = z.output<typeof createVisitSchema>;
 
-/** Keys raised by private.visits_before_insert(); each has a message under visits.errors. */
 const REGISTRATION_ERRORS = new Set([
   'quota_full',
   'schedule_inactive',
@@ -24,7 +23,6 @@ const REGISTRATION_ERRORS = new Set([
   'bpjs_number_missing',
 ]);
 
-/** Maps a Postgres error from create_visit() to a message key the front desk can act on. */
 export function visitErrorMessage(error: { code?: string; message?: string }) {
   if (error.code === 'P0001' && error.message && REGISTRATION_ERRORS.has(error.message)) {
     return `visits.errors.${error.message}`;
@@ -47,22 +45,16 @@ export type PracticeSession = {
   taken: number;
 };
 
-/**
- * Default choice: the first session with room that has not ended yet
- * ("HH:MM" Jakarta); if every open session has ended, the first with room.
- */
 export function firstOpenSession(sessions: readonly PracticeSession[], now?: string) {
   const open = sessions.filter((session) => session.taken < session.quota);
 
   return (now ? open.find((session) => session.endTime.slice(0, 5) > now) : undefined) ?? open[0];
 }
 
-/** Whether a session's hours are already over ("HH:MM" Jakarta). */
 export function sessionEnded(session: Pick<PracticeSession, 'endTime'>, now: string) {
   return session.endTime.slice(0, 5) <= now;
 }
 
-/** Count of today's visits per station; cancelled visits are left out. */
 export function journeyCounts(visits: readonly { status: JourneyVisitStatus }[]) {
   const counts: Record<JourneyStatus, number> = { waiting: 0, in_exam: 0, to_pharmacy: 0, to_cashier: 0, done: 0 };
 
@@ -75,23 +67,17 @@ export function journeyCounts(visits: readonly { status: JourneyVisitStatus }[])
   return counts;
 }
 
-/**
- * When the patient arrived at the station they are at now, for wait timers. In the waiting room that is
- * registration (calling or recording vitals updates the visit but is not a new arrival); after that, the
- * last status change.
- */
+/** In the waiting room, updates (a call, vitals) are not a new arrival: use the registration time. */
 export function stationSince(visit: { status: string; created_at?: string; updated_at: string }) {
   const inWaitingRoom = visit.status === 'waiting' || visit.status === 'registered';
 
   return inWaitingRoom && visit.created_at ? visit.created_at : visit.updated_at;
 }
 
-/** Index of a visit's station on the journey line; -1 when cancelled. */
 export function journeyIndex(status: JourneyVisitStatus) {
   if (status === 'cancelled') return -1;
 
   return JOURNEY.findIndex((station) => station.status === (status === 'registered' ? 'waiting' : status));
 }
 
-/** Riwayat kunjungan: visits per page. */
 export const VISIT_HISTORY_PAGE_SIZE = 25;

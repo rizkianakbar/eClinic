@@ -22,24 +22,15 @@ type TodayEntry = {
 
 type VisitsRegistrationDeskProps = {
   sessions: PracticeSession[];
-  /** Jakarta "HH:MM" at render. */
   now: string;
   canManageSchedules: boolean;
-  /** Patients already registered today (not cancelled), by patient id. */
   registeredToday: Record<string, TodayEntry>;
-  /** What the right side shows before a patient is chosen. */
   idle: ReactNode;
-  /** Under the search: today's registrations. */
   children: ReactNode;
 };
 
 type Ticket = RegisteredVisit & { patient: SearchPatient };
 
-/**
- * The whole front-desk job on one screen: find the patient, choose the
- * doctor, register, read the queue number out. Keyboard: type, ↑↓, Enter to
- * choose, Enter to register, Enter for the next patient; Esc goes back.
- */
 export function VisitsRegistrationDesk(props: VisitsRegistrationDeskProps) {
   const t = useTranslations('visits.desk');
   const [selected, setSelected] = useState<SearchPatient | null>(null);
@@ -49,10 +40,9 @@ export function VisitsRegistrationDesk(props: VisitsRegistrationDeskProps) {
   function next() {
     setTicket(null);
     setSelected(null);
-    setRound((value) => value + 1); // remounts the search: empty and focused
+    setRound((value) => value + 1);
   }
 
-  // Esc goes back to an empty search. An effect event: it always calls the latest next() without re-subscribing.
   const onEscape = useEffectEvent((event: KeyboardEvent) => {
     if (event.key === 'Escape' && !document.querySelector('[role=dialog]')) next();
   });
@@ -209,7 +199,6 @@ type QueueTicketProps = {
   onNext: () => void;
 };
 
-/** What to tell the patient: a big number, where to wait, who they will see. */
 function QueueTicket(props: QueueTicketProps) {
   const { ticket } = props;
   const t = useTranslations();

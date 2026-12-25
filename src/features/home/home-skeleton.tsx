@@ -9,12 +9,6 @@ import { cn } from '@/lib/utils';
 import { HomeAdminShortcuts } from './home-admin';
 import { METHODS } from './home-cashier';
 
-/*
- * Beranda while it loads: each role's desk drawn in its real frames (panels with their real titles, rows of the
- * real height), so nothing moves when the numbers and names arrive.
- */
-
-/** HomeClinicToday's frame: open/closed and hours, then who is practising. */
 export function HomeClinicTodaySkeleton() {
   return (
     <div className="flex items-stretch divide-x rounded-xl border bg-card shadow-[0_1px_2px_rgb(20_32_29/0.04)]">
@@ -37,7 +31,6 @@ export function HomeClinicTodaySkeleton() {
   );
 }
 
-/** A patient row on a desk (HomeDeskRow): number tile, name, context, and the right side. */
 export function HomeDeskRowSkeleton(props: { aside?: boolean }) {
   return (
     <li className="flex items-center gap-3 border-b px-4 py-3 last:border-0">
@@ -55,7 +48,6 @@ type HomeDeskSkeletonProps = {
   role: Role;
 };
 
-/** The desk under the greeting, per role (front desk, pharmacist and cashier land on their station instead). */
 export function HomeDeskSkeleton(props: HomeDeskSkeletonProps) {
   switch (props.role) {
     case 'doctor':
@@ -232,7 +224,6 @@ function AdminSkeleton() {
   );
 }
 
-/** Resep masuk (the pharmacist's station) while it loads. */
 export function HomePharmacySkeleton() {
   const t = useTranslations('home.pharmacy');
 
@@ -328,7 +319,6 @@ export function HomePharmacySkeleton() {
   );
 }
 
-/** Kasir (the cashier's station) while it loads. */
 export function HomeCashierSkeleton() {
   const t = useTranslations();
 

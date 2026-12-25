@@ -6,19 +6,11 @@ import { placeholders, Skeleton, SkeletonButton, SkeletonLine } from '@/componen
 import { STATION_COLORS } from '@/features/visits/visits-journey-line';
 import { cn } from '@/lib/utils';
 
-/*
- * Loading states for the queue screens, drawn with the real frames (lanes, tickets, the doctor's room) so the
- * board does not shift when the live data arrives. Server-safe: used by loading.tsx and by the client
- * components while their first query is pending.
- */
-
 type TicketSkeletonProps = {
   compact?: boolean;
-  /** Waiting tickets carry their action buttons. */
   actions?: boolean;
 };
 
-/** QueueTicket's frame: number tile, name, meta, and the action row. */
 export function QueueTicketSkeleton(props: TicketSkeletonProps) {
   return (
     <div
@@ -61,11 +53,9 @@ function LaneSkeleton(props: LaneSkeletonProps) {
 }
 
 type QueueBoardSkeletonProps = {
-  /** Doctors see their room on top and the "Pasien saya / Semua dokter" switch. */
   doctor?: boolean;
 };
 
-/** The queue board: (the doctor's room,) the filter row, and the four station lanes. */
 export function QueueBoardSkeleton(props: QueueBoardSkeletonProps) {
   const t = useTranslations();
 
@@ -103,7 +93,6 @@ export function QueueBoardSkeleton(props: QueueBoardSkeletonProps) {
   );
 }
 
-/** DoctorRoom's frame: the big number, who it is, and the one action. */
 export function DoctorRoomSkeleton() {
   return (
     <section className="relative overflow-hidden rounded-2xl border bg-[linear-gradient(135deg,#f6fbf9,#ffffff_55%)] p-5 shadow-[0_1px_2px_rgb(20_32_29/0.04)] sm:p-6">
@@ -124,7 +113,6 @@ export function DoctorRoomSkeleton() {
   );
 }
 
-/** One row of the doctor's waiting list (QueueDesk WaitingRow). */
 function DeskRowSkeleton() {
   return (
     <li className="flex items-start gap-3 px-4 py-3">
@@ -138,7 +126,6 @@ function DeskRowSkeleton() {
   );
 }
 
-/** The doctor's home (QueueDesk): room, day figures, waiting list, and today's finished patients. */
 export function QueueDeskSkeleton() {
   const t = useTranslations('queue.desk');
 

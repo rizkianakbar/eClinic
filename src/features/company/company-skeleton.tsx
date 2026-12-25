@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { placeholders, Skeleton } from '@/components/ui/skeleton';
 
-/** The company overview while it loads: the trend and "now" panels, then three branch cards. */
 export function CompanyOverviewSkeleton() {
   const t = useTranslations();
 

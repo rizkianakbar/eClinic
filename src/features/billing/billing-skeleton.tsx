@@ -10,7 +10,6 @@ type VisitHeaderSkeletonProps = {
   back: { href: string; label: string };
 };
 
-/** The patient header of a visit page (cashier, visit summary): back link, avatar, name, tags, journey. */
 export function VisitHeaderSkeleton(props: VisitHeaderSkeletonProps) {
   return (
     <header className="flex flex-col gap-4">
@@ -38,7 +37,6 @@ export function VisitHeaderSkeleton(props: VisitHeaderSkeletonProps) {
   );
 }
 
-/** Kasir for one visit: the invoice lines and totals, and the payment form beside them. */
 export function BillingInvoiceSkeleton() {
   const t = useTranslations('billing');
   const tm = useTranslations('paymentMethod');

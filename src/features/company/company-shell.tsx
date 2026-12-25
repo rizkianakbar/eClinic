@@ -10,7 +10,6 @@ import { AuthIdleLogout } from '@/features/auth/auth-idle-logout';
 import { initials } from '@/features/patients/patients.lib';
 import type { Account } from '@/lib/auth';
 
-/** No branch in scope, so no branch setting applies: the default idle timeout for shared computers. */
 export const COMPANY_IDLE_MINUTES = 15;
 
 type CompanyShellProps = {
@@ -18,10 +17,6 @@ type CompanyShellProps = {
   children: ReactNode;
 };
 
-/**
- * The company scope (Vercel's team pages): the same header and tab row as a branch, with `Company / Pilih cabang`
- * in the breadcrumb and the company's tabs. No live queue here: queues belong to branches.
- */
 export function CompanyShell(props: CompanyShellProps) {
   const { account } = props;
   const t = useTranslations();

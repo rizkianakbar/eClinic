@@ -5,7 +5,6 @@ import { NavTabs } from '@/components/ui/nav-tabs';
 import { cn } from '@/lib/utils';
 import type { DateRange, ReportTab } from './reports.lib';
 
-/** The reports in menu order; names and questions in messages (reports.tabs.<tab>, <tab>Question). */
 export const REPORTS: { tab: ReportTab; icon: typeof BanknoteIcon }[] = [
   { tab: 'revenue', icon: BanknoteIcon },
   { tab: 'profit-loss', icon: ScaleIcon },
@@ -19,7 +18,6 @@ type ReportsTabsProps = {
   range: DateRange;
 };
 
-/** Which report: a described menu on wide screens, tabs on phones. */
 export function ReportsTabs(props: ReportsTabsProps) {
   const t = useTranslations('reports.tabs');
   const href = (tab: ReportTab) => `?${new URLSearchParams({ tab, ...props.range })}`;

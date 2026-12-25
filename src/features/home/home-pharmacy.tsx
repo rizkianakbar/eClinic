@@ -29,7 +29,6 @@ type Waiting = HomePharmacyProps['waiting'][number];
 
 const minutesSince = (iso: string, now: number) => Math.max(0, Math.floor((now - Date.parse(iso)) / 60_000));
 
-/** The pharmacy station: the next prescription up front, the rest as a worklist, and the stock that needs attention. */
 export function HomePharmacy(props: HomePharmacyProps) {
   const t = useTranslations();
   const locale = useLocale();
@@ -216,7 +215,6 @@ export function HomePharmacy(props: HomePharmacyProps) {
   );
 }
 
-/** The prescription to prepare now, with everything on it, so the pharmacist can start picking before opening it. */
 function NextPrescription(props: { visit: Waiting; now: number }) {
   const { visit } = props;
   const t = useTranslations();
@@ -351,7 +349,6 @@ function Figure(props: FigureProps) {
   );
 }
 
-/** A prescription line's name: the medicine, or "Racikan puyer" for a compounded one. */
 function useMedicineName() {
   const t = useTranslations();
 

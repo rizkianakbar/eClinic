@@ -5,14 +5,12 @@ import { cn } from '@/lib/utils';
 
 type QueueVitalChipsProps = {
   reading: VitalsReading | undefined;
-  /** Hide weight/height/IMT to keep a row short. */
   essentialOnly?: boolean;
   className?: string;
 };
 
 const ESSENTIAL = new Set(['bp', 'pulse', 'temp', 'rr', 'spo2']);
 
-/** The latest vitals as short chips, out-of-range values in red; a quiet note when triage is still to do. */
 export function QueueVitalChips(props: QueueVitalChipsProps) {
   const t = useTranslations();
   const locale = useLocale();

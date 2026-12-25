@@ -18,8 +18,6 @@ const fail = (error: { code?: string; message?: string; details?: string }): Act
   error: examErrorMessage(error),
 });
 
-// Reads ---------------------------------------------------------------------------
-
 export async function getExamVisit(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('visits')
@@ -46,7 +44,6 @@ export async function listVitals(supabase: SupabaseClient, visitId: string) {
   return data;
 }
 
-/** Main note first, then amendments in order. */
 export async function listSoapNotes(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('soap_notes')
@@ -75,7 +72,6 @@ export async function listDiagnoses(supabase: SupabaseClient, visitId: string) {
   return data;
 }
 
-/** A previous visit at any branch, for the exam's summary (patient_previous_visits). */
 export type PreviousVisit = {
   id: string;
   visit_date: string;
@@ -84,7 +80,6 @@ export type PreviousVisit = {
   poli: { name: string } | null;
   doctor: { full_name: string } | null;
   diagnoses: { icd10_code: string; is_primary: boolean; icd10: { name: string; name_id: string | null } | null }[];
-  /** Signed notes only. */
   notes: {
     id: string;
     assessment: string | null;
@@ -92,16 +87,11 @@ export type PreviousVisit = {
     amends_id: string | null;
     signed_at: string | null;
   }[];
-  /** One prescription per visit. */
   prescriptions: { items: { qty: number; medicine: { name: string; unit: string } | null }[] } | null;
 };
 
 type PreviousVisitRow = Omit<PreviousVisit, 'prescriptions'> & { prescriptions: PreviousVisit['prescriptions'][] };
 
-/**
- * The patient's last five visits at any branch with diagnoses, the signed assessment/plan and medicines.
- * Clinical roles only (the function refuses others).
- */
 export async function listPreviousVisits(supabase: SupabaseClient, patientId: string, excludeVisitId: string) {
   const { data, error } = await supabase.rpc('patient_previous_visits', {
     p_patient_id: patientId,
@@ -115,15 +105,12 @@ export async function listPreviousVisits(supabase: SupabaseClient, patientId: st
   );
 }
 
-// Writes (rules enforced by the exam triggers) -------------------------------------
-
 export async function addVitals(supabase: SupabaseClient, visitId: string, values: VitalsValues) {
   const { error } = await supabase.from('vitals').insert({ ...values, visit_id: visitId });
 
   return error ? fail(error) : ok;
 }
 
-/** Creates the draft on first save, updates it afterwards. */
 export async function saveSoapDraft(supabase: SupabaseClient, visitId: string, values: SoapValues) {
   const { data: existing, error: readError } = await supabase
     .from('soap_notes')
@@ -141,7 +128,6 @@ export async function saveSoapDraft(supabase: SupabaseClient, visitId: string, v
   return error ? fail(error) : ok;
 }
 
-/** Saves the latest draft, then locks it and sends the patient on (sign_visit): pharmacy or cashier. */
 export async function signVisit(
   supabase: SupabaseClient,
   visitId: string,
@@ -192,8 +178,6 @@ export async function removeDiagnosis(supabase: SupabaseClient, diagnosisId: str
   return error ? fail(error) : ok;
 }
 
-// Procedures --------------------------------------------------------------------
-
 export async function listProcedures(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('visit_procedures')
@@ -208,7 +192,6 @@ export async function listProcedures(supabase: SupabaseClient, visitId: string) 
   return data;
 }
 
-/** Active services a doctor can record as a procedure, and who can perform them. */
 export async function listProcedureOptions(supabase: SupabaseClient) {
   const [services, performers] = await Promise.all([
     supabase
@@ -243,8 +226,6 @@ export async function removeProcedure(supabase: SupabaseClient, procedureId: str
   return error ? fail(error) : ok;
 }
 
-// Letters -----------------------------------------------------------------------------
-
 export async function listLetters(supabase: SupabaseClient, visitId: string) {
   const { data, error } = await supabase
     .from('medical_letters')
@@ -277,7 +258,6 @@ export async function createReferralLetter(supabase: SupabaseClient, visitId: st
   return error ? fail(error) : ({ ok: true, data: { id: data.id } } as const);
 }
 
-/** Everything a printed letter needs: letter, patient, doctor (SIP), primary diagnosis. */
 export async function getLetter(supabase: SupabaseClient, letterId: string) {
   const { data, error } = await supabase
     .from('medical_letters')

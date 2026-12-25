@@ -6,7 +6,6 @@ import { clinicUrl, DEMO_SLUG, ROOT_DOMAIN } from '@/lib/tenant';
 import { cn } from '@/lib/utils';
 import { SiteLocaleSwitch } from './site-locale-switch';
 
-/** The demo clinic's sign-in page, with its one-click test accounts. */
 export const DEMO_URL = clinicUrl(DEMO_SLUG, '/login');
 
 type SiteLogoProps = {
@@ -34,7 +33,6 @@ const SECTIONS = [
   { id: 'faq', key: 'faq' },
 ] as const;
 
-/** Sticky, translucent header: logo, section links (wide screens), language, sign in, register. */
 export function SiteHeader() {
   const t = useTranslations('site.nav');
 

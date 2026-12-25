@@ -2,19 +2,14 @@
 
 import { createContext, type ReactNode, use, useCallback, useMemo, useRef, useState } from 'react';
 
-/** Something typed on the exam page but not yet saved, e.g. a medicine filled in without pressing "Tambah". */
 export type ExamDraft = {
-  /** Shown to the doctor, e.g. the medicine name. */
   label: string;
-  /** Saves it. Resolves false when it is incomplete (the form then shows what is missing). */
   commit: () => Promise<boolean>;
 };
 
 type ExamDrafts = {
-  /** Labels of the drafts waiting to be saved. */
   pending: string[];
   register: (key: string, draft: ExamDraft | null) => void;
-  /** Saves every draft in turn; false at the first one that cannot be saved. */
   commitAll: () => Promise<boolean>;
 };
 
@@ -26,10 +21,6 @@ type ExamDraftsProviderProps = {
   children: ReactNode;
 };
 
-/**
- * Lets the sections of the exam page hand their unsaved input to the finish bar, so signing saves what the
- * doctor typed instead of silently leaving it out.
- */
 export function ExamDraftsProvider(props: ExamDraftsProviderProps) {
   const drafts = useRef(new Map<string, ExamDraft>());
   const [pending, setPending] = useState<string[]>([]);

@@ -23,7 +23,6 @@ type ExamConsumablesProps = {
 
 const EMPTY: ConsumableFormInput = { medicine: null, qty: '1' };
 
-/** Bahan habis pakai for one procedure: taken from stock when the record is signed, billed automatically. */
 export function ExamConsumables(props: ExamConsumablesProps) {
   const t = useTranslations('exam.consumables');
   const tp = useTranslations('exam.procedures');

@@ -25,7 +25,6 @@ type BillingVoidDialogProps = {
   invoiceNo: string;
 };
 
-/** Owner/admin: voids a paid invoice; the visit returns to the cashier for a corrected one. */
 export function BillingVoidDialog(props: BillingVoidDialogProps) {
   const t = useTranslations('billing.void');
   const [open, setOpen] = useState(false);

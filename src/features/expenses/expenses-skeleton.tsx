@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { placeholders, Skeleton, SkeletonLine } from '@/components/ui/skeleton';
 
-/** Catatan pengeluaran while it loads: a day group of expense rows. */
 export function ExpensesListSkeleton() {
   return (
     <div className="flex flex-col gap-4">
@@ -28,7 +27,6 @@ export function ExpensesListSkeleton() {
   );
 }
 
-/** Per kategori while it loads. */
 export function ExpensesCategoriesSkeleton() {
   const t = useTranslations('expenses');
 

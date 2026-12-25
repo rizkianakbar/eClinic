@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 import { SegmentedSkeleton } from '@/components/ui/segmented-skeleton';
 import { placeholders, Skeleton, SkeletonLine } from '@/components/ui/skeleton';
 
-/** Pendaftaran while it loads: the search box, today's list, and the doctors' quota panel, in their real frames. */
 export function VisitsRegistrationSkeleton() {
   const t = useTranslations();
 

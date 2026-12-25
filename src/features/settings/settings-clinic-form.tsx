@@ -38,7 +38,6 @@ type SectionProps = {
   children: React.ReactNode;
 };
 
-/** One card per topic: what it is on the left, the fields on the right. */
 function Section(props: SectionProps) {
   return (
     <section className="grid grid-cols-1 gap-4 border-b px-5 py-5 last:border-b-0 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-6">
@@ -51,7 +50,6 @@ function Section(props: SectionProps) {
   );
 }
 
-/** Clinic profile with a live preview of the letterhead every printed letter and report carries. */
 export function SettingsClinicForm(props: SettingsClinicFormProps) {
   const t = useTranslations('settings.clinic');
   const tc = useTranslations('common');

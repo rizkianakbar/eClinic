@@ -15,7 +15,6 @@ import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = { title: 'Surat' };
 
-/** A5 letter on the clinic letterhead. */
 export default async function LetterPage(props: PageProps<'/print/letter/[letterId]'>) {
   await requireRole(...EXAM_VIEWER_ROLES);
 

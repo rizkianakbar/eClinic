@@ -13,7 +13,6 @@ type InventorySearchProps = {
   className?: string;
 };
 
-/** Writes the search to the URL (?q=), keeping other filters and resetting the page. */
 export function InventorySearch(props: InventorySearchProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -58,7 +57,6 @@ type InventorySearchSkeletonProps = {
   className?: string;
 };
 
-/** The same search box, inert, for loading screens: it takes the real box's place and size exactly. */
 export function InventorySearchSkeleton(props: InventorySearchSkeletonProps) {
   return (
     <div aria-hidden className={cn('relative w-full max-w-xs', props.className)}>

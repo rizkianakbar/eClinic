@@ -13,15 +13,9 @@ import { type DateRange, rangePresets } from './reports.lib';
 type ReportsRangeFilterProps = {
   range: DateRange;
   today: string;
-  /** Extra params to keep, e.g. the active tab. */
   keep?: Record<string, string>;
 };
 
-/**
- * The period in the URL (reports stay linkable), changed by client-side navigation: presets are
- * links, the custom range is applied with router.push. Only the data below re-renders; the page,
- * header and tabs stay in place.
- */
 export function ReportsRangeFilter(props: ReportsRangeFilterProps) {
   const t = useTranslations('reports.range');
   const router = useRouter();
@@ -66,7 +60,6 @@ export function ReportsRangeFilter(props: ReportsRangeFilterProps) {
           })}
         </div>
       </div>
-      {/* Keyed by the range so a preset click resets the date fields to the period now shown. */}
       <form
         key={`${props.range.from}:${props.range.to}`}
         noValidate

@@ -1,4 +1,3 @@
-/** Tables that write to audit_logs (names in messages: audit.tables.*). */
 export const AUDIT_TABLES = [
   'clinics',
   'profiles',
@@ -28,7 +27,6 @@ export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
 export const AUDIT_PAGE_SIZE = 50;
 
-/** Stored codes the activity log words for staff (messages: audit.values.*); other values show as stored. */
 export const AUDIT_VALUE_CODES = [
   'draft',
   'paid',
